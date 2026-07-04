@@ -211,5 +211,11 @@ app.delete('/api/stories/:id', async (req, res) => {
   }
 });
 
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
 // Export for Vercel Serverless Functions
 module.exports = app;
