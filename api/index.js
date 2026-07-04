@@ -113,7 +113,6 @@ function checkRateLimit(ip) {
 /* ── Middleware ──────────────────────────────────────────── */
 app.use(cors({ origin: '*' }));
 app.use(express.json({ limit: '10kb' }));
-app.use(express.static(path.join(__dirname)));
 
 function getIP(req) {
   return (
@@ -190,15 +189,11 @@ app.get('/api/stories/count', async (_req, res) => {
   }
 });
 
-app.get('/api/env', (req, res) => {
-  const keys = Object.keys(process.env).filter(k => k.includes('URL') || k.includes('POSTGRES') || k.includes('DATABASE') || k.includes('NEON') || k.includes('STORAGE'));
-  res.json({ env_keys: keys });
-});
 
 /* Admin: delete a story by ID (requires secret key header) */
 app.delete('/api/stories/:id', async (req, res) => {
   const adminKey = req.headers['x-admin-key'];
-  if (adminKey !== (process.env.ADMIN_SECRET || 'mindbloom-admin-2024')) {
+  if (!process.env.ADMIN_SECRET || adminKey !== process.env.ADMIN_SECRET) {
     return res.status(403).json({ error: 'Forbidden' });
   }
   const id = parseInt(req.params.id, 10);
