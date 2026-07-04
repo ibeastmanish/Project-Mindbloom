@@ -3,12 +3,12 @@
  * Express + Neon/Vercel Postgres | Bad-word filter | Rate limiting | Polling
  */
 require('dotenv').config();
-const express  = require('express');
+const express = require('express');
 const { neon } = require('@neondatabase/serverless');
-const cors     = require('cors');
-const path     = require('path');
+const cors = require('cors');
+const path = require('path');
 
-const app  = express();
+const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Initialize Neon SQL
@@ -40,31 +40,31 @@ async function initDB() {
 
 /* ── Bad-word list (server-side, English + common slang) ── */
 const BAD_WORDS = [
-  'fuck','fucked','fucker','fucking','fucks','f u c k',
-  'shit','shitting','shitter','shits',
-  'bitch','bitches','bitching',
-  'ass','asses','asshole','assholes',
-  'bastard','bastards',
-  'cunt','cunts',
-  'damn','dammit',
-  'dick','dicks',
-  'cock','cocks',
-  'piss','pissing','pissed',
-  'pussy','pussies',
-  'slut','sluts',
-  'whore','whores',
-  'nigger','niggers','nigga','niggas',
-  'faggot','faggots','fag','fags',
-  'retard','retarded','retards',
-  'twat','twats',
-  'wank','wanker','wankers',
+  'fuck', 'fucked', 'fucker', 'fucking', 'fucks', 'f u c k',
+  'shit', 'shitting', 'shitter', 'shits',
+  'bitch', 'bitches', 'bitching',
+  'ass', 'asses', 'asshole', 'assholes',
+  'bastard', 'bastards',
+  'cunt', 'cunts',
+  'damn', 'dammit',
+  'dick', 'dicks',
+  'cock', 'cocks',
+  'piss', 'pissing', 'pissed',
+  'pussy', 'pussies',
+  'slut', 'sluts',
+  'whore', 'whores',
+  'nigger', 'niggers', 'nigga', 'niggas',
+  'faggot', 'faggots', 'fag', 'fags',
+  'retard', 'retarded', 'retards',
+  'twat', 'twats',
+  'wank', 'wanker', 'wankers',
   'bollocks',
-  'motherfucker','motherfuckers','mf',
-  'wtf','stfu','gtfo',
-  'kike','kikes','spic','spics','chink','chinks','gook','gooks','tranny','trannies','dyke','dykes',
-  'kill yourself','kys','end yourself','go die','should die','hang yourself','slit your',
-  'rape','raping','rapist','molest','molested','molester','porn','porno','pornography',
-  'sex','sexy','sexting','nude','nudes','naked','boobs','boob','tits','tit'
+  'motherfucker', 'motherfuckers', 'mf',
+  'wtf', 'stfu', 'gtfo',
+  'kike', 'kikes', 'spic', 'spics', 'chink', 'chinks', 'gook', 'gooks', 'tranny', 'trannies', 'dyke', 'dykes',
+  'kill yourself', 'kys', 'end yourself', 'go die', 'should die', 'hang yourself', 'slit your',
+  'rape', 'raping', 'rapist', 'molest', 'molested', 'molester', 'porn', 'porno', 'pornography',
+  'sex', 'sexy', 'sexting', 'nude', 'nudes', 'naked', 'boobs', 'boob', 'tits', 'tit'
 ];
 
 function normaliseLeet(str) {
@@ -76,15 +76,15 @@ function normaliseLeet(str) {
 }
 
 function filterContent(text) {
-  const raw        = text.toLowerCase();
+  const raw = text.toLowerCase();
   const normalised = normaliseLeet(text);
-  const compact    = raw.replace(/[^a-z0-9]/g, '');
+  const compact = raw.replace(/[^a-z0-9]/g, '');
 
   for (const word of BAD_WORDS) {
-    const w   = word.toLowerCase();
+    const w = word.toLowerCase();
     const wRe = new RegExp('\\b' + w.replace(/\s+/g, '\\s+') + '\\b', 'i');
 
-    if (wRe.test(raw) || wRe.test(normalised) || compact.includes(w.replace(/\s+/g,''))) {
+    if (wRe.test(raw) || wRe.test(normalised) || compact.includes(w.replace(/\s+/g, ''))) {
       return { clean: false, reason: 'inappropriate language' };
     }
   }
@@ -94,12 +94,12 @@ function filterContent(text) {
 /* ── Simple in-memory rate limiter (5 posts / 10 min / IP) ─ */
 // Note: In Vercel, this resets per serverless instance cold-boot.
 // For true edge rate limiting, you would use Vercel KV or Upstash.
-const RATE_WINDOW_MS  = 10 * 60 * 1000;
-const RATE_MAX_POSTS  = 5;
-const rateLimitMap    = new Map();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_POSTS = 5;
+const rateLimitMap = new Map();
 
 function checkRateLimit(ip) {
-  const now    = Date.now();
+  const now = Date.now();
   const record = rateLimitMap.get(ip);
   if (!record || now - record.windowStart > RATE_WINDOW_MS) {
     rateLimitMap.set(ip, { count: 1, windowStart: now });
@@ -147,12 +147,12 @@ app.post('/api/stories', async (req, res) => {
     return res.status(422).json({ error: '🌸 Please keep it kind — this is a safe space. Your message contains inappropriate language.' });
   }
 
-  const emojiMap = { anxious:'😰', lonely:'😔', 'burned-out':'🥱', angry:'😤', hopeful:'🌱', okay:'😊' };
+  const emojiMap = { anxious: '😰', lonely: '😔', 'burned-out': '🥱', angry: '😤', hopeful: '🌱', okay: '😊' };
   if (!emojiMap[feeling]) return res.status(400).json({ error: 'Invalid feeling selection.' });
 
-  const colors = ['sn-y','sn-m','sn-l','sn-p','sn-b','sn-k'];
-  const color  = colors[Math.floor(Math.random() * colors.length)];
-  const emoji  = emojiMap[feeling];
+  const colors = ['sn-y', 'sn-m', 'sn-l', 'sn-p', 'sn-b', 'sn-k'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const emoji = emojiMap[feeling];
 
   try {
     const result = await sql`
@@ -161,7 +161,7 @@ app.post('/api/stories', async (req, res) => {
       RETURNING *;
     `;
     const story = result[0];
-    
+
     // Instead of WebSockets, clients will poll GET /api/stories
     return res.status(201).json({ success: true, story });
   } catch (err) {
