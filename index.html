@@ -2895,11 +2895,20 @@
         background:' #1A2E4F', padding:'16px 24px 24px',
         borderBottom:'3px solid #B83232', zIndex:'99', gap:'2px'
       });
-    } else { links.style.display='none'; }
+    } else { 
+      links.removeAttribute('style'); 
+    }
   });
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.style.display='none'; btn.setAttribute('aria-expanded','false');
+    links.removeAttribute('style'); 
+    btn.setAttribute('aria-expanded','false');
   }));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      links.removeAttribute('style');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
 })();
 
 /* Dynamic Hero Card */
