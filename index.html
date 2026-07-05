@@ -1630,8 +1630,18 @@
       /* Marquee */
       .marquee-item { padding: 0 20px; gap: 10px; font-size: 0.65rem; }
 
+      /* Suspended Chat Fixes */
+      .suspended-chat-inner { width: 95vw; padding: 24px 16px 20px; }
+      .suspended-chat-inner::before, .suspended-chat-inner::after { display: none; }
+      .chat-messages { height: 260px; padding: 8px; margin-bottom: 12px; }
+      #chat-trigger-h2 { font-size: 1.8rem !important; }
+      section[aria-labelledby="chat-trigger-h2"] { padding: 40px 16px !important; }
+
+      /* General Sections */
+      .what-section, .cal-section, .story-section, .join-section, .team-gallery, .meet-team { padding: 40px 0 48px; }
+      .newsletter-section { padding: 40px 16px !important; margin-bottom: 30px !important; }
+
       /* What we do / Bento */
-      .what-section { padding: 56px 0 64px; }
       .bento { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
       .bento-wide { grid-column: span 1; }
       .bento-card { padding: 24px 20px 22px; }
@@ -1640,53 +1650,54 @@
       .section-script { font-size: clamp(1.4rem, 6vw, 2rem); }
 
       /* Calendar */
-      .cal-section { padding: 56px 0 64px; }
       .cal-detail { padding: 24px 18px; min-height: auto; }
-      .cal-month-name { font-size: 2.4rem; margin-bottom: 18px; }
+      .cal-month-name { font-size: 2.2rem; margin-bottom: 18px; }
       .cal-sidebar { padding: 18px 16px; }
       .month-list { gap: 4px; }
       .month-item { font-size: 0.78rem; padding: 8px 10px; }
 
       /* Story Wall */
-      .story-section { padding: 56px 0 64px; }
       .form-card { padding: 24px 20px 22px; }
       .sticker-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .sticker-note { font-size: 0.78rem; padding: 12px 10px; }
 
       /* Vision */
-      .vision-left { padding: 48px 16px; }
+      .vision-left { padding: 40px 16px; }
       .vision-right { padding: 32px 16px; }
-      .vision-quote-red { font-size: clamp(1.5rem, 6vw, 2.2rem); }
-      .vision-quote-script { font-size: clamp(1.3rem, 5vw, 1.8rem); }
+      .vision-quote-red { font-size: clamp(1.4rem, 6vw, 2rem); }
+      .vision-quote-script { font-size: clamp(1.2rem, 5vw, 1.6rem); }
 
       /* Join */
-      .join-section { padding: 56px 0 64px; }
-      .join-h-red { font-size: clamp(2.8rem, 12vw, 4.5rem); }
-      .join-h-script { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+      .join-h-red { font-size: clamp(2.4rem, 12vw, 3.8rem); }
+      .join-h-script { font-size: clamp(1.4rem, 6vw, 2.2rem); }
       .roles-row { gap: 6px; margin-bottom: 28px; }
       .role-chip { font-size: 0.75rem; padding: 7px 14px; }
       .join-card { padding: 24px 20px; max-width: 100%; }
 
       /* Collabs */
-      .collab-section { padding: 64px 0; }
+      .collab-section { padding: 40px 0; }
       .collab-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding: 0 8px; }
       .collab-item:nth-child(even) { margin-top: 0; }
-      .collab-photo { width: 120px; height: 120px; padding: 8px; border-width: 4px; }
-      .collab-name { font-size: 0.85rem; padding: 6px 12px; }
+      .collab-photo { width: 100px; height: 100px; padding: 6px; border-width: 3px; }
+      .collab-name { font-size: 0.8rem; padding: 6px 12px; }
 
       /* Meet Team */
-      .meet-team { padding: 56px 12px; }
-      .meet-grid { gap: 18px; }
-      .meet-card { width: calc(50% - 9px); min-width: 140px; padding: 14px; }
-      .meet-photo { height: 180px; }
-      .meet-name { font-size: 1.2rem; }
-      .meet-role { font-size: 0.72rem; }
+      .meet-team { padding: 40px 12px; }
+      .meet-grid { gap: 14px; }
+      .meet-card { width: calc(50% - 7px); min-width: 140px; padding: 12px; }
+      .meet-photo { height: 160px; }
+      .meet-name { font-size: 1.1rem; }
+      .meet-role { font-size: 0.7rem; }
 
       /* Team Gallery */
-      .team-gallery { padding: 56px 12px; }
-      .team-grid { gap: 18px; }
-      .team-photo-card { width: calc(50% - 9px); min-width: 140px; }
-      .team-photo-card img { height: 160px; }
+      .team-gallery { padding: 40px 12px; }
+      .team-grid { gap: 14px; }
+      .team-photo-card { width: calc(50% - 7px); min-width: 140px; }
+      .team-photo-card img { height: 140px; }
+
+      /* Modals */
+      .help-modal-inner { width: 95vw; padding: 30px 20px 20px; }
+      #close-helpline, #close-chat { top: 8px; right: 12px; font-size: 1.5rem; }
 
       /* Footer */
       .footer-grid { grid-template-columns: 1fr; gap: 28px; }
