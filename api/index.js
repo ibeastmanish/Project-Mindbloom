@@ -244,34 +244,42 @@ app.post('/api/bloom', async (req, res) => {
     }
   });
 
-  const bgColors = {
-    'kraft': '#F5EBD8',
-    'floral': '#F0D0C8',
-    'polaroid': '#ffffff'
-  };
-  const bgColor = bgColors[design] || bgColors['kraft'];
-  const borderStyle = design === 'polaroid' ? 'border: 1px solid #ddd; padding: 16px 16px 60px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' : 'border: 3px solid #2C4875; padding: 32px; box-shadow: 6px 6px 0px #B83232;';
+  let designCSS = '';
+  let designInner = '';
+  
+  if (design === 'polaroid') {
+    designCSS = 'border: 1px solid #ddd; padding: 20px 20px 80px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); max-width: 400px; margin: 0 auto; background-color: #fff; border-radius: 4px;';
+    designInner = `<div style="width: 100%; height: 250px; background-color: #f4f4f4; border: 1px solid #eee; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-size: 80px; text-align: center; line-height: 250px;">📸</div>`;
+  } else if (design === 'floral') {
+    designCSS = 'border: 4px dashed #D65A7A; padding: 40px; box-shadow: 8px 8px 0px #F5B5C8; max-width: 500px; margin: 0 auto; background-color: #F9E4E8; border-radius: 16px;';
+    designInner = `<div style="text-align: center; font-size: 50px; margin-bottom: 20px;">🌸🌿🌺</div>`;
+  } else {
+    // Kraft
+    designCSS = 'border: 4px solid #2C4875; padding: 40px; box-shadow: 12px 12px 0px #B83232; max-width: 500px; margin: 0 auto; background-color: #E6CFA1; border-radius: 8px;';
+    designInner = `<div style="text-align: center; font-size: 50px; margin-bottom: 20px;">📌💌</div>`;
+  }
 
   const html = `
-    <div style="font-family: 'Georgia', serif; background-color: #6B8BAE; padding: 40px 20px; text-align: center;">
-      <div style="max-width: 500px; margin: 0 auto; background-color: ${bgColor}; ${borderStyle} color: #2A1F14; text-align: left; position: relative;">
-        <h2 style="font-family: 'Georgia', serif; font-size: 24px; color: #B83232; margin-top: 0;">Hey there! 🌸</h2>
-        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
-          Your friend <strong>${senderName}</strong> sent you a digital bloom to check in on you.
+    <div style="font-family: 'Georgia', serif; background-color: #F0F4F8; padding: 60px 20px; text-align: center;">
+      <div style="${designCSS} color: #2A1F14; text-align: left; position: relative;">
+        ${designInner}
+        <h2 style="font-family: 'Georgia', serif; font-size: 28px; color: #B83232; margin-top: 0; text-align: center; text-transform: uppercase; letter-spacing: 2px;">Hey there! ✨</h2>
+        <p style="font-size: 18px; line-height: 1.6; margin-bottom: 24px; text-align: center; font-weight: bold;">
+          Your friend <span style="color: #2C4875;">${senderName}</span> sent you a digital bloom to check in on you.
         </p>
         
-        <div style="background: rgba(255,255,255,0.5); padding: 20px; border-radius: 8px; font-style: italic; font-size: 18px; border-left: 4px solid #B83232;">
+        <div style="background: rgba(255,255,255,0.7); padding: 24px; border-radius: 12px; font-style: italic; font-size: 20px; border-left: 6px solid #B83232; box-shadow: 0 4px 6px rgba(0,0,0,0.05); color: #333;">
           "${message}"
         </div>
         
-        <p style="font-size: 14px; margin-top: 32px; color: #555;">
+        <p style="font-size: 16px; margin-top: 40px; color: #555; text-align: center; font-weight: bold;">
           With love,<br/>
-          <strong>Project MindBloom</strong>
+          <span style="font-size: 20px; color: #B83232;">Project MindBloom 🌸</span>
         </p>
       </div>
-      <div style="max-width: 500px; margin: 20px auto 0; text-align: center; color: #F5EBD8; font-size: 12px; font-family: sans-serif;">
+      <div style="max-width: 500px; margin: 40px auto 0; text-align: center; color: #6B8BAE; font-size: 14px; font-family: sans-serif; font-weight: bold;">
         This was sent via Project MindBloom — a youth mental health movement. <br/>
-        If you are struggling, you are not alone. Visit <a href="https://projectmindbloom.org" style="color: #F0D0C8;">projectmindbloom.org</a>.
+        If you are struggling, you are not alone. Visit <a href="https://projectmindbloom.org" style="color: #B83232; text-decoration: underline;">projectmindbloom.org</a>.
       </div>
     </div>
   `;
