@@ -7,6 +7,7 @@ const express = require('express');
 const { neon } = require('@neondatabase/serverless');
 const cors = require('cors');
 const path = require('path');
+const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -218,6 +219,81 @@ app.post('/api/stories/:id/react', async (req, res) => {
   }
 });
 
+
+app.post('/api/bloom', async (req, res) => {
+  const { friendEmail, senderName, message, design } = req.body;
+  if (!friendEmail || !senderName || !message) {
+    return res.status(400).json({ error: 'Missing fields' });
+  }
+
+  const ip = getIP(req);
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Slow down! Too many requests.' });
+  }
+
+  const filter = filterContent(message);
+  if (!filter.clean) {
+    return res.status(422).json({ error: 'Please keep it kind — this is a safe space.' });
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: process.env.GMAIL_USER,
+      pass: process.env.GMAIL_PASS
+    }
+  });
+
+  const bgColors = {
+    'kraft': '#F5EBD8',
+    'floral': '#F0D0C8',
+    'polaroid': '#ffffff'
+  };
+  const bgColor = bgColors[design] || bgColors['kraft'];
+  const borderStyle = design === 'polaroid' ? 'border: 1px solid #ddd; padding: 16px 16px 60px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' : 'border: 3px solid #2C4875; padding: 32px; box-shadow: 6px 6px 0px #B83232;';
+
+  const html = `
+    <div style="font-family: 'Georgia', serif; background-color: #6B8BAE; padding: 40px 20px; text-align: center;">
+      <div style="max-width: 500px; margin: 0 auto; background-color: ${bgColor}; ${borderStyle} color: #2A1F14; text-align: left; position: relative;">
+        <h2 style="font-family: 'Georgia', serif; font-size: 24px; color: #B83232; margin-top: 0;">Hey there! 🌸</h2>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
+          Your friend <strong>${senderName}</strong> sent you a digital bloom to check in on you.
+        </p>
+        
+        <div style="background: rgba(255,255,255,0.5); padding: 20px; border-radius: 8px; font-style: italic; font-size: 18px; border-left: 4px solid #B83232;">
+          "${message}"
+        </div>
+        
+        <p style="font-size: 14px; margin-top: 32px; color: #555;">
+          With love,<br/>
+          <strong>Project MindBloom</strong>
+        </p>
+      </div>
+      <div style="max-width: 500px; margin: 20px auto 0; text-align: center; color: #F5EBD8; font-size: 12px; font-family: sans-serif;">
+        This was sent via Project MindBloom — a youth mental health movement. <br/>
+        If you are struggling, you are not alone. Visit <a href="https://projectmindbloom.org" style="color: #F0D0C8;">projectmindbloom.org</a>.
+      </div>
+    </div>
+  `;
+
+  try {
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+      console.log('Sending Bloom (SIMULATED due to no credentials):', friendEmail);
+      return res.json({ success: true, simulated: true });
+    }
+
+    await transporter.sendMail({
+      from: `"Project MindBloom" <${process.env.GMAIL_USER}>`,
+      to: friendEmail,
+      subject: `${senderName} sent you a Bloom! 🌸`,
+      html: html
+    });
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('Email error:', err);
+    return res.status(500).json({ error: 'Failed to send email.' });
+  }
+});
 
 /* Admin: delete a story by ID (requires secret key header) */
 app.delete('/api/stories/:id', async (req, res) => {

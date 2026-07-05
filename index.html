@@ -2102,6 +2102,64 @@
 </section>
 
 <!-- ============================================================
+     SEND A BLOOM SECTION
+============================================================ -->
+<section id="bloom" style="padding: 64px 20px; background: var(--cream); position: relative; border-top: 3px solid var(--navy-dark); border-bottom: 3px dashed var(--kraft-dark);">
+  <div class="wrap" style="max-width: 800px; text-align: center;">
+    <h2 class="section-title">Send a Bloom <span style="font-size: 1.4em;">🌸</span></h2>
+    <p style="font-family: var(--font-classic); color: rgba(42,31,20,0.7); max-width: 500px; margin: 0 auto 32px; line-height: 1.6;">
+      Check in on a friend. Send them a digital postcard to let them know you're thinking about them. You're not alone, and neither are they.
+    </p>
+
+    <div class="kraft-card lined" style="text-align: left; position: relative; max-width: 600px; margin: 0 auto;">
+      <div class="pin pin-tl" aria-hidden="true">📌</div>
+      <div class="pin pin-tr" aria-hidden="true">📌</div>
+      
+      <form id="bloom-form" style="display: flex; flex-direction: column; gap: 16px;">
+        <div>
+          <label style="font-family: var(--font-script); font-size: 1.2rem; color: var(--navy-dark);">Friend's Email Address:</label>
+          <input type="email" id="bloom-email" required style="width: 100%; padding: 12px; border: 2px solid var(--denim-pale); border-radius: 6px; font-family: var(--font-body); font-size: 1rem; margin-top: 4px;" placeholder="friend@example.com" />
+        </div>
+        
+        <div>
+          <label style="font-family: var(--font-script); font-size: 1.2rem; color: var(--navy-dark);">Your Name:</label>
+          <input type="text" id="bloom-name" required style="width: 100%; padding: 12px; border: 2px solid var(--denim-pale); border-radius: 6px; font-family: var(--font-body); font-size: 1rem; margin-top: 4px;" placeholder="Your Name" />
+        </div>
+
+        <div>
+          <label style="font-family: var(--font-script); font-size: 1.2rem; color: var(--navy-dark);">Postcard Design:</label>
+          <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <label class="design-label" style="flex: 1; cursor: pointer; text-align: center;">
+              <input type="radio" name="bloom-design" value="kraft" checked style="display: none;" />
+              <div class="design-card" style="padding: 20px 8px; background: var(--cream); border: 2px solid var(--navy); border-radius: 4px;">Kraft</div>
+            </label>
+            <label class="design-label" style="flex: 1; cursor: pointer; text-align: center;">
+              <input type="radio" name="bloom-design" value="floral" style="display: none;" />
+              <div class="design-card" style="padding: 20px 8px; background: var(--red-pale); border: 2px solid transparent; border-radius: 4px;">Floral</div>
+            </label>
+            <label class="design-label" style="flex: 1; cursor: pointer; text-align: center;">
+              <input type="radio" name="bloom-design" value="polaroid" style="display: none;" />
+              <div class="design-card" style="padding: 20px 8px; background: #fff; border: 2px solid transparent; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">Polaroid</div>
+            </label>
+          </div>
+        </div>
+        <style>
+          .design-label input:checked + .design-card { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(184,50,50,0.2) !important; transform: scale(1.02); }
+        </style>
+
+        <div>
+          <label style="font-family: var(--font-script); font-size: 1.2rem; color: var(--navy-dark);">Your Message:</label>
+          <textarea id="bloom-message" required rows="3" style="width: 100%; padding: 12px; border: 2px solid var(--denim-pale); border-radius: 6px; font-family: var(--font-body); font-size: 1rem; margin-top: 4px; resize: vertical;" placeholder="Just checking in on you!"></textarea>
+        </div>
+
+        <button type="submit" id="bloom-submit" class="cta-btn primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 14px; margin-top: 8px;">💌 Send Bloom</button>
+        <div id="bloom-banner" style="display: none; padding: 12px; border-radius: 6px; text-align: center; margin-top: 8px; font-weight: 500;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      VISION SECTION
 ============================================================ -->
 <section class="vision-section" aria-labelledby="vision-h2">
@@ -2834,6 +2892,52 @@
     } else {
       document.body.classList.add('calm-mode');
       localStorage.setItem('mindbloom_calm_mode', 'true');
+    }
+  });
+})();
+
+/* Send a Bloom Logic */
+(function() {
+  const form = document.getElementById('bloom-form');
+  const btn = document.getElementById('bloom-submit');
+  const banner = document.getElementById('bloom-banner');
+  if (!form) return;
+
+  function showBloomBanner(msg, type) {
+    banner.textContent = msg;
+    banner.style.display = 'block';
+    banner.style.backgroundColor = type === 'error' ? 'rgba(184,50,50,0.12)' : 'rgba(107,139,174,0.12)';
+    banner.style.border = type === 'error' ? '2px solid rgba(184,50,50,0.4)' : '2px solid rgba(107,139,174,0.35)';
+    banner.style.color = type === 'error' ? '#8B1A1A' : '#2C4875';
+    setTimeout(() => { banner.style.display = 'none'; }, 5000);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('bloom-email').value;
+    const name = document.getElementById('bloom-name').value;
+    const message = document.getElementById('bloom-message').value;
+    const design = document.querySelector('input[name="bloom-design"]:checked').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending... ⏳';
+    
+    try {
+      const res = await fetch('/api/bloom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ friendEmail: email, senderName: name, message, design })
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || 'Failed to send');
+
+      showBloomBanner('🌸 Bloom sent successfully! You just made their day.', 'success');
+      form.reset();
+    } catch(err) {
+      showBloomBanner('🔌 Error: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '💌 Send Bloom';
     }
   });
 })();
