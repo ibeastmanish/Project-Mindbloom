@@ -271,8 +271,15 @@
     .nav-hbg {
       display: none; flex-direction: column; gap: 5px;
       background: none; border: none; cursor: pointer; padding: 4px;
+      transition: all 0.3s ease;
     }
-    .nav-hbg span { display: block; width: 22px; height: 2px; background: var(--cream); }
+    .nav-hbg span { 
+      display: block; width: 22px; height: 2px; background: var(--cream); 
+      transition: all 0.3s ease;
+    }
+    .nav-hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hbg.open span:nth-child(2) { opacity: 0; }
+    .nav-hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     /* ============================================================
        HERO — crumpled denim with gingham corners
@@ -1144,6 +1151,11 @@
       height: 1px;
       background: linear-gradient(90deg, rgba(184,50,50,0.2), transparent);
     }
+    .pillar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
     .pillar {
       display: flex;
       flex-direction: column;
@@ -1611,8 +1623,59 @@
     @media (max-width: 768px) {
       .wrap { padding: 0 16px; }
       .nav-bar { padding: 0 16px; }
-      .nav-links { display: none; }
-      .nav-hbg { display: flex; }
+      .nav-logo { font-size: 1.3rem; }
+      
+      /* Mobile Menu Styles */
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 62px; 
+        left: 0; 
+        right: 0;
+        background: var(--navy-dark);
+        padding: 0 24px;
+        gap: 8px;
+        border-bottom: 4px solid var(--red);
+        z-index: 99;
+        
+        /* Animation */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, visibility 0.4s;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      }
+      .nav-links.open {
+        max-height: 500px;
+        opacity: 1;
+        visibility: visible;
+        padding: 24px 24px 32px;
+      }
+      
+      /* Mobile Menu Links */
+      .nav-links a {
+        font-size: 1.1rem;
+        padding: 12px 16px;
+        text-align: center;
+        width: 100%;
+        display: block;
+      }
+      .nav-links li {
+        width: 100%;
+      }
+      .nav-join, #calm-toggle {
+        margin-top: 8px;
+        width: 100% !important;
+        text-align: center;
+        padding: 14px !important;
+        font-size: 1.1rem !important;
+        border-radius: 12px !important;
+        display: block;
+      }
+
+      .nav-hbg { display: flex; z-index: 101; }
 
       /* Hero */
       .hero { padding-top: 62px; }
@@ -1663,9 +1726,19 @@
 
       /* Vision */
       .vision-left { padding: 40px 16px; }
-      .vision-right { padding: 32px 16px; }
+      .vision-right { padding: 32px 16px; margin: 32px 16px; border-radius: 16px; }
       .vision-quote-red { font-size: clamp(1.4rem, 6vw, 2rem); }
       .vision-quote-script { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+      .pillar-wrapper {
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        margin-right: -16px; 
+        padding-right: 16px;
+      }
+      .pillar-wrapper::-webkit-scrollbar { display: none; }
+      .pillar { scroll-snap-align: center; min-width: 260px; }
 
       /* Join */
       .join-h-red { font-size: clamp(2.4rem, 12vw, 3.8rem); }
@@ -2316,11 +2389,13 @@
     </div>
     <div class="vision-right fade-up" style="transition-delay:0.1s;">
       <p class="vision-right-label">What Makes Us Different</p>
-      <div class="pillar"><h4>By Youth, For Youth</h4><p>Student volunteers leading every team — design, events, content, outreach.</p></div>
-      <div class="pillar"><h4>Empathy First, Always</h4><p>Not clinical. Not intimidating. Warm, safe, and human above all else.</p></div>
-      <div class="pillar"><h4>Creativity as Healing</h4><p>Art, writing, music, football — every form of expression is welcome.</p></div>
-      <div class="pillar"><h4>Football × Mental Health</h4><p>Partnering with Pune Ballers for MindBloom on the Pitch campaigns.</p></div>
-      <div class="pillar"><h4>Growth, Not Perfection</h4><p>Healing looks different for everyone. We meet you where you are.</p></div>
+      <div class="pillar-wrapper">
+        <div class="pillar"><h4>By Youth, For Youth</h4><p>Student volunteers leading every team — design, events, content, outreach.</p></div>
+        <div class="pillar"><h4>Empathy First, Always</h4><p>Not clinical. Not intimidating. Warm, safe, and human above all else.</p></div>
+        <div class="pillar"><h4>Creativity as Healing</h4><p>Art, writing, music, football — every form of expression is welcome.</p></div>
+        <div class="pillar"><h4>Football × Mental Health</h4><p>Partnering with Pune Ballers for MindBloom on the Pitch campaigns.</p></div>
+        <div class="pillar"><h4>Growth, Not Perfection</h4><p>Healing looks different for everyone. We meet you where you are.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -3068,20 +3143,13 @@
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded')==='true';
     btn.setAttribute('aria-expanded', String(!open));
-    if (!open) {
-      Object.assign(links.style, {
-        display:'flex', flexDirection:'column', position:'absolute',
-        top:'62px', left:'0', right:'0',
-        background:' #1A2E4F', padding:'16px 24px 24px',
-        borderBottom:'3px solid #B83232', zIndex:'99', gap:'2px'
-      });
-    } else { 
-      links.removeAttribute('style'); 
-    }
+    btn.classList.toggle('open', !open);
+    links.classList.toggle('open', !open);
   });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.removeAttribute('style'); 
-    btn.setAttribute('aria-expanded','false');
+  links.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => {
+    btn.classList.remove('open');
+    links.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
   }));
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768) {
