@@ -1742,19 +1742,30 @@
     }
     .sticky-helpline:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy-dark); }
     
-    .sticky-chat {
-      position: fixed; bottom: 74px; right: 24px; z-index: 999;
-      background: var(--navy-dark); color: var(--cream);
-      font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
-      padding: 12px 20px; border-radius: 100px;
-      border: 2px solid var(--red); box-shadow: 4px 4px 0 var(--red);
-      cursor: pointer; display: flex; align-items: center; gap: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
+    @keyframes dropDownSuspended {
+      0% { opacity: 0; transform: translateY(-100%) scale(0.95); }
+      60% { transform: translateY(5%) scale(1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .sticky-chat:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); }
     
+    .suspended-chat-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
+    .suspended-chat-modal::backdrop { background: rgba(42, 31, 20, 0.7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    
+    .suspended-chat-inner { 
+      width: 90vw; max-width: 600px; padding: 40px 32px 32px; position: relative; 
+      animation: dropDownSuspended 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      cursor: crosshair;
+    }
+    .suspended-chat-inner::before, .suspended-chat-inner::after {
+      content: ""; position: absolute; top: -100vh; width: 40px; height: 100vh;
+      background-image: url('images/branches.png');
+      background-size: cover; background-repeat: repeat-y; z-index: -1;
+    }
+    .suspended-chat-inner::before { left: 40px; }
+    .suspended-chat-inner::after { right: 40px; }
+
     .chat-messages {
-      height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; padding: 10px; border: 2px solid var(--navy); border-radius: 4px; background: rgba(255,255,255,0.5);
+      height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; padding: 10px; border: 2px solid var(--navy); border-radius: 4px; background: rgba(255,255,255,0.7);
     }
     .chat-bubble { padding: 10px 14px; border-radius: 12px; max-width: 85%; font-size: 0.95rem; line-height: 1.4; font-family: var(--font-body); }
     .chat-user { background: var(--navy-dark); color: var(--white); align-self: flex-end; border-bottom-right-radius: 2px; }
@@ -1763,7 +1774,7 @@
     .help-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
     .help-modal::backdrop { background: rgba(42, 31, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
     .help-modal-inner { width: 90vw; max-width: 400px; padding: 40px 32px 32px; position: relative; }
-    #close-helpline {
+    #close-helpline, #close-chat {
       position: absolute; top: 12px; right: 16px; background: none; border: none;
       font-size: 1.8rem; color: var(--ink); cursor: pointer; z-index: 10;
     }
@@ -1914,24 +1925,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     AI SENTIMENT TRIAGE
-============================================================ -->
-<section style="background:var(--navy-dark); padding:40px 20px; border-bottom:6px solid var(--red);" aria-labelledby="ai-h2">
-  <div class="wrap" style="max-width:800px; margin:0 auto; text-align:center;">
-    <h2 id="ai-h2" style="font-family:var(--font-classic); color:var(--white); margin-bottom:8px; font-size: 2.2rem;">Tell us what's on your mind...</h2>
-    <p style="color:var(--cream); font-size:1.1rem; margin-bottom:24px;">Our secure AI will instantly guide you to the right space.</p>
-    
-    <form id="sentiment-form" style="position:relative; width:100%;">
-      <textarea id="sentiment-input" rows="3" style="width:100%; padding:16px; border-radius:8px; border:3px solid var(--red); font-family:var(--font-body); font-size:1.1rem; box-shadow:6px 6px 0 rgba(255,255,255,0.1); resize:vertical; background-color: var(--cream);" placeholder="I'm feeling overwhelmed today..." required></textarea>
-      
-      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
-        <span id="sentiment-status" style="color:var(--red-pale); font-weight:bold; font-size:0.9rem; text-align:left;"></span>
-        <button type="submit" id="sentiment-btn" class="btn-scrap btn-red">Share Securely</button>
-      </div>
-    </form>
-  </div>
-</section>
+
 
 <!-- MARQUEE STRIP -->
 <div class="marquee-section" aria-hidden="true">
@@ -1955,6 +1949,19 @@
     <div class="marquee-item"><span class="m-star">✦</span> Break The Stigma</div>
   </div>
 </div>
+
+<!-- ============================================================
+     BLOOMBOT CHAT TRIGGER
+============================================================ -->
+<section style="background:var(--cream); padding:80px 20px; border-bottom:6px solid var(--navy-dark); position:relative; overflow:hidden;" aria-labelledby="chat-trigger-h2">
+  <div class="wrap" style="max-width:800px; margin:0 auto; text-align:center; position:relative; z-index:2;">
+    <div class="fade-up">
+      <h2 id="chat-trigger-h2" style="font-family:var(--font-classic); color:var(--navy-dark); font-size: 2.5rem; margin-bottom:12px;">Not feeling okay?</h2>
+      <p style="color:var(--ink); font-size:1.1rem; margin-bottom:32px; font-family:var(--font-body);">Express it with BloomBot. A safe, AI-powered peer listener hanging around whenever you need to vent.</p>
+      <button id="trigger-bloombot" class="btn-scrap btn-red" style="font-size:1.2rem; padding:16px 32px; animation: heartbeat 2s infinite;">💬 Chat with BloomBot</button>
+    </div>
+  </div>
+</section>
 
 <!-- ============================================================
      WHAT WE DO
@@ -2606,21 +2613,20 @@
 </dialog>
 
 <!-- AI CHAT MODAL -->
-<button id="chat-btn" class="sticky-chat" aria-label="AI Peer Listener">💬 BloomBot</button>
-<dialog id="chat-modal" class="help-modal">
-  <div class="help-modal-inner kraft-card lined">
+<dialog id="chat-modal" class="suspended-chat-modal">
+  <div class="suspended-chat-inner kraft-card lined">
     <button id="close-chat" aria-label="Close modal">&times;</button>
     <div class="pin pin-tc">📌</div>
-    <h2 class="hero-card-script" style="text-align:center; font-size: 2rem; margin-top: 10px;">BloomBot</h2>
-    <p style="text-align:center; font-size: 0.85rem; color: #555; margin-bottom: 15px;">I'm an AI peer listener, here to chat. 🌻</p>
+    <h2 class="hero-card-script" style="text-align:center; font-size: 2.8rem; margin-top: 10px;">BloomBot</h2>
+    <p style="text-align:center; font-size: 1rem; color: #555; margin-bottom: 20px;">I'm an AI peer listener, here to chat. 🌻</p>
     
     <div id="chat-messages" class="chat-messages">
       <div class="chat-bubble chat-bot">Hey there! I'm BloomBot. How are you feeling today?</div>
     </div>
     
     <form id="chat-form" style="display:flex; gap:8px;">
-      <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1; padding:10px; border-radius:4px; border:2px solid var(--navy-dark); font-family:var(--font-body);" required autocomplete="off">
-      <button type="submit" class="btn-scrap btn-red" style="padding:10px 16px;">Send</button>
+      <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1; padding:12px; border-radius:4px; border:2px solid var(--navy-dark); font-family:var(--font-body);" required autocomplete="off">
+      <button type="submit" class="btn-scrap btn-red" style="padding:12px 20px;">Send</button>
     </form>
   </div>
 </dialog>
@@ -3158,62 +3164,7 @@
   }
 })();
 
-/* AI Sentiment Routing Logic */
-(function() {
-  const form = document.getElementById('sentiment-form');
-  const input = document.getElementById('sentiment-input');
-  const btn = document.getElementById('sentiment-btn');
-  const status = document.getElementById('sentiment-status');
 
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      btn.textContent = 'Analyzing...';
-      btn.disabled = true;
-      status.textContent = '';
-
-      try {
-        const res = await fetch('/api/analyze-sentiment', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
-        });
-        
-        const data = await res.json();
-        
-        if (data.recommendedAction === 'show_crisis_banner') {
-          // Immediately trigger the crisis banner override
-          const banner = document.getElementById('crisis-banner');
-          if (banner) {
-            banner.style.display = 'block';
-            banner.style.animation = 'shake 0.5s';
-          }
-          status.innerHTML = `<span style="color:#FFF;">Please look at the emergency banner below. Help is available.</span>`;
-        } else if (data.recommendedAction === 'scroll_to_stories') {
-          status.textContent = `You are not alone in feeling ${data.primaryEmotion}. Routing you to community stories...`;
-          setTimeout(() => {
-            document.getElementById('stories').scrollIntoView({ behavior: 'smooth' });
-            input.value = '';
-          }, 1500);
-        } else {
-          status.textContent = `Thank you for sharing. Showing you some helpful resources.`;
-          setTimeout(() => {
-            document.getElementById('what').scrollIntoView({ behavior: 'smooth' });
-            input.value = '';
-          }, 1500);
-        }
-      } catch (err) {
-        status.textContent = 'Secure connection failed. Please try again.';
-      } finally {
-        btn.textContent = 'Share Securely';
-        btn.disabled = false;
-      }
-    });
-  }
-})();
 
 /* Calm Mode Logic */
 (function() {
@@ -3282,7 +3233,7 @@
 
 /* AI Chat Logic */
 (function() {
-  const btn = document.getElementById('chat-btn');
+  const btn = document.getElementById('trigger-bloombot');
   const modal = document.getElementById('chat-modal');
   const close = document.getElementById('close-chat');
   const form = document.getElementById('chat-form');

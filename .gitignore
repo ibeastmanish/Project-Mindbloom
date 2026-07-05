@@ -2,3 +2,4 @@ node_modules/
 mindbloom.db*
 .vercel
 .env
+*.env*
