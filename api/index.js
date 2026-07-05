@@ -32,6 +32,9 @@ async function initDB() {
         created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
     `;
+    await sql`
+      ALTER TABLE stories ADD COLUMN IF NOT EXISTS reactions JSONB DEFAULT '{"heart": 0, "hug": 0, "bloom": 0}'::jsonb;
+    `;
   } catch (err) {
     console.error('DB Init error (make sure DATABASE_URL is set):', err);
   }
@@ -186,6 +189,32 @@ app.get('/api/stories/count', async (_req, res) => {
     return res.json({ total: parseInt(result[0].total) });
   } catch (err) {
     return res.status(500).json({ error: 'Could not count stories.' });
+  }
+});
+
+app.post('/api/stories/:id/react', async (req, res) => {
+  await initDB();
+  const id = parseInt(req.params.id, 10);
+  if (!id) return res.status(400).json({ error: 'Invalid id' });
+  const { type } = req.body;
+  if (!['heart', 'hug', 'bloom'].includes(type)) return res.status(400).json({ error: 'Invalid reaction type' });
+  
+  try {
+    const result = await sql`
+      UPDATE stories 
+      SET reactions = jsonb_set(
+        COALESCE(reactions, '{"heart": 0, "hug": 0, "bloom": 0}'::jsonb), 
+        array[${type}], 
+        (COALESCE((reactions->>${type})::int, 0) + 1)::text::jsonb
+      )
+      WHERE id = ${id}
+      RETURNING reactions;
+    `;
+    if (result.length === 0) return res.status(404).json({ error: 'Story not found' });
+    return res.json({ success: true, reactions: result[0].reactions });
+  } catch (err) {
+    console.error('DB react error:', err);
+    return res.status(500).json({ error: err.message });
   }
 });
 

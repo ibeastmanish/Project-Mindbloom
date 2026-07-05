@@ -35,6 +35,23 @@
       --font-body:    'Plus Jakarta Sans', sans-serif;
       --font-classic: 'Libre Baskerville', Georgia, serif;
     }
+    
+    /* ============================================================
+       CALM MODE
+    ============================================================ */
+    body.calm-mode {
+      --red: #C58B8B;
+      --red-light: #D4A3A3;
+      --navy: #5E718B;
+      --navy-dark: #3F5169;
+      --denim: #8CA0B3;
+      --gingham-bg: #F5EBD8;
+    }
+    body.calm-mode *, body.calm-mode *::before, body.calm-mode *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
 
     /* ============================================================
        RESET & BASE
@@ -1700,6 +1717,17 @@
       .bento-card { padding: 20px 16px; }
       .sticker-grid { grid-template-columns: 1fr; }
     }
+    .reactions-bar {
+      display: flex; gap: 8px; justify-content: center; margin-top: 10px;
+    }
+    .react-btn {
+      background: rgba(255,255,255,0.4); border: 1px solid rgba(0,0,0,0.1); 
+      border-radius: 12px; padding: 2px 6px; font-size: 0.75rem; cursor: pointer;
+      display: flex; align-items: center; gap: 4px; transition: all 0.2s;
+    }
+    .react-btn:hover { background: rgba(255,255,255,0.8); transform: scale(1.05); }
+    .react-btn.reacted { background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.3); font-weight: bold; }
+    
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
       .logo-bloom { animation: none; }
@@ -1740,6 +1768,7 @@
       <li><a href="#calendar">Calendar</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#join" class="nav-join">Join Us</a></li>
+      <li><button id="calm-toggle" class="nav-join" style="background:var(--navy-dark); color:var(--white); cursor:pointer;">🌙 Calm Mode</button></li>
     </ul>
     <button class="nav-hbg" id="hamburger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -2325,6 +2354,15 @@
   </div>
 </footer>
 
+<!-- CRISIS BANNER -->
+<div id="crisis-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; background:var(--navy-dark); color:var(--white); padding:16px 24px; text-align:center; z-index:99999; border-top:3px solid var(--red); box-shadow:0 -4px 12px rgba(0,0,0,0.15);">
+  <span style="font-family:var(--font-classic); font-weight:700; margin-right:12px;">Need Help Now?</span>
+  <span style="font-size:0.95rem;">Reach out to global crisis hotlines. You are not alone. 
+    <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" style="color:var(--red-pale); font-weight:bold; text-decoration:underline; margin-left:8px;">Find A Helpline</a>
+  </span>
+  <button id="close-crisis" aria-label="Close crisis banner" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer;">&times;</button>
+</div>
+
 <!-- ============================================================
      JAVASCRIPT
 ============================================================ -->
@@ -2529,11 +2567,43 @@
     const time = story.created_at
       ? new Date(story.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' })
       : '';
+      
+    let r = { heart: 0, hug: 0, bloom: 0 };
+    try { if (story.reactions) r = typeof story.reactions === 'string' ? JSON.parse(story.reactions) : story.reactions; } catch(e){}
+
     note.innerHTML =
       `<div class="pin" aria-hidden="true" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:1.4rem;">📌</div>` +
       `<span class="s-emoji">${story.emoji || '🌸'}</span>` +
       `"${story.text}"` +
-      (time ? `<span style="display:block;font-size:0.6rem;opacity:0.4;margin-top:6px;">${time}</span>` : '');
+      (time ? `<span style="display:block;font-size:0.6rem;opacity:0.4;margin-top:6px;">${time}</span>` : '') +
+      `<div class="reactions-bar">
+         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_heart') ? 'reacted' : ''}" data-type="heart">❤️ <span>${r.heart||0}</span></button>
+         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_hug') ? 'reacted' : ''}" data-type="hug">🫂 <span>${r.hug||0}</span></button>
+         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_bloom') ? 'reacted' : ''}" data-type="bloom">🌸 <span>${r.bloom||0}</span></button>
+       </div>`;
+
+    note.querySelectorAll('.react-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const type = btn.dataset.type;
+        const reactedKey = 'mindbloom_reacted_' + story.id + '_' + type;
+        if (localStorage.getItem(reactedKey)) return; 
+        
+        const span = btn.querySelector('span');
+        span.textContent = parseInt(span.textContent) + 1;
+        btn.classList.add('reacted');
+        localStorage.setItem(reactedKey, '1');
+
+        try {
+          await fetch('/api/stories/' + story.id + '/react', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type })
+          });
+        } catch(err) { console.error('React failed', err); }
+      });
+    });
+
     return note;
   }
 
@@ -2732,6 +2802,40 @@
     }
     tilesEl.innerHTML = tilesHtml;
   }
+})();
+
+/* Crisis Banner Logic */
+(function() {
+  const banner = document.getElementById('crisis-banner');
+  const closeBtn = document.getElementById('close-crisis');
+  if (banner && closeBtn) {
+    if (!localStorage.getItem('mindbloom_crisis_closed')) {
+      banner.style.display = 'block';
+    }
+    closeBtn.addEventListener('click', () => {
+      banner.style.display = 'none';
+      localStorage.setItem('mindbloom_crisis_closed', '1');
+    });
+  }
+})();
+
+/* Calm Mode Logic */
+(function() {
+  const btn = document.getElementById('calm-toggle');
+  if (!btn) return;
+  const isCalm = localStorage.getItem('mindbloom_calm_mode') === 'true';
+  if (isCalm) document.body.classList.add('calm-mode');
+
+  btn.addEventListener('click', () => {
+    const isCurrentlyCalm = document.body.classList.contains('calm-mode');
+    if (isCurrentlyCalm) {
+      document.body.classList.remove('calm-mode');
+      localStorage.setItem('mindbloom_calm_mode', 'false');
+    } else {
+      document.body.classList.add('calm-mode');
+      localStorage.setItem('mindbloom_calm_mode', 'true');
+    }
+  });
 })();
 </script>
 </body>
