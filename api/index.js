@@ -8,6 +8,7 @@ const { neon } = require('@neondatabase/serverless');
 const cors = require('cors');
 const path = require('path');
 const nodemailer = require('nodemailer');
+const { GoogleGenAI } = require('@google/genai');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -35,6 +36,13 @@ async function initDB() {
     `;
     await sql`
       ALTER TABLE stories ADD COLUMN IF NOT EXISTS reactions JSONB DEFAULT '{"heart": 0, "hug": 0, "bloom": 0}'::jsonb;
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS subscribers (
+        id            SERIAL PRIMARY KEY,
+        email         VARCHAR(255) UNIQUE NOT NULL,
+        created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
     `;
   } catch (err) {
     console.error('DB Init error (make sure DATABASE_URL is set):', err);
@@ -216,6 +224,208 @@ app.post('/api/stories/:id/react', async (req, res) => {
   } catch (err) {
     console.error('DB react error:', err);
     return res.status(500).json({ error: err.message });
+  }
+});
+
+// Newsletter Subscription Endpoint
+app.post('/api/subscribe', express.json(), async (req, res) => {
+  const { email } = req.body;
+  if (!email || typeof email !== 'string' || !email.includes('@')) {
+    return res.status(400).json({ error: 'Please provide a valid email address.' });
+  }
+
+  const ip = getIP(req);
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Slow down! Too many requests.' });
+  }
+
+  try {
+    // 1. Save to database
+    await sql`
+      INSERT INTO subscribers (email)
+      VALUES (${email.trim().toLowerCase()})
+      ON CONFLICT (email) DO NOTHING
+    `;
+
+    // 2. Send automated welcome email
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      const transporter = nodemailer.createTransport({
+        host: 'smtp-relay.brevo.com',
+        port: 587,
+        secure: false, // true for 465, false for other ports
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASS,
+        },
+      });
+
+      const welcomeHtml = `
+        <div style="background: linear-gradient(135deg, #F9E4E8, #E6CFA1); padding: 40px 20px; font-family: 'Helvetica Neue', Arial, sans-serif;">
+          <div style="max-width: 600px; margin: 0 auto; background-color: #fff; padding: 0; border: 4px solid #2C4875; box-shadow: 12px 12px 0px #D65A7A; position: relative; overflow: hidden;">
+            
+            <!-- Hero Block -->
+            <div style="background-color: #F4B36D; padding: 50px 30px; text-align: left; border-bottom: 4px solid #2C4875; position: relative;">
+              <div style="position: absolute; top: -10px; right: -10px; font-size: 80px; opacity: 0.2; transform: rotate(15deg);">🌸</div>
+              <h1 style="font-family: 'Georgia', serif; font-size: 42px; color: #2C4875; line-height: 1.1; margin: 0; text-shadow: 2px 2px 0px #fff;">
+                WELCOME TO <br>
+                <span style="background-color: #D65A7A; color: #fff; padding: 0 10px; text-shadow: none;">THE WEEKLY BLOOM.</span>
+              </h1>
+            </div>
+            
+            <!-- Body Block 1 -->
+            <div style="padding: 40px 30px; background-color: #F9E4E8;">
+              <p style="font-size: 22px; color: #B83232; font-weight: bold; margin-top: 0;">
+                You are officially part of a youth mental health movement.
+              </p>
+              
+              <div style="background-color: #fff; border: 3px solid #2C4875; padding: 20px; box-shadow: 6px 6px 0px #4F7B91; margin: 30px 0;">
+                <p style="font-size: 18px; color: #2C4875; line-height: 1.6; margin: 0; font-weight: 500;">
+                  Every single week, expect a burst of positivity in your inbox. We're delivering <span style="background-color: #E6CFA1; font-weight: bold; padding: 2px 6px; border: 1px solid #2C4875;">mental health tips</span>, <span style="background-color: #F4B36D; font-weight: bold; padding: 2px 6px; border: 1px solid #2C4875;">affirmations</span>, and the absolute best stories from our community.
+                </p>
+              </div>
+              
+              <p style="font-size: 18px; color: #2C4875; line-height: 1.6; font-weight: bold;">
+                We are so incredibly happy to have you here. You are not alone on this journey.
+              </p>
+            </div>
+            
+            <!-- Footer Block -->
+            <div style="background-color: #2C4875; padding: 40px 30px; text-align: center; border-top: 4px dashed #F4B36D;">
+              <h2 style="font-family: 'Georgia', serif; font-size: 32px; color: #F9E4E8; margin-top: 0; margin-bottom: 10px;">
+                Stay Blooming! 🌻
+              </h2>
+              <p style="font-size: 18px; color: #E6CFA1; font-weight: bold; margin-bottom: 30px;">
+                — The MindBloom Team
+              </p>
+              
+              <div style="background-color: #D65A7A; padding: 15px; border: 2px solid #F9E4E8;">
+                <a href="https://projectmindbloomorg.vercel.app" style="color: #fff; text-decoration: none; font-size: 18px; font-weight: bold; letter-spacing: 1px;">
+                  PROJECTMINDBLOOMORG.VERCEL.APP
+                </a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      `;
+
+      await transporter.sendMail({
+        from: '"Project Mindbloom" <mindbloom.s@yahoo.com>',
+        to: email.trim().toLowerCase(),
+        subject: "Welcome to the Weekly Bloom! 🌸",
+        html: welcomeHtml,
+      });
+    }
+
+    return res.json({ success: true, message: 'Thank you for subscribing to the Weekly Bloom! 🌸 (Welcome email sent!)' });
+  } catch (err) {
+    console.error('Error saving subscriber or sending email:', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+
+/* ── Analyze Sentiment (Gemini API) ──────────────────────── */
+app.post('/api/analyze-sentiment', express.json(), async (req, res) => {
+  const { text } = req.body;
+  if (!text || typeof text !== 'string') {
+    return res.status(400).json({ error: 'Please provide text to analyze.' });
+  }
+
+  const ip = getIP(req);
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Slow down! Too many requests.' });
+  }
+
+  try {
+    if (!process.env.GEMINI_API_KEY) {
+      console.warn("GEMINI_API_KEY is not set. Falling back to default low-risk response.");
+      return res.json({ riskLevel: "low", primaryEmotion: "neutral", recommendedAction: "scroll_to_stories" });
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    
+    const prompt = `You are a crisis and sentiment triage engine for a youth mental health NGO.
+Analyze the following text and determine the user's state of mind.
+Output strictly JSON matching this schema:
+{
+  "riskLevel": "high" | "medium" | "low",
+  "primaryEmotion": string (e.g. "lonely", "anxious", "suicidal", "overwhelmed"),
+  "recommendedAction": "show_crisis_banner" | "scroll_to_stories" | "show_resources"
+}
+
+Rules:
+- If there is ANY hint of severe distress, self-harm, or suicidal ideation, set riskLevel to "high" and recommendedAction to "show_crisis_banner".
+- If the user feels alone or isolated, recommendedAction should be "scroll_to_stories".
+- Otherwise, recommendedAction can be "show_resources".
+
+Text to analyze: "${text}"
+`;
+
+    const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
+            responseMimeType: "application/json",
+            temperature: 0.1
+        }
+    });
+
+    let result;
+    try {
+      result = JSON.parse(response.text);
+    } catch(e) {
+      result = { riskLevel: "medium", primaryEmotion: "unknown", recommendedAction: "show_resources" };
+    }
+    return res.json(result);
+  } catch (err) {
+    console.error('Error analyzing sentiment:', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
+
+/* ── AI Peer Listener Chat (Gemini API) ──────────────────── */
+app.post('/api/chat', express.json(), async (req, res) => {
+  const { history } = req.body;
+  
+  if (!history || !Array.isArray(history)) {
+    return res.status(400).json({ error: 'Please provide valid chat history.' });
+  }
+
+  const ip = getIP(req);
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Slow down! Too many requests.' });
+  }
+
+  try {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.json({ text: "I'm currently offline (API Key missing), but I'm here for you in spirit! 🌻" });
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+    const systemInstruction = `You are "BloomBot", a warm, empathetic, and motivating peer listener for Project MindBloom, a youth mental health NGO.
+Your tone is conversational, non-judgmental, and young adult friendly. 
+CRITICAL RULES:
+1. You are a peer listener, NOT a licensed therapist. If asked for clinical advice, gently remind them of this.
+2. If the user mentions self-harm, suicide, or severe crisis, you MUST gently urge them to seek immediate professional help and output the exact string "[CRISIS_TRIGGER]" at the end of your message so the frontend can activate the crisis banner.
+3. Keep responses concise (2-4 sentences max) to mimic messaging. 
+4. Be deeply supportive. Validate their feelings before offering motivation.`;
+
+    const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: history,
+        config: {
+            systemInstruction: systemInstruction,
+            temperature: 0.7
+        }
+    });
+
+    return res.json({ text: response.text });
+  } catch (err) {
+    console.error('Error in AI chat:', err);
+    return res.status(500).json({ error: 'Internal server error.' });
   }
 });
 

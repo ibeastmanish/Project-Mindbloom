@@ -1742,6 +1742,24 @@
     }
     .sticky-helpline:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy-dark); }
     
+    .sticky-chat {
+      position: fixed; bottom: 74px; right: 24px; z-index: 999;
+      background: var(--navy-dark); color: var(--cream);
+      font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
+      padding: 12px 20px; border-radius: 100px;
+      border: 2px solid var(--red); box-shadow: 4px 4px 0 var(--red);
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .sticky-chat:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); }
+    
+    .chat-messages {
+      height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; padding: 10px; border: 2px solid var(--navy); border-radius: 4px; background: rgba(255,255,255,0.5);
+    }
+    .chat-bubble { padding: 10px 14px; border-radius: 12px; max-width: 85%; font-size: 0.95rem; line-height: 1.4; font-family: var(--font-body); }
+    .chat-user { background: var(--navy-dark); color: var(--white); align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-bot { background: var(--cream); color: var(--navy-dark); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--navy-dark); }
+    
     .help-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
     .help-modal::backdrop { background: rgba(42, 31, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
     .help-modal-inner { width: 90vw; max-width: 400px; padding: 40px 32px 32px; position: relative; }
@@ -1893,6 +1911,25 @@
 
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AI SENTIMENT TRIAGE
+============================================================ -->
+<section style="background:var(--navy-dark); padding:40px 20px; border-bottom:6px solid var(--red);" aria-labelledby="ai-h2">
+  <div class="wrap" style="max-width:800px; margin:0 auto; text-align:center;">
+    <h2 id="ai-h2" style="font-family:var(--font-classic); color:var(--white); margin-bottom:8px; font-size: 2.2rem;">Tell us what's on your mind...</h2>
+    <p style="color:var(--cream); font-size:1.1rem; margin-bottom:24px;">Our secure AI will instantly guide you to the right space.</p>
+    
+    <form id="sentiment-form" style="position:relative; width:100%;">
+      <textarea id="sentiment-input" rows="3" style="width:100%; padding:16px; border-radius:8px; border:3px solid var(--red); font-family:var(--font-body); font-size:1.1rem; box-shadow:6px 6px 0 rgba(255,255,255,0.1); resize:vertical; background-color: var(--cream);" placeholder="I'm feeling overwhelmed today..." required></textarea>
+      
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+        <span id="sentiment-status" style="color:var(--red-pale); font-weight:bold; font-size:0.9rem; text-align:left;"></span>
+        <button type="submit" id="sentiment-btn" class="btn-scrap btn-red">Share Securely</button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -2439,6 +2476,44 @@
 </section>
 
 <!-- ============================================================
+     NEWSLETTER SECTION (BRAND MAXIMALISM)
+============================================================= -->
+<section class="newsletter-section" id="newsletter" style="position: relative; padding: 80px 20px; margin-bottom: 60px;">
+  <!-- Scrapbook decorative elements -->
+  <div class="wrap" style="max-width: 850px; text-align: center; position: relative;">
+    
+    <!-- Floating Emojis matching the vibe -->
+    <div style="position: absolute; top: -30px; left: -20px; font-size: 60px; transform: rotate(-15deg); z-index: 10;">🌸</div>
+    <div style="position: absolute; bottom: -20px; right: -20px; font-size: 50px; transform: rotate(20deg); z-index: 10;">✨</div>
+    
+    <!-- Main Scrapbook Block -->
+    <div style="background-color: #2C4875; padding: 70px 40px; border: 4px solid #B83232; box-shadow: 16px 16px 0px #F5B5C8, 16px 16px 0px 4px #B83232; position: relative; border-radius: 12px; transform: rotate(1deg);">
+      
+      <!-- Masking Tape Detail -->
+      <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 140px; height: 35px; background-color: rgba(255, 255, 255, 0.85); border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); z-index: 5;"></div>
+      <div style="position: absolute; bottom: 20px; left: -15px; transform: rotate(-45deg); width: 80px; height: 25px; background-color: rgba(255, 255, 255, 0.85); border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); z-index: 5;"></div>
+      
+      <div style="position: relative; z-index: 2;">
+        <h2 style="font-family: 'Outfit', sans-serif; font-size: 46px; color: #FFF; margin-bottom: 24px; font-weight: 900; text-shadow: 3px 3px 0px #B83232; line-height: 1.2; letter-spacing: -1px;">
+          GET THE <span style="background-color: #F5B5C8; color: #B83232; padding: 2px 12px; border: 3px solid #B83232; border-radius: 8px; display: inline-block; transform: rotate(-3deg);">WEEKLY BLOOM</span>
+        </h2>
+        
+        <p style="font-size: 20px; color: #F9E4E8; margin-bottom: 40px; font-weight: 500; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; border-bottom: 2px dashed #F5B5C8; padding-bottom: 20px;">
+          Join our community and get mental health tips, positive affirmations, and our best stories delivered to your inbox every week.
+        </p>
+        
+        <form id="newsletter-form" style="display: flex; flex-wrap: wrap; gap: 15px; max-width: 600px; margin: 0 auto; justify-content: center; align-items: stretch;">
+          <input type="email" id="newsletter-email" placeholder="Your email address..." required style="flex: 1; min-width: 250px; padding: 18px 24px; border-radius: 8px; border: 4px solid #B83232; font-size: 18px; outline: none; font-family: 'Outfit', sans-serif; font-weight: 600; box-shadow: 6px 6px 0px #F5B5C8; color: #2C4875;">
+          <button type="submit" style="background-color: #B83232; color: #FFF; border: 4px solid #F5B5C8; border-radius: 8px; padding: 0 35px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; cursor: pointer; box-shadow: 6px 6px 0px #F9E4E8; text-transform: uppercase; letter-spacing: 1px; transition: all 0.1s ease-in-out; display: flex; align-items: center;" onmousedown="this.style.transform='translate(4px, 4px)'; this.style.boxShadow='2px 2px 0px #F9E4E8';" onmouseup="this.style.transform='translate(0, 0)'; this.style.boxShadow='6px 6px 0px #F9E4E8';">SUBSCRIBE</button>
+        </form>
+        
+        <div id="newsletter-status" style="margin-top: 25px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px; min-height: 26px; display: inline-block; padding: 5px 15px; border-radius: 20px; background-color: #FFF; color: #B83232; box-shadow: 3px 3px 0px #F5B5C8; display: none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      FOOTER
 ============================================================ -->
 <footer role="contentinfo">
@@ -2496,7 +2571,7 @@
 <!-- CRISIS BANNER -->
 <div id="crisis-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; background:var(--navy-dark); color:var(--white); padding:16px 24px; text-align:center; z-index:99999; border-top:3px solid var(--red); box-shadow:0 -4px 12px rgba(0,0,0,0.15);">
   <span style="font-family:var(--font-classic); font-weight:700; margin-right:12px;">Need Help Now?</span>
-  <span style="font-size:0.95rem;">Reach out to global crisis hotlines. You are not alone. 
+  <span id="crisis-banner-content" style="font-size:0.95rem;">Reach out to global crisis hotlines. You are not alone. 
     <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" style="color:var(--red-pale); font-weight:bold; text-decoration:underline; margin-left:8px;">Find A Helpline</a>
   </span>
   <button id="close-crisis" aria-label="Close crisis banner" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer;">&times;</button>
@@ -2527,6 +2602,26 @@
     <div style="margin-top: 24px; text-align:center;">
       <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn-scrap btn-red" style="font-size: 0.8rem; padding: 10px 20px;">🌍 Global Resources</a>
     </div>
+  </div>
+</dialog>
+
+<!-- AI CHAT MODAL -->
+<button id="chat-btn" class="sticky-chat" aria-label="AI Peer Listener">💬 BloomBot</button>
+<dialog id="chat-modal" class="help-modal">
+  <div class="help-modal-inner kraft-card lined">
+    <button id="close-chat" aria-label="Close modal">&times;</button>
+    <div class="pin pin-tc">📌</div>
+    <h2 class="hero-card-script" style="text-align:center; font-size: 2rem; margin-top: 10px;">BloomBot</h2>
+    <p style="text-align:center; font-size: 0.85rem; color: #555; margin-bottom: 15px;">I'm an AI peer listener, here to chat. 🌻</p>
+    
+    <div id="chat-messages" class="chat-messages">
+      <div class="chat-bubble chat-bot">Hey there! I'm BloomBot. How are you feeling today?</div>
+    </div>
+    
+    <form id="chat-form" style="display:flex; gap:8px;">
+      <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1; padding:10px; border-radius:4px; border:2px solid var(--navy-dark); font-family:var(--font-body);" required autocomplete="off">
+      <button type="submit" class="btn-scrap btn-red" style="padding:10px 16px;">Send</button>
+    </form>
   </div>
 </dialog>
 
@@ -3022,17 +3117,100 @@
   }
 })();
 
-/* Crisis Banner Logic */
-(function() {
+/* Crisis Banner Logic with Geo-Targeting */
+(async function() {
   const banner = document.getElementById('crisis-banner');
   const closeBtn = document.getElementById('close-crisis');
-  if (banner && closeBtn) {
+  const contentSpan = document.getElementById('crisis-banner-content');
+  
+  if (banner && closeBtn && contentSpan) {
     if (!localStorage.getItem('mindbloom_crisis_closed')) {
       banner.style.display = 'block';
+      
+      // Geo-Targeting Logic
+      const crisisHotlines = {
+        "IN": { name: "AASRA", phone: "+919820466726", label: "98204 66726" },
+        "US": { name: "Suicide & Crisis Lifeline", phone: "988", label: "988" },
+        "GB": { name: "Samaritans", phone: "116123", label: "116 123" },
+        "AU": { name: "Lifeline", phone: "131114", label: "13 11 14" },
+        "CA": { name: "Talk Suicide Canada", phone: "18334564566", label: "1-833-456-4566" },
+        "NZ": { name: "Lifeline Aotearoa", phone: "0800543354", label: "0800 543 354" }
+      };
+
+      try {
+        const response = await fetch('https://get.geojs.io/v1/ip/country.json');
+        const data = await response.json();
+        const countryCode = data.country;
+        
+        if (crisisHotlines[countryCode]) {
+          const hotline = crisisHotlines[countryCode];
+          contentSpan.innerHTML = `You are not alone. Call ${hotline.name} in your country at: <a href="tel:${hotline.phone}" style="color:var(--red-pale); font-weight:bold; text-decoration:underline; margin-left:8px;">${hotline.label}</a>`;
+        }
+      } catch (err) {
+        console.error('Failed to load geo crisis data, falling back to default.');
+      }
     }
+    
     closeBtn.addEventListener('click', () => {
       banner.style.display = 'none';
       localStorage.setItem('mindbloom_crisis_closed', '1');
+    });
+  }
+})();
+
+/* AI Sentiment Routing Logic */
+(function() {
+  const form = document.getElementById('sentiment-form');
+  const input = document.getElementById('sentiment-input');
+  const btn = document.getElementById('sentiment-btn');
+  const status = document.getElementById('sentiment-status');
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      btn.textContent = 'Analyzing...';
+      btn.disabled = true;
+      status.textContent = '';
+
+      try {
+        const res = await fetch('/api/analyze-sentiment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        
+        const data = await res.json();
+        
+        if (data.recommendedAction === 'show_crisis_banner') {
+          // Immediately trigger the crisis banner override
+          const banner = document.getElementById('crisis-banner');
+          if (banner) {
+            banner.style.display = 'block';
+            banner.style.animation = 'shake 0.5s';
+          }
+          status.innerHTML = `<span style="color:#FFF;">Please look at the emergency banner below. Help is available.</span>`;
+        } else if (data.recommendedAction === 'scroll_to_stories') {
+          status.textContent = `You are not alone in feeling ${data.primaryEmotion}. Routing you to community stories...`;
+          setTimeout(() => {
+            document.getElementById('stories').scrollIntoView({ behavior: 'smooth' });
+            input.value = '';
+          }, 1500);
+        } else {
+          status.textContent = `Thank you for sharing. Showing you some helpful resources.`;
+          setTimeout(() => {
+            document.getElementById('what').scrollIntoView({ behavior: 'smooth' });
+            input.value = '';
+          }, 1500);
+        }
+      } catch (err) {
+        status.textContent = 'Secure connection failed. Please try again.';
+      } finally {
+        btn.textContent = 'Share Securely';
+        btn.disabled = false;
+      }
     });
   }
 })();
@@ -3100,6 +3278,84 @@
       btn.textContent = '💌 Send Bloom';
     }
   });
+})();
+
+/* AI Chat Logic */
+(function() {
+  const btn = document.getElementById('chat-btn');
+  const modal = document.getElementById('chat-modal');
+  const close = document.getElementById('close-chat');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const messagesContainer = document.getElementById('chat-messages');
+
+  let chatHistory = [];
+
+  if (btn && modal && close) {
+    btn.addEventListener('click', () => modal.showModal());
+    close.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Add user message
+      chatHistory.push({ role: 'user', parts: [{ text }] });
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble chat-user';
+      userBubble.textContent = text;
+      messagesContainer.appendChild(userBubble);
+      input.value = '';
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      // Add loading bubble
+      const loadingBubble = document.createElement('div');
+      loadingBubble.className = 'chat-bubble chat-bot';
+      loadingBubble.textContent = 'Typing...';
+      messagesContainer.appendChild(loadingBubble);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ history: chatHistory })
+        });
+        const data = await res.json();
+        
+        loadingBubble.remove();
+        
+        let responseText = data.text || "I'm having trouble connecting right now.";
+        
+        if (responseText.includes('[CRISIS_TRIGGER]')) {
+          responseText = responseText.replace('[CRISIS_TRIGGER]', '').trim();
+          const crisisBanner = document.getElementById('crisis-banner');
+          if (crisisBanner) {
+            crisisBanner.style.display = 'block';
+            crisisBanner.style.animation = 'shake 0.5s';
+          }
+        }
+
+        chatHistory.push({ role: 'model', parts: [{ text: responseText }] });
+        const botBubble = document.createElement('div');
+        botBubble.className = 'chat-bubble chat-bot';
+        botBubble.textContent = responseText;
+        messagesContainer.appendChild(botBubble);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      } catch (err) {
+        loadingBubble.remove();
+        const errBubble = document.createElement('div');
+        errBubble.className = 'chat-bubble chat-bot';
+        errBubble.style.color = 'red';
+        errBubble.textContent = 'Connection error.';
+        messagesContainer.appendChild(errBubble);
+      }
+    });
+  }
 })();
 
 /* Helpline Modal Logic */
@@ -3231,6 +3487,47 @@
     setTimeout(flowerBurst, 200); 
     aestheticMaximalism();
   });
+
+  // Newsletter Form Handler
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterStatus = document.getElementById('newsletter-status');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      const btn = newsletterForm.querySelector('button');
+      
+      btn.textContent = 'Subscribing...';
+      btn.disabled = true;
+      newsletterStatus.textContent = '';
+      newsletterStatus.style.display = 'inline-block';
+      
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        
+        if (res.ok) {
+          newsletterStatus.style.color = '#B83232'; // brand color
+          newsletterStatus.textContent = data.message || 'Subscribed!';
+          newsletterForm.reset();
+        } else {
+          newsletterStatus.style.color = 'red';
+          newsletterStatus.textContent = data.error || 'Error subscribing.';
+        }
+      } catch (err) {
+        newsletterStatus.style.color = 'red';
+        newsletterStatus.textContent = 'Network error. Please try again.';
+      } finally {
+        btn.textContent = 'Subscribe';
+        btn.disabled = false;
+      }
+    });
+  }
+
 })();
 </script>
 </body>
