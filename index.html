@@ -2567,22 +2567,38 @@
     if (evs.length === 0) {
       evHtml = `<p style="font-size:0.85rem; color:var(--denim-dark); opacity:0.7;">No major UN awareness days this month.</p>`;
     } else {
-      evs.forEach(ev => {
-        // Highlight if it's "this week" or "today" for the current month
-        let isToday = (i === 0 && ev.d === now.getDate());
-        let color = isToday ? 'var(--red)' : 'var(--denim)';
-        let displayDate = isToday ? `Today` : `${M_NAMES[targetMonth].substring(0,3)} ${ev.d}`;
-        
-        evHtml += `
-          <div class="cal-event">
-            <span class="ev-dot" style="background:${color};"></span>
-            <div>
-              <p class="ev-date" style="${isToday?'color:var(--red);font-weight:bold;':''}">${displayDate}</p>
-              <p class="ev-name">${ev.t}</p>
+      let totalPages = Math.ceil(evs.length / 5);
+      for(let p=0; p<totalPages; p++) {
+        let pageEvs = evs.slice(p*5, (p+1)*5);
+        evHtml += `<div class="cal-page" data-page="${p}" style="display: ${p === 0 ? 'block' : 'none'};">`;
+        pageEvs.forEach(ev => {
+          // Highlight if it's "this week" or "today" for the current month
+          let isToday = (i === 0 && ev.d === now.getDate());
+          let color = isToday ? 'var(--red)' : 'var(--denim)';
+          let displayDate = isToday ? `Today` : `${M_NAMES[targetMonth].substring(0,3)} ${ev.d}`;
+          
+          evHtml += `
+            <div class="cal-event">
+              <span class="ev-dot" style="background:${color};"></span>
+              <div>
+                <p class="ev-date" style="${isToday?'color:var(--red);font-weight:bold;':''}">${displayDate}</p>
+                <p class="ev-name">${ev.t}</p>
+              </div>
             </div>
+          `;
+        });
+        evHtml += `</div>`;
+      }
+      
+      if (totalPages > 1) {
+        evHtml += `
+          <div class="cal-pagination" style="display:flex; justify-content:center; gap:16px; margin-top:24px; border-top:2px dashed var(--denim-pale); padding-top:16px;">
+            <button class="cal-prev" data-total="${totalPages}" style="background:var(--kraft-dark); border:none; color:var(--cream); font-weight:bold; padding:8px 16px; border-radius:6px; cursor:pointer; font-family:var(--font-classic);" disabled>← Prev</button>
+            <span class="cal-page-ind" style="font-family:var(--font-classic); font-weight:bold; color:var(--navy); align-self:center;">1 / ${totalPages}</span>
+            <button class="cal-next" data-total="${totalPages}" style="background:var(--red); border:none; color:var(--cream); font-weight:bold; padding:8px 16px; border-radius:6px; cursor:pointer; font-family:var(--font-classic);">Next →</button>
           </div>
         `;
-      });
+      }
     }
 
     panelsHtml += `
@@ -2616,6 +2632,32 @@
   items.forEach(item => {
     item.addEventListener('click', () => show(item.dataset.month));
     item.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); show(item.dataset.month); } });
+  });
+
+  // Pagination Logic
+  document.querySelectorAll('.cal-pagination').forEach(pag => {
+    let current = 0;
+    const prev = pag.querySelector('.cal-prev');
+    const next = pag.querySelector('.cal-next');
+    const ind = pag.querySelector('.cal-page-ind');
+    const total = parseInt(next.dataset.total);
+    const pages = pag.parentElement.querySelectorAll('.cal-page');
+    
+    function updatePages() {
+      pages.forEach((p, idx) => { p.style.display = (idx === current) ? 'block' : 'none'; });
+      ind.textContent = (current + 1) + " / " + total;
+      prev.disabled = (current === 0);
+      next.disabled = (current === total - 1);
+      
+      prev.style.opacity = (current === 0) ? '0.5' : '1';
+      prev.style.cursor = (current === 0) ? 'not-allowed' : 'pointer';
+      next.style.opacity = (current === total - 1) ? '0.5' : '1';
+      next.style.cursor = (current === total - 1) ? 'not-allowed' : 'pointer';
+    }
+    
+    prev.addEventListener('click', () => { if (current > 0) { current--; updatePages(); } });
+    next.addEventListener('click', () => { if (current < total - 1) { current++; updatePages(); } });
+    updatePages();
   });
 })();
 
