@@ -1800,18 +1800,18 @@
           <div class="pin pin-tr" aria-hidden="true">📍</div>
 
           <div style="padding-top:8px;">
-            <div class="hero-card-title-red">MINORITY</div>
+            <div class="hero-card-title-red" id="hero-month-title">MINORITY</div>
             <div class="hero-card-script">Mental Health</div>
             <div class="hero-card-serif">AWARENESS</div>
             <div class="hero-card-script" style="font-size:1.6rem;color:var(--navy-dark);">month</div>
 
-            <div class="stat-badge">
+            <div class="stat-badge" id="hero-month-stat">
               <span class="num">1 in 7</span>
               <p>teens globally lives with a mental disorder. Most go unaddressed.</p>
             </div>
 
             <div style="display:flex;align-items:center;gap:12px;margin-top:16px;">
-              <div class="scrabble-tiles" aria-label="May">
+              <div class="scrabble-tiles" aria-label="May" id="hero-month-tiles">
                 <div class="tile">M</div>
                 <div class="tile">A</div>
                 <div class="tile">Y</div>
@@ -2689,6 +2689,49 @@
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     links.style.display='none'; btn.setAttribute('aria-expanded','false');
   }));
+})();
+
+/* Dynamic Hero Card */
+(function() {
+  const themes = [
+    { title: "MENTAL WELLNESS", statNum: "1 in 5", statDesc: "adults experience mental illness each year. Let's start the year with a focus on wellness." },
+    { title: "EATING DISORDER", statNum: "9%", statDesc: "of the global population suffers from an eating disorder. Early intervention is key." },
+    { title: "SELF-HARM", statNum: "17%", statDesc: "of adolescents will self-harm at some point. Reach out and check on loved ones." },
+    { title: "STRESS", statNum: "33%", statDesc: "of people report feeling extreme stress. Let's manage it together." },
+    { title: "MENTAL HEALTH", statNum: "1 in 5", statDesc: "adults in America experience a mental illness." },
+    { title: "PTSD", statNum: "70%", statDesc: "of adults in the U.S. have experienced some type of traumatic event." },
+    { title: "MINORITY", statNum: "1 in 7", statDesc: "teens globally lives with a mental disorder. Most go unaddressed." },
+    { title: "GRIEF RECOVERY", statNum: "2.5M", statDesc: "people die annually in the US, leaving millions grieving. Support is vital." },
+    { title: "SUICIDE PREVENTION", statNum: "700k", statDesc: "people die by suicide each year. Every life is precious." },
+    { title: "DEPRESSION", statNum: "280M", statDesc: "people globally have depression. It's okay to not be okay." },
+    { title: "MEN'S HEALTH", statNum: "1 in 8", statDesc: "men will experience depression. Break the stigma." },
+    { title: "SEASONAL AFFECTIVE", statNum: "5%", statDesc: "of adults in the US experience Seasonal Affective Disorder." }
+  ];
+  
+  const mNames = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+  const now = new Date();
+  const mIndex = now.getMonth();
+  const currentTheme = themes[mIndex];
+  const currentMonthName = mNames[mIndex];
+
+  const titleEl = document.getElementById('hero-month-title');
+  const statEl = document.getElementById('hero-month-stat');
+  const tilesEl = document.getElementById('hero-month-tiles');
+
+  if (titleEl) titleEl.textContent = currentTheme.title;
+  
+  if (statEl) {
+    statEl.innerHTML = `<span class="num">${currentTheme.statNum}</span>\n              <p>${currentTheme.statDesc}</p>`;
+  }
+
+  if (tilesEl) {
+    tilesEl.setAttribute('aria-label', currentMonthName);
+    let tilesHtml = '';
+    for (let char of currentMonthName) {
+      tilesHtml += `<div class="tile">${char}</div>`;
+    }
+    tilesEl.innerHTML = tilesHtml;
+  }
 })();
 </script>
 </body>
