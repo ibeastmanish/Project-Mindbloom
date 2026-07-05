@@ -1728,11 +1728,51 @@
     .react-btn:hover { background: rgba(255,255,255,0.8); transform: scale(1.05); }
     .react-btn.reacted { background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.3); font-weight: bold; }
     
+    /* ============================================================
+       HELPLINE & MODAL & ANIMATIONS
+    ============================================================ */
+    .sticky-helpline {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: var(--red); color: var(--cream);
+      font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
+      padding: 12px 20px; border-radius: 100px;
+      border: 2px solid var(--navy-dark); box-shadow: 4px 4px 0 var(--navy-dark);
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .sticky-helpline:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy-dark); }
+    
+    .help-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
+    .help-modal::backdrop { background: rgba(42, 31, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .help-modal-inner { width: 90vw; max-width: 400px; padding: 40px 32px 32px; position: relative; }
+    #close-helpline {
+      position: absolute; top: 12px; right: 16px; background: none; border: none;
+      font-size: 1.8rem; color: var(--ink); cursor: pointer; z-index: 10;
+    }
+    .help-contact {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 2px dashed rgba(107,139,174,0.3); font-family: var(--font-body);
+    }
+    .help-contact strong { color: var(--navy-dark); font-size: 0.95rem; }
+    .help-contact a { color: var(--red); font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+
+    @keyframes fadeInBg { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes dropIn { 0% { opacity: 0; transform: translateY(-80px) rotate(-10deg) scale(0.9); } 100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } }
+    @keyframes dropInCard { 0% { opacity: 0; transform: translateY(-80px) rotate(-10deg) scale(0.9); } 100% { opacity: 1; transform: rotate(-1.5deg) scale(1); } }
+    
+    .hero { animation: fadeInBg 1s ease-out; }
+    .hero-corner-tl { animation: dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.2s; }
+    .hero-corner-br { animation: dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.4s; }
+    .hero-main-card { animation: dropInCard 1s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.6s; }
+    .mega-deco { animation: floatDeco 4s ease-in-out infinite, dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+    .star-deco { animation: twinkle 3s ease-in-out infinite, dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
       .logo-bloom { animation: none; }
       .mega-deco { animation: none; }
       .star-deco { animation: none; }
+      .hero, .hero-corner-tl, .hero-corner-br, .hero-main-card { animation: none; }
     }
   </style>
   <!-- Vercel Analytics -->
@@ -2462,6 +2502,34 @@
   <button id="close-crisis" aria-label="Close crisis banner" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer;">&times;</button>
 </div>
 
+<!-- HELPLINE / RESOURCES MODAL -->
+<button id="helpline-btn" class="sticky-helpline" aria-label="Get Help Now">🛟 Resources</button>
+<dialog id="helpline-modal" class="help-modal">
+  <div class="help-modal-inner kraft-card lined">
+    <button id="close-helpline" aria-label="Close modal">&times;</button>
+    <div class="pin pin-tc">📌</div>
+    <h2 class="hero-card-script" style="text-align:center; font-size: 2.2rem; margin-top: 10px;">Get Help Now</h2>
+    <p style="text-align:center; font-size: 0.9rem; color: #555; margin-bottom: 20px;">You are never alone. Reach out.</p>
+    
+    <div class="help-contact">
+      <strong>Vandrevala Foundation</strong>
+      <a href="tel:9999666555">9999 666 555</a>
+    </div>
+    <div class="help-contact">
+      <strong>Aasra</strong>
+      <a href="tel:9820466726">98204 66726</a>
+    </div>
+    <div class="help-contact">
+      <strong>Snehi</strong>
+      <a href="tel:01165978181">011-65978181</a>
+    </div>
+    
+    <div style="margin-top: 24px; text-align:center;">
+      <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn-scrap btn-red" style="font-size: 0.8rem; padding: 10px 20px;">🌍 Global Resources</a>
+    </div>
+  </div>
+</dialog>
+
 <!-- ============================================================
      JAVASCRIPT
 ============================================================ -->
@@ -3031,6 +3099,71 @@
       btn.disabled = false;
       btn.textContent = '💌 Send Bloom';
     }
+  });
+})();
+
+/* Helpline Modal Logic */
+(function() {
+  const btn = document.getElementById('helpline-btn');
+  const modal = document.getElementById('helpline-modal');
+  const closeBtn = document.getElementById('close-helpline');
+
+  if (btn && modal && closeBtn) {
+    btn.addEventListener('click', () => {
+      modal.showModal();
+    });
+    closeBtn.addEventListener('click', () => {
+      modal.close();
+    });
+    modal.addEventListener('click', (e) => {
+      const rect = modal.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        modal.close();
+      }
+    });
+  }
+})();
+
+/* Flower Burst Animation */
+(function() {
+  function flowerBurst() {
+    const emojis = ['🌸', '✨', '🌻', '💖', '🌱', '⭐'];
+    const burstCount = 45;
+    for (let i = 0; i < burstCount; i++) {
+      const el = document.createElement('div');
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.position = 'fixed';
+      el.style.left = '50vw';
+      el.style.top = '50vh';
+      el.style.fontSize = (Math.random() * 24 + 16) + 'px';
+      el.style.pointerEvents = 'none';
+      el.style.zIndex = '10000';
+      el.style.transition = 'transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease-out';
+      el.style.transform = 'translate(-50%, -50%) scale(0.1)';
+      el.style.opacity = '1';
+      document.body.appendChild(el);
+      
+      // Force reflow
+      el.getBoundingClientRect();
+      
+      requestAnimationFrame(() => {
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 400 + 100;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        el.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${Math.random() * 0.5 + 0.8})`;
+        el.style.opacity = '0';
+      });
+      
+      setTimeout(() => {
+        el.remove();
+      }, 1800);
+    }
+  }
+
+  // Trigger on load
+  window.addEventListener('load', () => {
+    setTimeout(flowerBurst, 400); // slight delay for impact
   });
 })();
 </script>
