@@ -237,10 +237,12 @@ app.post('/api/bloom', async (req, res) => {
   }
 
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: 'smtp-relay.brevo.com',
+    port: 587,
+    secure: false, // true for 465, false for other ports
     auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_PASS
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS
     }
   });
 
@@ -285,13 +287,13 @@ app.post('/api/bloom', async (req, res) => {
   `;
 
   try {
-    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
       console.log('Sending Bloom (SIMULATED due to no credentials):', friendEmail);
       return res.json({ success: true, simulated: true });
     }
 
     await transporter.sendMail({
-      from: `"Project MindBloom" <${process.env.GMAIL_USER}>`,
+      from: `"Project MindBloom" <mindbloom.s@yahoo.com>`,
       to: friendEmail,
       subject: `${senderName} sent you a Bloom! 🌸`,
       html: html

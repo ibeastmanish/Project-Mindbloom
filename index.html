@@ -3124,21 +3124,22 @@
   }
 })();
 
-/* Flower Burst Animation */
+/* Flower Burst & Maximalism Animation */
 (function() {
   function flowerBurst() {
-    const emojis = ['🌸', '✨', '🌻', '💖', '🌱', '⭐'];
-    const burstCount = 45;
+    const emojis = ['🌸', '✨', '🌻', '💖', '🌱', '⭐', '🦋', '🧸', '💌', '🎨'];
+    const burstCount = 150;
+    const maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.8;
     for (let i = 0; i < burstCount; i++) {
       const el = document.createElement('div');
       el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.position = 'fixed';
       el.style.left = '50vw';
       el.style.top = '50vh';
-      el.style.fontSize = (Math.random() * 24 + 16) + 'px';
+      el.style.fontSize = (Math.random() * 40 + 20) + 'px';
       el.style.pointerEvents = 'none';
       el.style.zIndex = '10000';
-      el.style.transition = 'transform 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease-out';
+      el.style.transition = 'transform 3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 2.8s ease-out';
       el.style.transform = 'translate(-50%, -50%) scale(0.1)';
       el.style.opacity = '1';
       document.body.appendChild(el);
@@ -3148,22 +3149,87 @@
       
       requestAnimationFrame(() => {
         const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 400 + 100;
+        const distance = Math.random() * maxDist + 50;
         const tx = Math.cos(angle) * distance;
         const ty = Math.sin(angle) * distance;
-        el.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${Math.random() * 0.5 + 0.8})`;
+        el.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${Math.random() * 0.8 + 0.5}) rotate(${Math.random() * 720 - 360}deg)`;
         el.style.opacity = '0';
       });
       
       setTimeout(() => {
         el.remove();
-      }, 1800);
+      }, 3000);
     }
+  }
+
+  function aestheticMaximalism() {
+    // Organized Maximalism: attach decorations deliberately to the edges of content cards
+    const customStickers = [
+      'images/stickers/sticker_1.png',
+      'images/stickers/sticker_2.png',
+      'images/stickers/sticker_3.png',
+      'images/stickers/sticker_4.png',
+      'images/stickers/sticker_5.png',
+      'images/stickers/sticker_6.png',
+      'images/stickers/sticker_7.png'
+    ];
+    const cards = document.querySelectorAll('.kraft-card, .bento-card, .story-card, .hero-main-card');
+    
+    cards.forEach(card => {
+      // Ensure cards can contain absolute elements
+      if (window.getComputedStyle(card).position === 'static') {
+        card.style.position = 'relative';
+      }
+
+      // Add 1 or 2 small stickers to the edges
+      const numStickers = Math.random() > 0.3 ? 2 : 1;
+      for (let i = 0; i < numStickers; i++) {
+        const el = document.createElement('img');
+        el.className = 'organized-deco';
+        el.src = customStickers[Math.floor(Math.random() * customStickers.length)];
+        el.style.position = 'absolute';
+        
+        // Place on edges (top/bottom and left/right corners)
+        const isTop = Math.random() > 0.5;
+        const isLeft = Math.random() > 0.5;
+        el.style[isTop ? 'top' : 'bottom'] = (Math.random() * -30 - 15) + 'px';
+        el.style[isLeft ? 'left' : 'right'] = (Math.random() * 40 - 20) + 'px';
+        
+        el.style.width = (Math.random() * 45 + 50) + 'px'; // Custom sticker sizes
+        el.style.pointerEvents = 'none';
+        el.style.zIndex = '10';
+        el.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+        el.style.filter = 'drop-shadow(3px 4px 5px rgba(0,0,0,0.25))';
+        card.appendChild(el);
+      }
+
+      // Add 1 piece of Washi tape to most cards
+      if (Math.random() > 0.2) {
+        const tape = document.createElement('div');
+        tape.className = 'organized-deco';
+        tape.style.position = 'absolute';
+        const isTop = Math.random() > 0.5;
+        tape.style[isTop ? 'top' : 'bottom'] = (Math.random() * -8 - 6) + 'px';
+        tape.style.left = (Math.random() * 50 + 10) + '%';
+        tape.style.width = (Math.random() * 60 + 60) + 'px';
+        tape.style.height = (Math.random() * 10 + 18) + 'px';
+        // Mix between translucent cream and translucent red
+        tape.style.background = Math.random() > 0.5 ? 'rgba(245,235,216,0.85)' : 'rgba(184,50,50,0.6)';
+        tape.style.backdropFilter = 'blur(3px)';
+        tape.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+        tape.style.zIndex = '15';
+        tape.style.pointerEvents = 'none';
+        tape.style.border = '1px dashed rgba(0,0,0,0.2)';
+        tape.style.boxShadow = '2px 2px 5px rgba(0,0,0,0.1)';
+        card.appendChild(tape);
+      }
+    });
   }
 
   // Trigger on load
   window.addEventListener('load', () => {
-    setTimeout(flowerBurst, 400); // slight delay for impact
+    setTimeout(flowerBurst, 200); 
+    aestheticMaximalism();
   });
 })();
 </script>
