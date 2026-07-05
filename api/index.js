@@ -279,7 +279,7 @@ app.post('/api/bloom', async (req, res) => {
       </div>
       <div style="max-width: 500px; margin: 40px auto 0; text-align: center; color: #6B8BAE; font-size: 14px; font-family: sans-serif; font-weight: bold;">
         This was sent via Project MindBloom — a youth mental health movement. <br/>
-        If you are struggling, you are not alone. Visit <a href="https://projectmindbloom.org" style="color: #B83232; text-decoration: underline;">projectmindbloom.org</a>.
+        If you are struggling, you are not alone. Visit <a href="https://projectmindbloomorg.vercel.app" style="color: #B83232; text-decoration: underline;">projectmindbloomorg.vercel.app</a>.
       </div>
     </div>
   `;
