@@ -3,3 +3,4 @@ mindbloom.db*
 .vercel
 .env
 *.env*
+.env*

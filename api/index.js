@@ -385,49 +385,6 @@ Text to analyze: "${text}"
 });
 
 
-/* ── AI Peer Listener Chat (Gemini API) ──────────────────── */
-app.post('/api/chat', express.json(), async (req, res) => {
-  const { history } = req.body;
-  
-  if (!history || !Array.isArray(history)) {
-    return res.status(400).json({ error: 'Please provide valid chat history.' });
-  }
-
-  const ip = getIP(req);
-  if (!checkRateLimit(ip)) {
-    return res.status(429).json({ error: 'Slow down! Too many requests.' });
-  }
-
-  try {
-    if (!process.env.GEMINI_API_KEY) {
-      return res.json({ text: "I'm currently offline (API Key missing), but I'm here for you in spirit! 🌻" });
-    }
-
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-    const systemInstruction = `You are "BloomBot", a warm, empathetic, and motivating peer listener for Project MindBloom, a youth mental health NGO.
-Your tone is conversational, non-judgmental, and young adult friendly. 
-CRITICAL RULES:
-1. You are a peer listener, NOT a licensed therapist. If asked for clinical advice, gently remind them of this.
-2. If the user mentions self-harm, suicide, or severe crisis, you MUST gently urge them to seek immediate professional help and output the exact string "[CRISIS_TRIGGER]" at the end of your message so the frontend can activate the crisis banner.
-3. Keep responses concise (2-4 sentences max) to mimic messaging. 
-4. Be deeply supportive. Validate their feelings before offering motivation.`;
-
-    const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: history,
-        config: {
-            systemInstruction: systemInstruction,
-            temperature: 0.7
-        }
-    });
-
-    return res.json({ text: response.text });
-  } catch (err) {
-    console.error('Error in AI chat:', err);
-    return res.status(500).json({ error: 'Internal server error.' });
-  }
-});
 
 
 app.post('/api/bloom', async (req, res) => {

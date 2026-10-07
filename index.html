@@ -2034,18 +2034,7 @@
   </div>
 </div>
 
-<!-- ============================================================
-     BLOOMBOT CHAT TRIGGER
-============================================================ -->
-<section style="background:var(--cream); padding:80px 20px; border-bottom:6px solid var(--navy-dark); position:relative; overflow:hidden;" aria-labelledby="chat-trigger-h2">
-  <div class="wrap" style="max-width:800px; margin:0 auto; text-align:center; position:relative; z-index:2;">
-    <div class="fade-up">
-      <h2 id="chat-trigger-h2" style="font-family:var(--font-classic); color:var(--navy-dark); font-size: 2.5rem; margin-bottom:12px;">Not feeling okay?</h2>
-      <p style="color:var(--ink); font-size:1.1rem; margin-bottom:32px; font-family:var(--font-body);">Express it with BloomBot. A safe, AI-powered peer listener hanging around whenever you need to vent.</p>
-      <button id="trigger-bloombot" class="btn-scrap btn-red" style="font-size:1.2rem; padding:16px 32px; animation: heartbeat 2s infinite;">💬 Chat with BloomBot</button>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============================================================
      WHAT WE DO
@@ -2484,12 +2473,12 @@
     <h2 class="meet-title fade-up">Meet the Team</h2>
     <div class="meet-grid">
       <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/ykk_mahi/" target="_blank"><img src="images/team/founder-mahvish.jpg" alt="Mahvish Daneen - Founder" class="meet-photo" loading="lazy" /></a>
+        <img src="images/team/founder-mahvish.jpg" alt="Mahvish Daneen - Founder" class="meet-photo" loading="lazy" />
         <div class="meet-name">Mahvish Daneen</div>
         <div class="meet-role">Founder</div>
       </div>
       <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/anahita.isded/" target="_blank"><img src="images/team/founder-anahita.jpg" alt="Anahita - Founder" class="meet-photo" loading="lazy" /></a>
+        <img src="images/team/founder-anahita.jpg" alt="Anahita - Founder" class="meet-photo" loading="lazy" />
         <div class="meet-name">Anahita</div>
         <div class="meet-role">Founder</div>
       </div>
@@ -2698,24 +2687,7 @@
   </div>
 </dialog>
 
-<!-- AI CHAT MODAL -->
-<dialog id="chat-modal" class="suspended-chat-modal">
-  <div class="suspended-chat-inner kraft-card lined">
-    <button id="close-chat" aria-label="Close modal">&times;</button>
-    <div class="pin pin-tc">📌</div>
-    <h2 class="hero-card-script" style="text-align:center; font-size: 2.8rem; margin-top: 10px;">BloomBot</h2>
-    <p style="text-align:center; font-size: 1rem; color: #555; margin-bottom: 20px;">I'm an AI peer listener, here to chat. 🌻</p>
-    
-    <div id="chat-messages" class="chat-messages">
-      <div class="chat-bubble chat-bot">Hey there! I'm BloomBot. How are you feeling today?</div>
-    </div>
-    
-    <form id="chat-form" style="display:flex; gap:8px;">
-      <input type="text" id="chat-input" placeholder="Type a message..." style="flex:1; padding:12px; border-radius:4px; border:2px solid var(--navy-dark); font-family:var(--font-body);" required autocomplete="off">
-      <button type="submit" class="btn-scrap btn-red" style="padding:12px 20px;">Send</button>
-    </form>
-  </div>
-</dialog>
+
 
 <!-- ============================================================
      JAVASCRIPT
@@ -3310,83 +3282,7 @@
   });
 })();
 
-/* AI Chat Logic */
-(function() {
-  const btn = document.getElementById('trigger-bloombot');
-  const modal = document.getElementById('chat-modal');
-  const close = document.getElementById('close-chat');
-  const form = document.getElementById('chat-form');
-  const input = document.getElementById('chat-input');
-  const messagesContainer = document.getElementById('chat-messages');
 
-  let chatHistory = [];
-
-  if (btn && modal && close) {
-    btn.addEventListener('click', () => modal.showModal());
-    close.addEventListener('click', () => modal.close());
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close();
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      // Add user message
-      chatHistory.push({ role: 'user', parts: [{ text }] });
-      const userBubble = document.createElement('div');
-      userBubble.className = 'chat-bubble chat-user';
-      userBubble.textContent = text;
-      messagesContainer.appendChild(userBubble);
-      input.value = '';
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-      // Add loading bubble
-      const loadingBubble = document.createElement('div');
-      loadingBubble.className = 'chat-bubble chat-bot';
-      loadingBubble.textContent = 'Typing...';
-      messagesContainer.appendChild(loadingBubble);
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ history: chatHistory })
-        });
-        const data = await res.json();
-        
-        loadingBubble.remove();
-        
-        let responseText = data.text || "I'm having trouble connecting right now.";
-        
-        if (responseText.includes('[CRISIS_TRIGGER]')) {
-          responseText = responseText.replace('[CRISIS_TRIGGER]', '').trim();
-          const crisisBanner = document.getElementById('crisis-banner');
-          if (crisisBanner) {
-            crisisBanner.style.display = 'block';
-            crisisBanner.style.animation = 'shake 0.5s';
-          }
-        }
-
-        chatHistory.push({ role: 'model', parts: [{ text: responseText }] });
-        const botBubble = document.createElement('div');
-        botBubble.className = 'chat-bubble chat-bot';
-        botBubble.textContent = responseText;
-        messagesContainer.appendChild(botBubble);
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-      } catch (err) {
-        loadingBubble.remove();
-        const errBubble = document.createElement('div');
-        errBubble.className = 'chat-bubble chat-bot';
-        errBubble.style.color = 'red';
-        errBubble.textContent = 'Connection error.';
-        messagesContainer.appendChild(errBubble);
-      }
-    });
-  }
-})();
 
 /* Helpline Modal Logic */
 (function() {
