@@ -4,3 +4,6 @@ mindbloom.db*
 .env
 *.env*
 .env*
+
+# local dev data (file store + email previews)
+data/

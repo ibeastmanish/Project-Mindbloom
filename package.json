@@ -1,11 +1,11 @@
 {
   "name": "mindbloom-backend",
   "version": "1.0.0",
-  "description": "MindBloom Youth Mental Health — Story Wall Backend",
+  "description": "MindBloom Youth Mental Health \u2014 Story Wall Backend",
   "main": "api/index.js",
   "scripts": {
     "start": "node api/index.js",
-    "dev": "node api/index.js"
+    "dev": "node --watch-path=api --watch-path=lib --watch-path=.env api/index.js"
   },
   "dependencies": {
     "@google/genai": "^2.10.0",
@@ -13,7 +13,6 @@
     "@vercel/postgres": "^0.10.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^4.22.2",
-    "nodemailer": "^9.0.3"
+    "express": "^4.22.2"
   }
 }

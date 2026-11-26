@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Wall — Project MindBloom</title>
+  <meta name="description" content="Share an anonymous story on the MindBloom community wall and react to stories from other teens." />
+  <meta name="theme-color" content="#1A2E4F" />
+  <meta property="og:title" content="Community Wall — Project MindBloom" />
+  <meta property="og:description" content="Share an anonymous story on the MindBloom community wall and react to stories from other teens." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/team/team1.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='35%25'%3E%3Cstop offset='0' stop-color='%23F5EBD8'/%3E%3Cstop offset='.5' stop-color='%23C8A97A'/%3E%3Cstop offset='1' stop-color='%23B83232'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)' stroke='%231A2E4F' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/ngo.css" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Vercel Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-nav" id="site-nav">
+  <nav class="nav-bar" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Project MindBloom — home">
+      <span class="logo-bloom" aria-hidden="true"></span>
+      Project MindBloom
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li style="--i:0"><a href="about.html">About</a></li>
+      <li style="--i:1"><a href="programs.html">Programs</a></li>
+      <li style="--i:2"><a href="stories.html" aria-current="page">Stories</a></li>
+      <li style="--i:3"><a href="blog.html">Blog</a></li>
+      <li style="--i:4"><a href="partners.html">Partners</a></li>
+      <li style="--i:5"><a href="get-involved.html" class="nav-cta">Get Involved</a></li>
+      <li style="--i:6"><button id="calm-toggle" class="calm-btn" type="button" aria-pressed="false" data-calm-toggle><span aria-hidden="true">🌙</span> Calm Mode</button></li>
+    </ul>
+    <button class="nav-hbg" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </nav>
+  <div class="nav-trim" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="hero page-hero" aria-labelledby="page-h1">
+  <div class="hero-corner tl" aria-hidden="true"></div>
+  <div class="sticker hide-sm" data-speed="-0.12" style="top:20%;right:10%;width:110px;--r:8deg" aria-hidden="true"><img src="images/stickers/sticker_6.png" alt="" /></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <nav class="crumbs reveal" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Stories</span></nav>
+        <h1 id="page-h1">
+          <span class="h-strip"><span class="line hero-h1-red"><span style="--d:220ms">COMMUNITY WALL</span></span></span>
+          <span class="line hero-h1-script"><span style="--d:400ms">real thoughts, real teens.</span></span>
+        </h1>
+        <p class="hero-sub reveal" style="--d:600ms">Say the thing you can't say out loud — no names, no judgement. Every story becomes a sticker that reminds someone else they're not alone.</p>
+        <div class="hero-actions reveal" style="--d:760ms"><a href="#stories" class="btn btn-red" data-magnetic>Share your story</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="gingham-floor" aria-hidden="true"></div>
+</section>
+<!-- ============================================================
+     STORY WALL
+============================================================ -->
+<section class="story-section" id="stories" aria-labelledby="stories-h2">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-subhead">The Trust Portal</p>
+      <h2 id="stories-h2">
+        <span class="section-heading-red">Your Voice.</span>
+        <span class="section-script">Anonymous. Safe. Heard.</span>
+      </h2>
+    </div>
+
+    <div class="story-grid">
+      <div class="reveal" data-reveal="left">
+        <div class="kraft-card lined form-card">
+          <span class="pin pin-tc" aria-hidden="true"></span>
+          <div class="sticker hide-sm" style="top:-50px;right:-36px;width:104px;--r:6deg" aria-hidden="true"><img src="images/stickers/sticker_3.png" alt="" /></div>
+          <h3 class="form-title-red">Share Your Story</h3>
+          <p class="form-title-script">no name. no judgment.</p>
+          <p class="form-sub">Your story becomes a sticker on our community wall, reminding others they're not alone.</p>
+
+          <div id="form-banner" class="form-banner" role="alert" aria-live="assertive"></div>
+
+          <form id="story-form" novalidate>
+            <label class="f-label" for="story-feeling">How are you feeling?</label>
+            <select class="f-select" id="story-feeling" name="feeling" required>
+              <option value="" disabled selected>Choose your vibe...</option>
+              <option value="anxious">😰 Anxious / Overthinking</option>
+              <option value="lonely">😔 Lonely / Disconnected</option>
+              <option value="burned-out">🥱 Burned Out / Exhausted</option>
+              <option value="angry">😤 Frustrated / Angry</option>
+              <option value="hopeful">🌱 Hopeful but Struggling</option>
+              <option value="okay">😊 Actually okay today</option>
+            </select>
+            <label class="f-label" for="story-text">Your anonymous thought</label>
+            <textarea class="f-textarea" id="story-text" rows="4" maxlength="280"
+              placeholder="&quot;I wish someone told me feeling like this doesn't mean I'm broken...&quot;" required></textarea>
+            <div class="f-char" id="char-count" aria-live="polite">0 / 280</div>
+            <button type="submit" class="btn btn-navy btn-submit" id="submit-story">Add to the Community Wall</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="reveal" data-reveal="right" style="--d:120ms">
+        <div class="wall-head">
+          <h3 class="wall-title-red">Community Wall</h3>
+          <span id="story-count-badge" class="count-badge"></span>
+        </div>
+        <p class="wall-sub">Real thoughts · Real teens · Real connection</p>
+        <div class="wall-glass">
+          <div class="wall-scroll" data-lenis-prevent>
+            <div id="wall-loading" class="wall-loading" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+            <div class="sticker-grid" id="sticker-wall" aria-live="polite" aria-label="Anonymous community stories" hidden></div>
+          </div>
+        </div>
+        <p id="wall-offline" class="wall-offline">The live wall is resting right now — here are a few stories our community has shared.</p>
+      </div>
+    </div>
+
+    <aside class="safety-note reveal" aria-label="Safety note">
+      <p>The wall is for sharing, not emergencies. MindBloom is peer support — <strong>not a crisis service.</strong> If you're not safe right now, please call Tele-MANAS on <a href="tel:14416">14416</a> (free, 24×7) or 112.</p>
+      <button type="button" class="btn btn-red btn-sm" data-open-help>Get help now</button>
+    </aside>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h2">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="reveal">
+        <h2 id="cta-h2">Need to talk to someone?<span>you are never alone</span></h2>
+        <p>MindBloom is peer support, not a crisis service. In India, Tele-MANAS is free and open 24×7 on 14416 — or call 112 in an emergency.</p>
+      </div>
+      <div class="cta-actions reveal" style="--d:150ms"><button type="button" class="btn btn-cream" data-open-help>Get help now</button><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Find a helpline</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-gingham" aria-hidden="true"></div>
+  <div class="wrap footer-inner">
+    <div class="footer-grid ngo">
+      <div>
+        <p class="f-brand-name"><span class="logo-bloom" aria-hidden="true"></span>Project MindBloom</p>
+        <p class="f-desc">A youth-led mental health &amp; well-being initiative dedicated to creating safe, supportive, and empowering spaces for young people in Pune and beyond.</p>
+        <p class="f-tag">Pune, India · Est. 2025</p>
+        <div class="f-contact">
+          <a href="mailto:projectmindbloom@gmail.com">projectmindbloom@gmail.com</a>
+          <a href="https://www.instagram.com/projectmindbloom_/" target="_blank" rel="noopener noreferrer">@projectmindbloom_</a>
+        </div>
+      </div>
+      <nav class="f-col" aria-label="Explore">
+        <p class="f-col-title">Explore</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="programs.html">Our programs</a></li>
+          <li><a href="programs.html#calendar">Awareness calendar</a></li>
+          <li><a href="stories.html">Community wall</a></li>
+          <li><a href="blog.html">The Weekly Bloom</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Get involved">
+        <p class="f-col-title">Get Involved</p>
+        <ul>
+          <li><a href="get-involved.html">Ways to help</a></li>
+          <li><a href="https://forms.gle/vvX5LbsSVVb9FvxR7" target="_blank" rel="noopener noreferrer">Volunteer with us</a></li>
+          <li><a href="partners.html">Partner with us</a></li>
+          <li><a href="mailto:projectmindbloom@gmail.com?subject=Sponsoring%20Project%20MindBloom">Sponsor a program</a></li>
+          <li><a href="mailto:projectmindbloom@gmail.com?subject=Inviting%20MindBloom%20to%20our%20school%20or%20college">Invite us to your school</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Support">
+        <p class="f-col-title">Support</p>
+        <ul>
+          <li><button type="button" class="f-linkbtn" data-open-help>Get help now</button></li>
+          <li><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find a helpline</a></li>
+          <li><a href="stories.html#stories">Share a story</a></li>
+          <li><button type="button" class="f-linkbtn" data-calm-toggle>Toggle Calm Mode</button></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="f-disclaimer"><span aria-hidden="true">🛟</span><span>Project MindBloom is a youth-led peer-support and awareness initiative — <strong>not a crisis or medical service.</strong> If you or someone you know is in immediate danger in India, call <a href="tel:112">112</a>, or Tele-MANAS on <a href="tel:14416">14416</a> (free, 24×7).</span></p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2025</span> Project MindBloom. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/projectmindbloom_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ig-icon"/></svg>
+        </a>
+        <a href="mailto:projectmindbloom@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6-8-5.6zM5.6 7 12 11.5 18.4 7H5.6z"/></svg>
+        </a>
+      </div>
+      <span class="footer-by">By youth, for youth 🌸</span>
+    </div>
+    <p class="footer-word" aria-hidden="true">MindBloom</p>
+  </div>
+</footer>
+
+<!-- shared Instagram glyph -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></symbol>
+</svg>
+
+<!-- CRISIS BANNER -->
+<div id="crisis-banner" class="crisis-banner" role="region" aria-label="Crisis support" hidden>
+  <strong>Need Help Now?</strong>
+  <span id="crisis-banner-content">Reach out to global crisis hotlines. You are not alone.
+    <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline</a>
+  </span>
+  <button id="close-crisis" class="close-x" type="button" aria-label="Close crisis banner">&times;</button>
+</div>
+
+<!-- HELPLINE / RESOURCES MODAL -->
+<button id="helpline-btn" class="sticky-helpline" type="button" aria-haspopup="dialog">🛟 Resources</button>
+<dialog id="helpline-modal" class="help-modal" aria-labelledby="help-title">
+  <div class="help-modal-inner kraft-card lined">
+    <button id="close-helpline" class="close-x" type="button" aria-label="Close">&times;</button>
+    <span class="pin pin-tc" aria-hidden="true"></span>
+    <h2 id="help-title" class="help-title">Get Help Now</h2>
+    <p class="help-sub">You are never alone. Reach out.</p>
+    <div class="help-contact"><strong>Tele-MANAS (Govt. of India, 24×7)</strong><a href="tel:14416">14416</a></div>
+    <div class="help-contact"><strong>Vandrevala Foundation</strong><a href="tel:9999666555">9999 666 555</a></div>
+    <div class="help-contact"><strong>Aasra</strong><a href="tel:9820466726">98204 66726</a></div>
+    <div class="help-contact"><strong>Snehi</strong><a href="tel:01165978181">011-65978181</a></div>
+    <div class="help-contact"><strong>Emergency (India)</strong><a href="tel:112">112</a></div>
+    <div class="help-foot">
+      <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Global Resources</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

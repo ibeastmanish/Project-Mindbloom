@@ -5,3456 +5,415 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project MindBloom — Youth Mental Health Movement</title>
   <meta name="description" content="Project MindBloom is a youth-led mental health initiative. Safe spaces, community, and football for teens. By youth, for youth — Pune, India." />
+  <meta name="theme-color" content="#1A2E4F" />
+  <meta property="og:title" content="Project MindBloom — Youth Mental Health Movement" />
+  <meta property="og:description" content="Project MindBloom is a youth-led mental health initiative. Safe spaces, community, and football for teens. By youth, for youth — Pune, India." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/team/team1.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='35%25'%3E%3Cstop offset='0' stop-color='%23F5EBD8'/%3E%3Cstop offset='.5' stop-color='%23C8A97A'/%3E%3Cstop offset='1' stop-color='%23B83232'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)' stroke='%231A2E4F' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/ngo.css" />
+  <script>document.documentElement.classList.add('js');</script>
 
-  <style>
-    /* ============================================================
-       MINDBLOOM SCRAPBOOK SYSTEM — Denim × Gingham × Kraft
-    ============================================================ */
-    :root {
-      --denim:        #6B8BAE;   /* crumpled blue paper */
-      --denim-dark:   #4A6A8A;
-      --denim-light:  #8FAEC8;
-      --denim-pale:   #C5D8EA;
-      --cream:        #F5EBD8;   /* warm paper / notepad */
-      --cream-dark:   #EAD9C0;
-      --kraft:        #C8A97A;   /* kraft brown edge */
-      --kraft-dark:   #A07A4A;
-      --red:          #B83232;   /* gingham red */
-      --red-light:    #D44444;
-      --red-pale:     #F0D0C8;
-      --navy:         #2C4875;   /* script navy */
-      --navy-dark:    #1A2E4F;
-      --ink:          #2A1F14;   /* warm dark ink */
-      --white:        #FEFAF5;
-      --gingham-bg:   repeating-conic-gradient(#B83232 0 25%, #F5EBD8 0 50%) 0 / 28px 28px;
-      --font-serif:   'Playfair Display', Georgia, serif;
-      --font-script:  'Dancing Script', cursive;
-      --font-body:    'Plus Jakarta Sans', sans-serif;
-      --font-classic: 'Libre Baskerville', Georgia, serif;
-    }
-    
-    /* ============================================================
-       CALM MODE
-    ============================================================ */
-    body.calm-mode {
-      --red: #C58B8B;
-      --red-light: #D4A3A3;
-      --navy: #5E718B;
-      --navy-dark: #3F5169;
-      --denim: #8CA0B3;
-      --gingham-bg: #F5EBD8;
-    }
-    body.calm-mode *, body.calm-mode *::before, body.calm-mode *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-
-
-    /* ============================================================
-       RESET & BASE
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      background: var(--denim);
-      color: var(--ink);
-      overflow-x: hidden;
-      cursor: none;
-    }
-
-    /* ============================================================
-       CUSTOM CURSOR — pin-style
-    ============================================================ */
-    #cur-pin {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-4px, -28px);
-      transition: transform 0.06s ease;
-      font-size: 1.4rem;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-    }
-    #cur-ring {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(184,50,50,0.4);
-      transform: translate(-50%,-50%);
-      transition: width 0.25s ease, height 0.25s ease;
-    }
-    .hover-pin #cur-ring { width: 44px; height: 44px; }
-
-    /* ============================================================
-       CRUMPLED PAPER TEXTURE via SVG filter
-    ============================================================ */
-    .paper-texture {
-      position: relative;
-    }
-    .paper-texture::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.18;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.02 0.04' numOctaves='6' seed='3' stitchTiles='stitch'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3C/filter%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3Crect width='500' height='500' filter='url(%23c)' opacity='0.9'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      mix-blend-mode: overlay;
-    }
-
-    /* ============================================================
-       GINGHAM PATTERN ELEMENTS
-    ============================================================ */
-    .gingham {
-      background: var(--gingham-bg);
-    }
-    .gingham-border {
-      background: var(--gingham-bg);
-    }
-
-    /* ============================================================
-       LAYOUT
-    ============================================================ */
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 32px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* fade-up */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-up.in { opacity: 1; transform: none; }
-
-    /* tilt on hover — scrapbook feel */
-    .tilt:hover { transform: rotate(-0.8deg) translateY(-4px); }
-    .tilt-r:hover { transform: rotate(0.8deg) translateY(-4px); }
-
-    /* ============================================================
-       NOTEPAD / KRAFT CARD — the core scrapbook card
-    ============================================================ */
-    .kraft-card {
-      background: var(--cream);
-      border: 3px solid var(--kraft);
-      border-radius: 4px;
-      position: relative;
-      box-shadow:
-        3px 3px 0 var(--kraft-dark),
-        6px 6px 0 rgba(0,0,0,0.12),
-        0 12px 40px rgba(0,0,0,0.18);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .kraft-card::before {
-      /* lined paper top edge */
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 6px;
-      background: var(--gingham-bg);
-      border-radius: 1px 1px 0 0;
-    }
-    .kraft-card:hover {
-      box-shadow:
-        4px 4px 0 var(--kraft-dark),
-        8px 8px 0 rgba(0,0,0,0.14),
-        0 20px 56px rgba(0,0,0,0.22);
-    }
-
-    /* notepad lines on cards */
-    .lined::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        transparent,
-        transparent 27px,
-        rgba(107,139,174,0.12) 27px,
-        rgba(107,139,174,0.12) 28px
-      );
-      background-position: 0 40px;
-      pointer-events: none;
-      border-radius: inherit;
-      z-index: 0;
-    }
-    .lined > * { position: relative; z-index: 1; }
-
-    /* ============================================================
-       PUSH PIN
-    ============================================================ */
-    .pin {
-      position: absolute;
-      z-index: 10;
-      font-size: 1.8rem;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
-      pointer-events: none;
-    }
-    .pin-tl { top: -18px; left: 24px; }
-    .pin-tr { top: -18px; right: 24px; transform: rotate(15deg); }
-    .pin-tc { top: -18px; left: 50%; transform: translateX(-50%); }
-
-    /* ============================================================
-       NAVIGATION — kraft strip
-    ============================================================ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-    }
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      height: 62px;
-      background: var(--navy-dark);
-      border-bottom: 4px solid var(--red);
-      position: relative;
-    }
-    .nav-bar::after {
-      content: '';
-      position: absolute;
-      bottom: -12px; left: 0; right: 0;
-      height: 8px;
-      background: repeating-conic-gradient(var(--red) 0 25%, var(--cream) 0 50%) 0 / 16px 16px;
-    }
-    .nav-logo {
-      font-family: var(--font-script);
-      font-size: 1.6rem;
-      color: var(--cream);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
-    }
-    .logo-bloom {
-      width: 30px; height: 30px;
-      background: radial-gradient(circle at 40% 35%, var(--cream) 0%, var(--kraft) 50%, var(--red) 100%);
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.3);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .nav-links {
-      display: flex; gap: 4px; list-style: none; align-items: center;
-    }
-    .nav-links a {
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: rgba(245,235,216,0.75);
-      text-decoration: none;
-      padding: 6px 16px;
-      border-radius: 100px;
-      letter-spacing: 0.02em;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover { background: rgba(245,235,216,0.12); color: var(--cream); }
-    .nav-join {
-      background: var(--red) !important;
-      color: var(--cream) !important;
-      font-weight: 700 !important;
-      box-shadow: 2px 2px 0 rgba(0,0,0,0.3) !important;
-      transition: transform 0.2s, box-shadow 0.2s !important;
-    }
-    .nav-join:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 rgba(0,0,0,0.35) !important; }
-    .nav-hbg {
-      display: none; flex-direction: column; gap: 5px;
-      background: none; border: none; cursor: pointer; padding: 4px;
-      transition: all 0.3s ease;
-    }
-    .nav-hbg span { 
-      display: block; width: 22px; height: 2px; background: var(--cream); 
-      transition: all 0.3s ease;
-    }
-    .nav-hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hbg.open span:nth-child(2) { opacity: 0; }
-    .nav-hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ============================================================
-       HERO — crumpled denim with gingham corners
-    ============================================================ */
-    .hero {
-      min-height: 100svh;
-      padding-top: 70px;
-      background: var(--denim);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* denim paper texture */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.03 0.06' numOctaves='8' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.15 0 0 0 0.3  0 0.15 0 0 0.42  0 0 0.15 0 0.55  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23t)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      mix-blend-mode: overlay;
-      opacity: 0.55;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* gingham corner panels */
-    .hero-corner-tl, .hero-corner-br {
-      position: absolute;
-      width: 260px; height: 260px;
-      background: var(--gingham-bg);
-      opacity: 0.75;
-      z-index: 0;
-    }
-    .hero-corner-tl { top: 62px; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
-    .hero-corner-br { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-      padding: 64px 0 80px;
-    }
-
-    /* LEFT — hero text */
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .hero-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cream);
-      opacity: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      /* glassmorphism pill */
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 100px;
-      padding: 7px 18px 7px 14px;
-      width: fit-content;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 18px; height: 1.5px;
-      background: var(--cream);
-      opacity: 0.6;
-    }
-
-    /* Glassmorphism wrapper for the big headline lines */
-    .hero-glass-headline {
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 18px 24px 14px;
-      display: inline-block;
-      width: fit-content;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.15);
-    }
-
-    /* Big headline — serif bold red */
-    .hero-h1-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(3rem, 6vw, 5.8rem);
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      color: var(--red);
-      text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
-    }
-    /* Script navy line */
-    .hero-h1-script {
-      font-family: var(--font-script);
-      font-size: clamp(2.4rem, 5vw, 4.8rem);
-      color: var(--navy-dark);
-      line-height: 1.0;
-      text-shadow: 1px 2px 3px rgba(255,255,255,0.3);
-    }
-    /* Serif cream line */
-    .hero-h1-serif {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
-      line-height: 1.05;
-      color: var(--cream);
-      letter-spacing: 0.05em;
-    }
-
-    .hero-sub {
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      color: rgba(245,235,216,0.8);
-      line-height: 1.7;
-      max-width: 380px;
-    }
-
-    /* CTAs */
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-    .btn-scrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      padding: 13px 26px;
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      border: 2.5px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-    }
-    .btn-red {
-      background: var(--red);
-      color: var(--cream);
-      border-color: var(--navy-dark);
-      box-shadow: 3px 3px 0 var(--navy-dark);
-    }
-    .btn-red:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--navy-dark); }
-    .btn-cream {
-      background: var(--cream);
-      color: var(--navy-dark);
-      border-color: var(--navy-dark);
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
-    }
-    .btn-cream:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 rgba(0,0,0,0.25); }
-    .btn-navy {
-      background: var(--navy);
-      color: var(--cream);
-      border-color: var(--navy-dark);
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-    }
-    .btn-navy:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 rgba(0,0,0,0.35); }
-
-    /* Collab tag */
-    .collab-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      border: 1.5px solid rgba(245,235,216,0.3);
-      border-radius: 4px;
-      padding: 8px 16px;
-      width: fit-content;
-    }
-    .collab-tag span {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--cream);
-      opacity: 0.75;
-      text-transform: uppercase;
-    }
-
-    /* RIGHT — hero card */
-    .hero-right { display: flex; justify-content: center; }
-    .hero-main-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 48px 40px 44px;
-      margin-top: 20px;
-      transform: rotate(-1.5deg);
-    }
-    .hero-main-card:hover { transform: rotate(-0.5deg) translateY(-6px); }
-    .hero-card-title-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 2.2rem;
-      color: var(--red);
-      letter-spacing: 0.03em;
-      line-height: 1.0;
-      margin-bottom: 4px;
-    }
-    .hero-card-script {
-      font-family: var(--font-script);
-      font-size: 2.0rem;
-      color: var(--navy);
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .hero-card-serif {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 0.08em;
-      color: var(--red);
-      margin-bottom: 16px;
-    }
-
-    /* Scrabble tiles */
-    .scrabble-tiles {
-      display: flex;
-      gap: 4px;
-      margin-top: 12px;
-    }
-    .tile {
-      width: 30px; height: 30px;
-      background: var(--cream-dark);
-      border: 2px solid var(--ink);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-classic);
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    .stat-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      padding: 10px 14px;
-      background: rgba(107,139,174,0.12);
-      border: 1.5px dashed var(--denim);
-      border-radius: 4px;
-    }
-    .stat-badge .num {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 1.4rem;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-    .stat-badge p {
-      font-size: 0.75rem;
-      color: #555;
-      line-height: 1.4;
-    }
-
-    /* hero megaphone deco */
-    .mega-deco {
-      position: absolute;
-      font-size: 2.8rem;
-      filter: drop-shadow(2px 3px 6px rgba(0,0,0,0.3));
-      z-index: 5;
-      pointer-events: none;
-      animation: floatDeco 4s ease-in-out infinite;
-    }
-    @keyframes floatDeco {
-      0%,100% { transform: rotate(-12deg) translateY(0); }
-      50%      { transform: rotate(-8deg) translateY(-8px); }
-    }
-    .star-deco {
-      position: absolute;
-      font-size: 1.6rem;
-      pointer-events: none;
-      animation: twinkle 3s ease-in-out infinite;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-    }
-    @keyframes twinkle {
-      0%,100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
-      50%      { transform: scale(1.25) rotate(10deg); opacity: 1; }
-    }
-
-    /* ============================================================
-       GINGHAM MARQUEE STRIP
-    ============================================================ */
-    .marquee-section {
-      border-top: 4px solid var(--navy-dark);
-      border-bottom: 4px solid var(--navy-dark);
-      background: var(--red);
-      overflow: hidden;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-    .marquee-track {
-      display: flex;
-      white-space: nowrap;
-      animation: marqueeScroll 20s linear infinite;
-    }
-    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .marquee-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 0 32px;
-      border-right: 2px solid rgba(255,255,255,0.2);
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cream);
-    }
-    .m-star { color: var(--cream); opacity: 0.7; font-size: 0.6rem; }
-
-    /* ============================================================
-       SECTION: BENTO / WHAT WE DO — on cream background
-    ============================================================ */
-    .what-section {
-      background: var(--cream-dark);
-      position: relative;
-      overflow: hidden;
-      padding: 80px 0 100px;
-    }
-    .what-section::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 100%;
-      background-image: repeating-linear-gradient(
-        transparent, transparent 35px,
-        rgba(107,139,174,0.08) 35px, rgba(107,139,174,0.08) 36px
-      );
-      pointer-events: none;
-    }
-    /* gingham left strip */
-    .what-section::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      width: 32px;
-      background: var(--gingham-bg);
-      opacity: 0.6;
-    }
-
-    .section-heading-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(2.4rem, 4.5vw, 4rem);
-      letter-spacing: 0.01em;
-      color: var(--red);
-      line-height: 1.0;
-      text-shadow: 2px 2px 0 rgba(0,0,0,0.08);
-    }
-    .section-script {
-      font-family: var(--font-script);
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      color: var(--navy);
-      line-height: 1.1;
-    }
-    .section-subhead {
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--denim-dark);
-      margin-top: 8px;
-    }
-
-    /* Bento grid */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 48px;
-    }
-    .bento-card {
-      padding: 36px 28px 32px;
-      border-radius: 4px;
-      position: relative;
-      transition: transform 0.25s ease;
-    }
-    .bento-card:hover { transform: translateY(-5px) rotate(-0.5deg); }
-    .bento-card .b-icon { font-size: 2rem; display: block; margin-bottom: 14px; }
-    .bento-card h3 {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--navy-dark);
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-    .bento-card p {
-      font-size: 0.86rem;
-      line-height: 1.68;
-      color: rgba(42,31,20,0.7);
-    }
-    .bento-card.bc-denim {
-      background: var(--denim);
-      border: 2.5px solid var(--denim-dark);
-      box-shadow: 4px 4px 0 var(--denim-dark), 0 8px 24px rgba(0,0,0,0.12);
-    }
-    .bento-card.bc-denim h3 { color: var(--cream); }
-    .bento-card.bc-denim p  { color: rgba(245,235,216,0.75); }
-    .bento-card.bc-navy {
-      background: var(--navy);
-      border: 2.5px solid var(--navy-dark);
-      box-shadow: 4px 4px 0 var(--navy-dark), 0 8px 24px rgba(0,0,0,0.14);
-    }
-    .bento-card.bc-navy h3 { color: var(--cream); }
-    .bento-card.bc-navy p  { color: rgba(245,235,216,0.7); }
-
-    /* Meter bars */
-    .mbar-group { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .mbar-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-    .mbar { height: 8px; border-radius: 100px; background: rgba(255,255,255,0.15); overflow: hidden; }
-    .mfill { height: 100%; border-radius: 100px; width: 0%; transition: width 2s cubic-bezier(0.4,0,0.2,1); }
-    .mf-cream { background: linear-gradient(90deg, var(--cream-dark), var(--cream)); }
-    .mf-red   { background: linear-gradient(90deg, var(--red-light), #FF6B6B); }
-
-    /* formula */
-    .formula-note {
-      background: rgba(255,255,255,0.15);
-      border: 1.5px dashed rgba(245,235,216,0.35);
-      border-radius: 4px;
-      padding: 14px 16px;
-      margin-top: 12px;
-    }
-    .formula-note p {
-      font-family: var(--font-script);
-      font-size: 1.1rem;
-      color: var(--navy-dark) !important;
-      line-height: 1.5;
-      opacity: 0.9;
-    }
-
-    /* wide card */
-    .bento-wide { grid-column: span 2; }
-
-    /* ============================================================
-       CALENDAR SECTION — on denim
-    ============================================================ */
-    .cal-section {
-      background: var(--denim-dark);
-      padding: 80px 0 100px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cal-section::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 32px;
-      background: var(--gingham-bg);
-      opacity: 0.5;
-    }
-    /* wrinkled overlay */
-    .cal-section::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' seed='8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)' opacity='0.06'/%3E%3C/svg%3E");
-      pointer-events: none;
-      mix-blend-mode: overlay;
-    }
-
-    .cal-heading { margin-bottom: 48px; }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 0;
-      border: 3px solid var(--navy-dark);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.25);
-      position: relative;
-      z-index: 2;
-    }
-    .cal-sidebar {
-      background: var(--navy-dark);
-      padding: 32px 20px;
-      border-right: 3px solid rgba(255,255,255,0.1);
-    }
-    .cal-sidebar-label {
-      font-family: var(--font-body);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(245,235,216,0.4);
-      margin-bottom: 18px;
-    }
-    .month-list { list-style: none; }
-    .month-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: rgba(245,235,216,0.45);
-      transition: all 0.18s;
-      margin-bottom: 2px;
-    }
-    .month-item:hover { background: rgba(255,255,255,0.06); color: var(--cream); }
-    .month-item.active { background: rgba(184,50,50,0.2); color: #E88; }
-    .month-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(245,235,216,0.2); flex-shrink: 0; }
-    .month-item.active .month-dot { background: var(--red-light); }
-
-    .cal-detail {
-      background: var(--cream);
-      padding: 44px 52px;
-      min-height: 440px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-    .cal-detail::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 6px;
-      background: var(--gingham-bg);
-    }
-    .detail-hidden { display: none; }
-    .cal-month-name {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 3.5rem;
-      letter-spacing: -0.03em;
-      color: var(--red);
-      margin-bottom: 28px;
-      line-height: 1;
-    }
-    .cal-events { display: flex; flex-direction: column; gap: 10px; }
-    .cal-event {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: 4px;
-      border: 1.5px solid rgba(107,139,174,0.15);
-      background: rgba(255,255,255,0.6);
-      transition: all 0.18s;
-    }
-    .cal-event:hover {
-      border-color: var(--denim);
-      background: rgba(107,139,174,0.08);
-      transform: translateX(4px);
-    }
-    .ev-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
-    .ev-date { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--denim-dark); margin-bottom: 2px; }
-    .ev-name { font-family: var(--font-classic); font-size: 0.88rem; color: var(--navy-dark); }
-    .cal-action-note {
-      margin-top: 24px;
-      padding: 16px 20px;
-      background: var(--navy-dark);
-      color: var(--cream);
-      border-radius: 4px;
-      border-left: 4px solid var(--red);
-    }
-    .cal-action-note .action-label {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--red-light);
-      margin-bottom: 4px;
-    }
-    .cal-action-note p {
-      font-family: var(--font-script);
-      font-size: 1.1rem;
-      line-height: 1.4;
-    }
-    .cal-action-note strong { color: var(--denim-light); }
-
-    /* ============================================================
-       STORY WALL — cream lined paper
-    ============================================================ */
-    .story-section {
-      background: var(--cream);
-      padding: 80px 0 100px;
-      position: relative;
-      overflow: hidden;
-    }
-    /* lined paper */
-    .story-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        transparent, transparent 35px,
-        rgba(107,139,174,0.12) 35px, rgba(107,139,174,0.12) 36px
-      );
-      pointer-events: none;
-    }
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: start;
-      position: relative;
-      z-index: 2;
-    }
-    /* form as kraft notepad */
-    .form-card {
-      padding: 40px 36px 36px;
-      transform: rotate(-0.8deg);
-    }
-    .form-title-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 1.6rem;
-      color: var(--red);
-      margin-bottom: 4px;
-    }
-    .form-title-script {
-      font-family: var(--font-script);
-      font-size: 1.5rem;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-    .form-sub {
-      font-size: 0.82rem;
-      color: rgba(42,31,20,0.6);
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-    .f-label {
-      display: block;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--denim-dark);
-      margin-bottom: 5px;
-      margin-top: 14px;
-    }
-    .f-input, .f-select, .f-textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.75);
-      border: 2px solid var(--kraft);
-      border-radius: 3px;
-      padding: 10px 13px;
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      color: var(--ink);
-      outline: none;
-      resize: none;
-      transition: border-color 0.18s;
-    }
-    .f-input:focus, .f-select:focus, .f-textarea:focus {
-      border-color: var(--denim);
-    }
-    .f-char { font-size: 0.65rem; color: var(--denim-dark); opacity: 0.5; text-align: right; margin-top: 3px; }
-    .btn-submit { margin-top: 18px; width: 100%; justify-content: center; border-radius: 3px; }
-
-    /* sticker wall */
-    .wall-title-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 1.5rem;
-      color: var(--red);
-      margin-bottom: 2px;
-    }
-    .wall-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--denim-dark);
-      opacity: 0.6;
-      margin-bottom: 20px;
-    }
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    /* ── Liquid-glass container for Community Wall ──────────── */
-    .wall-glass {
-      position: relative;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(16px) saturate(180%) brightness(1.05);
-      -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      border-radius: 16px;
-      box-shadow:
-        0 8px 32px rgba(107, 139, 174, 0.18),
-        0 1.5px 0 rgba(255,255,255,0.55) inset,
-        0 -1px 0 rgba(200,169,122,0.12) inset;
-      padding: 18px;
-      overflow: hidden;
-    }
-    /* Scroll area inside glass — shows 2 rows (~4 notes) then scrolls */
-    .wall-scroll {
-      max-height: 440px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(107,139,174,0.3) transparent;
-      padding-right: 4px;
-    }
-    .wall-scroll::-webkit-scrollbar { width: 5px; }
-    .wall-scroll::-webkit-scrollbar-track { background: transparent; }
-    .wall-scroll::-webkit-scrollbar-thumb { background: rgba(107,139,174,0.35); border-radius: 100px; }
-    /* Fade-out at bottom to hint at more content */
-    .wall-glass::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 52px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(245,235,216,0.55) 100%);
-      border-radius: 0 0 16px 16px;
-      pointer-events: none;
-    }
-    .sticker-note {
-      padding: 16px 14px;
-      border-radius: 2px 10px 10px 10px;
-      font-family: var(--font-body);
-      font-size: 0.83rem;
-      line-height: 1.52;
-      color: rgba(42,31,20,0.8);
-      box-shadow: 2px 3px 0 rgba(0,0,0,0.15), 0 4px 14px rgba(0,0,0,0.12);
-      transform: rotate(var(--r, 0deg));
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
-      position: relative;
-    }
-    .sticker-note:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 3px 5px 0 rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.18); }
-    .s-emoji { font-size: 1.1rem; display: block; margin-bottom: 5px; }
-    .sn-y { background: #FFE566; }
-    .sn-m { background: #C8F0D8; }
-    .sn-l { background: #E8D8F5; }
-    .sn-p { background: #FFD8C0; }
-    .sn-b { background: #C4E4F8; }
-    .sn-k { background: #FCDDE8; }
-
-    /* ============================================================
-       VISION SECTION — navy dark
-    ============================================================ */
-    .vision-section {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, #1a2a42 100%);
-      padding: 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .vision-section::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      width: 24px;
-      background: var(--gingham-bg);
-      opacity: 0.15;
-    }
-    .vision-section::after {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 24px;
-      background: var(--gingham-bg);
-      opacity: 0.15;
-    }
-    .vision-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 560px;
-      position: relative;
-      z-index: 2;
-      align-items: center;
-    }
-    .vision-left {
-      padding: 100px 64px 100px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 28px;
-      position: relative;
-    }
-    .vision-quote-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(2.2rem, 4vw, 3.8rem);
-      letter-spacing: -0.02em;
-      color: #ff7b7b;
-      line-height: 1.1;
-      text-shadow: 0 4px 24px rgba(255, 107, 107, 0.25);
-    }
-    .vision-quote-script {
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      color: #AECBFA;
-      line-height: 1.1;
-      transform: rotate(-2deg);
-      display: inline-block;
-      margin: 4px 0;
-    }
-    .vision-quote-serif {
-      font-family: var(--font-serif);
-      font-weight: 800;
-      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
-      color: #ffffff;
-      letter-spacing: 0.05em;
-      background: linear-gradient(90deg, #ffffff, #d0d0d0);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .vision-mono {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: rgba(255,255,255,0.75);
-      line-height: 1.6;
-      border-left: 3px solid #ff7b7b;
-      padding-left: 20px;
-      font-style: italic;
-    }
-    .vision-right {
-      margin: 64px 32px 64px 0;
-      padding: 56px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      justify-content: center;
-      background: var(--cream);
-      border-radius: 24px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
-      position: relative;
-      overflow: hidden;
-    }
-    .vision-right-label {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 12px;
-      font-family: var(--font-body);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      z-index: 1;
-    }
-    .vision-right-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(184,50,50,0.2), transparent);
-    }
-    .pillar-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .pillar {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 20px 24px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .pillar::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 4px; height: 100%;
-      background: var(--red-light);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .pillar:hover {
-      background: rgba(255, 255, 255, 0.95);
-      transform: translateY(-3px) scale(1.01);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-    }
-    .pillar:hover::before {
-      opacity: 1;
-    }
-    .pillar h4 { 
-      font-family: var(--font-serif); 
-      font-weight: 800; 
-      font-size: 1.15rem; 
-      color: var(--navy-dark); 
-      letter-spacing: 0.02em;
-    }
-    .pillar p { 
-      font-size: 0.9rem; 
-      color: rgba(42, 31, 20, 0.75); 
-      line-height: 1.5; 
-      font-family: var(--font-body);
-    }
-
-    /* ============================================================
-       JOIN SECTION — cream
-    ============================================================ */
-    .join-section {
-      background: var(--cream-dark);
-      padding: 80px 0 100px;
-      position: relative;
-      overflow: hidden;
-    }
-    .join-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        transparent, transparent 35px,
-        rgba(107,139,174,0.07) 35px, rgba(107,139,174,0.07) 36px
-      );
-    }
-    .join-inner {
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-    .join-h-red {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(3.5rem, 8vw, 8rem);
-      letter-spacing: -0.02em;
-      line-height: 0.9;
-      color: var(--red);
-      text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
-      margin-bottom: 8px;
-    }
-    .join-h-script {
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      color: var(--navy);
-      margin-bottom: 32px;
-    }
-    .join-sub {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--denim-dark);
-      opacity: 0.6;
-      margin-bottom: 36px;
-    }
-    .roles-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 44px;
-    }
-    .role-chip {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 18px;
-      border-radius: 3px;
-      border: 2px solid var(--navy-dark);
-      background: transparent;
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--navy-dark);
-      box-shadow: 2px 2px 0 var(--navy-dark);
-      transition: all 0.18s;
-      cursor: default;
-    }
-    .role-chip:hover {
-      background: var(--navy-dark);
-      color: var(--cream);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-    }
-    .r-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-    /* join kraft card */
-    .join-card {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 36px 40px;
-      transform: rotate(0.5deg);
-      text-align: left;
-    }
-    .join-card-quote {
-      font-family: var(--font-script);
-      font-size: 1.4rem;
-      color: var(--navy);
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    /* ============================================================
-       COLLABORATIONS
-    ============================================================ */
-    .collab-section {
-      padding: 100px 0;
-      position: relative;
-    }
-    .collab-title-red {
-      font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 900;
-      color: var(--red);
-      line-height: 1;
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .collab-title-script {
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--navy);
-      text-align: center;
-      margin-bottom: 56px;
-      transform: rotate(-2deg);
-    }
-    .collab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 48px 32px;
-      padding: 0 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-      justify-items: center;
-      align-items: flex-start;
-    }
-    .collab-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
-    }
-    .collab-item:hover {
-      transform: translateY(-8px) scale(1.05);
-    }
-    .collab-item:nth-child(even) {
-      margin-top: 32px;
-    }
-    .collab-photo {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--cream);
-      border: 6px solid var(--cream);
-      box-shadow: 0 16px 32px rgba(26, 46, 79, 0.15), inset 0 0 0 1px rgba(200, 169, 122, 0.3);
-      padding: 12px;
-      background-clip: padding-box;
-      transform: rotate(2deg);
-    }
-    .collab-item:nth-child(even) .collab-photo {
-      transform: rotate(-1.5deg);
-    }
-    .collab-name {
-      font-family: var(--font-classic);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-      text-align: center;
-      line-height: 1.35;
-      background: var(--cream);
-      padding: 8px 18px;
-      border-radius: 2px;
-      box-shadow: 2px 2px 0 var(--kraft);
-      transform: rotate(1.5deg);
-      position: relative;
-    }
-    .collab-item:nth-child(2) .collab-name { transform: rotate(-2deg); background: var(--white); }
-    .collab-item:nth-child(3) .collab-name { transform: rotate(2.5deg); }
-    .collab-item:nth-child(4) .collab-name { transform: rotate(-1deg); background: var(--white); }
-    
-    .collab-pin {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.2rem;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-
-    /* ============================================================
-       FOOTER — navy
-    ============================================================ */
-    footer {
-      background: var(--navy-dark);
-      color: var(--cream);
-      border-top: 4px solid var(--red);
-    }
-    .footer-gingham {
-      height: 10px;
-      background: var(--gingham-bg);
-      border-bottom: 2px solid var(--navy-dark);
-    }
-    .footer-inner { padding: 64px 0 40px; }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 56px;
-      margin-bottom: 48px;
-      padding-bottom: 48px;
-      border-bottom: 1px solid rgba(245,235,216,0.1);
-    }
-    .f-brand-name {
-      font-family: var(--font-script);
-      font-size: 2rem;
-      color: var(--cream);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .f-desc {
-      font-size: 0.82rem;
-      line-height: 1.75;
-      color: rgba(245,235,216,0.4);
-      max-width: 280px;
-      margin-bottom: 16px;
-    }
-    .f-tag {
-      font-family: var(--font-script);
-      font-size: 1.05rem;
-      color: rgba(197,216,234,0.5);
-    }
-    .f-col-title {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(245,235,216,0.25);
-      margin-bottom: 18px;
-    }
-    .f-col ul { list-style: none; }
-    .f-col li { margin-bottom: 9px; }
-    .f-col a {
-      font-size: 0.83rem;
-      color: rgba(245,235,216,0.45);
-      text-decoration: none;
-      transition: color 0.18s;
-    }
-    .f-col a:hover { color: var(--denim-light); }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: rgba(245,235,216,0.25);
-    }
-    .footer-by {
-      font-family: var(--font-script);
-      font-size: 1rem;
-      color: rgba(197,216,234,0.45);
-    }
-
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-
-
-    /* Meet Team */
-    .meet-team {
-      padding: 80px 20px;
-      position: relative;
-      background: var(--blue-light);
-    }
-    .meet-title {
-      text-align: center;
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      color: var(--navy);
-      margin-bottom: 50px;
-    }
-    .meet-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      justify-content: center;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .meet-card {
-      background: var(--cream);
-      border: 2px solid var(--navy);
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 4px 6px 0 var(--navy);
-      width: 280px;
-      text-align: center;
-      transition: transform 0.3s;
-    }
-    .meet-card:hover {
-      transform: translateY(-5px);
-    }
-    .meet-photo {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid var(--navy);
-      margin-bottom: 15px;
-    }
-    .meet-name {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      color: var(--navy);
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-    .meet-role {
-      font-family: var(--font-sans);
-      color: var(--red);
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-size: 0.9rem;
-    }
-
-    /* Team Gallery */
-    .team-gallery {
-      padding: 80px 20px;
-      position: relative;
-      background: var(--denim-light);
-      overflow: hidden;
-      border-top: 1.5px dashed rgba(255,255,255,0.2);
-      border-bottom: 1.5px dashed rgba(255,255,255,0.2);
-    }
-    .team-title {
-      text-align: center;
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      color: var(--navy);
-      margin-bottom: 50px;
-      text-shadow: 1px 2px 0 rgba(255,255,255,0.3);
-    }
-    .team-title span {
-      font-family: var(--font-script);
-      color: var(--red);
-      font-weight: normal;
-      font-size: 1.3em;
-    }
-    .team-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      justify-content: center;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .team-photo-card {
-      background: var(--cream);
-      padding: 12px 12px 36px 12px;
-      box-shadow: 4px 6px 16px rgba(0,0,0,0.15);
-      border-radius: 2px;
-      position: relative;
-      width: 260px;
-      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
-    }
-    .team-photo-card:hover {
-      transform: scale(1.08) rotate(0deg) !important;
-      box-shadow: 8px 16px 32px rgba(0,0,0,0.3);
-      z-index: 20;
-    }
-    .team-photo-card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      background: #eee;
-      border: 1px solid rgba(0,0,0,0.05);
-      border-radius: 1px;
-    }
-    .team-tape {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      width: 90px;
-      height: 28px;
-      background: rgba(255,255,255,0.7);
-      border: 1px solid rgba(0,0,0,0.05);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      mix-blend-mode: overlay;
-      border-left: 2px dashed rgba(0,0,0,0.1);
-      border-right: 2px dashed rgba(0,0,0,0.1);
-    }
-    /* ============================================================
-       RESPONSIVE — Tablet (≤1024px)
-    ============================================================ */
-    @media (max-width: 1024px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 64px; }
-      .hero-right { order: -1; justify-content: center; }
-      .hero-main-card { max-width: 420px; transform: rotate(0deg); padding: 32px 28px 28px; }
-
-      .story-grid { grid-template-columns: 1fr; gap: 36px; }
-      .form-card { transform: rotate(0deg); max-width: 560px; margin: 0 auto; }
-
-      .vision-grid { grid-template-columns: 1fr; min-height: auto; }
-      .vision-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 64px 40px; }
-      .vision-right { padding: 48px 40px; }
-
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
-
-      .bento { grid-template-columns: 1fr 1fr; }
-      .bento-wide { grid-column: span 2; }
-
-      .cal-grid { grid-template-columns: 1fr; }
-      .cal-sidebar { border-right: none; border-bottom: 2px solid rgba(255,255,255,0.1); padding: 24px 20px; }
-      .month-list { display: flex; flex-wrap: wrap; gap: 6px; }
-      .cal-detail { padding: 32px 28px; }
-    }
-
-    /* ============================================================
-       RESPONSIVE — Mobile (≤768px)
-    ============================================================ */
-    @media (max-width: 768px) {
-      .wrap { padding: 0 16px; }
-      .nav-bar { padding: 0 16px; }
-      .nav-logo { font-size: 1.3rem; }
-      
-      /* Mobile Menu Styles */
-      .nav-links {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 62px; 
-        left: 0; 
-        right: 0;
-        background: var(--navy-dark);
-        padding: 0 24px;
-        gap: 8px;
-        border-bottom: 4px solid var(--red);
-        z-index: 99;
-        
-        /* Animation */
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        visibility: hidden;
-        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, visibility 0.4s;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-      }
-      .nav-links.open {
-        max-height: 500px;
-        opacity: 1;
-        visibility: visible;
-        padding: 24px 24px 32px;
-      }
-      
-      /* Mobile Menu Links */
-      .nav-links a {
-        font-size: 1.1rem;
-        padding: 12px 16px;
-        text-align: center;
-        width: 100%;
-        display: block;
-      }
-      .nav-links li {
-        width: 100%;
-      }
-      .nav-join, #calm-toggle {
-        margin-top: 8px;
-        width: 100% !important;
-        text-align: center;
-        padding: 14px !important;
-        font-size: 1.1rem !important;
-        border-radius: 12px !important;
-        display: block;
-      }
-
-      .nav-hbg { display: flex; z-index: 101; }
-
-      /* Hero */
-      .hero { padding-top: 62px; }
-      .hero-inner { gap: 24px; padding: 36px 0 48px; }
-      .hero-right { display: none; }  /* Hide the stat card on mobile to reduce clutter */
-      .hero-h1-red { font-size: clamp(2.4rem, 10vw, 3.4rem); }
-      .hero-h1-script { font-size: clamp(1.8rem, 7vw, 2.4rem); }
-      .hero-h1-serif { font-size: clamp(2rem, 8vw, 2.8rem); }
-      .hero-sub { font-size: 0.9rem; max-width: 100%; }
-      .hero-actions { flex-direction: column; gap: 10px; }
-      .hero-actions .btn-scrap { width: 100%; justify-content: center; font-size: 0.9rem; padding: 14px 20px; }
-      .hero-eyebrow { font-size: 0.68rem; }
-      .hero-corner-tl { width: 160px; height: 160px; }
-
-      /* Marquee */
-      .marquee-item { padding: 0 20px; gap: 10px; font-size: 0.65rem; }
-
-      /* Suspended Chat Fixes */
-      .suspended-chat-inner { width: 95vw; padding: 24px 16px 20px; }
-      .suspended-chat-inner::before, .suspended-chat-inner::after { display: none; }
-      .chat-messages { height: 260px; padding: 8px; margin-bottom: 12px; }
-      #chat-trigger-h2 { font-size: 1.8rem !important; }
-      section[aria-labelledby="chat-trigger-h2"] { padding: 40px 16px !important; }
-
-      /* General Sections */
-      .what-section, .cal-section, .story-section, .join-section, .team-gallery, .meet-team { padding: 40px 0 48px; }
-      .newsletter-section { padding: 40px 16px !important; margin-bottom: 30px !important; }
-
-      /* What we do / Bento */
-      .bento { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
-      .bento-wide { grid-column: span 1; }
-      .bento-card { padding: 24px 20px 22px; }
-      .bento-card h3 { font-size: 1.1rem; }
-      .section-heading-red { font-size: clamp(2rem, 8vw, 3rem); }
-      .section-script { font-size: clamp(1.4rem, 6vw, 2rem); }
-
-      /* Calendar */
-      .cal-detail { padding: 24px 18px; min-height: auto; }
-      .cal-month-name { font-size: 2.2rem; margin-bottom: 18px; }
-      .cal-sidebar { padding: 18px 16px; }
-      .month-list { gap: 4px; }
-      .month-item { font-size: 0.78rem; padding: 8px 10px; }
-
-      /* Story Wall */
-      .form-card { padding: 24px 20px 22px; }
-      .sticker-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .sticker-note { font-size: 0.78rem; padding: 12px 10px; }
-
-      /* Vision */
-      .vision-left { padding: 40px 16px; }
-      .vision-right { padding: 32px 16px; margin: 32px 16px; border-radius: 16px; }
-      .vision-quote-red { font-size: clamp(1.4rem, 6vw, 2rem); }
-      .vision-quote-script { font-size: clamp(1.2rem, 5vw, 1.6rem); }
-      .pillar-wrapper {
-        flex-direction: row;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 12px;
-        margin-right: -16px; 
-        padding-right: 16px;
-      }
-      .pillar-wrapper::-webkit-scrollbar { display: none; }
-      .pillar { scroll-snap-align: center; min-width: 260px; }
-
-      /* Join */
-      .join-h-red { font-size: clamp(2.4rem, 12vw, 3.8rem); }
-      .join-h-script { font-size: clamp(1.4rem, 6vw, 2.2rem); }
-      .roles-row { gap: 6px; margin-bottom: 28px; }
-      .role-chip { font-size: 0.75rem; padding: 7px 14px; }
-      .join-card { padding: 24px 20px; max-width: 100%; }
-
-      /* Collabs */
-      .collab-section { padding: 40px 0; }
-      .collab-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding: 0 8px; }
-      .collab-item:nth-child(even) { margin-top: 0; }
-      .collab-photo { width: 100px; height: 100px; padding: 6px; border-width: 3px; }
-      .collab-name { font-size: 0.8rem; padding: 6px 12px; }
-
-      /* Meet Team */
-      .meet-team { padding: 40px 12px; }
-      .meet-grid { gap: 14px; }
-      .meet-card { width: calc(50% - 7px); min-width: 140px; padding: 12px; }
-      .meet-photo { height: 160px; }
-      .meet-name { font-size: 1.1rem; }
-      .meet-role { font-size: 0.7rem; }
-
-      /* Team Gallery */
-      .team-gallery { padding: 40px 12px; }
-      .team-grid { gap: 14px; }
-      .team-photo-card { width: calc(50% - 7px); min-width: 140px; }
-      .team-photo-card img { height: 140px; }
-
-      /* Modals */
-      .help-modal-inner { width: 95vw; padding: 30px 20px 20px; }
-      #close-helpline, #close-chat { top: 8px; right: 12px; font-size: 1.5rem; }
-
-      /* Footer */
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-      .footer-inner { padding: 40px 0 28px; }
-      .footer-bottom { flex-direction: column !important; justify-content: center !important; text-align: center; gap: 16px !important; }
-      .f-brand-name { font-size: 1.6rem; }
-      .f-desc { max-width: 100%; }
-    }
-
-    /* ============================================================
-       RESPONSIVE — Small Mobile (≤480px)
-    ============================================================ */
-    @media (max-width: 480px) {
-      .hero-h1-red { font-size: 2.2rem; }
-      .hero-h1-script { font-size: 1.6rem; }
-      .hero-h1-serif { font-size: 1.9rem; }
-
-      .collab-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
-      .collab-photo { width: 100px; height: 100px; }
-
-      .meet-card { width: 100%; max-width: 300px; }
-      .meet-photo { height: 220px; }
-      .meet-name { font-size: 1.4rem; }
-
-      .team-photo-card { width: 100%; max-width: 300px; }
-      .team-photo-card img { height: 200px; }
-
-      .bento-card { padding: 20px 16px; }
-      .sticker-grid { grid-template-columns: 1fr; }
-    }
-    .reactions-bar {
-      display: flex; gap: 8px; justify-content: center; margin-top: 10px;
-    }
-    .react-btn {
-      background: rgba(255,255,255,0.4); border: 1px solid rgba(0,0,0,0.1); 
-      border-radius: 12px; padding: 2px 6px; font-size: 0.75rem; cursor: pointer;
-      display: flex; align-items: center; gap: 4px; transition: all 0.2s;
-    }
-    .react-btn:hover { background: rgba(255,255,255,0.8); transform: scale(1.05); }
-    .react-btn.reacted { background: rgba(255,255,255,0.9); border-color: rgba(0,0,0,0.3); font-weight: bold; }
-    
-    /* ============================================================
-       HELPLINE & MODAL & ANIMATIONS
-    ============================================================ */
-    .sticky-helpline {
-      position: fixed; bottom: 24px; right: 24px; z-index: 999;
-      background: var(--red); color: var(--cream);
-      font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
-      padding: 12px 20px; border-radius: 100px;
-      border: 2px solid var(--navy-dark); box-shadow: 4px 4px 0 var(--navy-dark);
-      cursor: pointer; display: flex; align-items: center; gap: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .sticky-helpline:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy-dark); }
-    
-    @keyframes dropDownSuspended {
-      0% { opacity: 0; transform: translateY(-100%) scale(0.95); }
-      60% { transform: translateY(5%) scale(1); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    
-    .suspended-chat-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
-    .suspended-chat-modal::backdrop { background: rgba(42, 31, 20, 0.7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-    
-    .suspended-chat-inner { 
-      width: 90vw; max-width: 600px; padding: 40px 32px 32px; position: relative; 
-      animation: dropDownSuspended 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      cursor: crosshair;
-    }
-    .suspended-chat-inner::before, .suspended-chat-inner::after {
-      content: ""; position: absolute; top: -100vh; width: 40px; height: 100vh;
-      background-image: url('images/branches.png');
-      background-size: cover; background-repeat: repeat-y; z-index: -1;
-    }
-    .suspended-chat-inner::before { left: 40px; }
-    .suspended-chat-inner::after { right: 40px; }
-
-    .chat-messages {
-      height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; padding: 10px; border: 2px solid var(--navy); border-radius: 4px; background: rgba(255,255,255,0.7);
-    }
-    .chat-bubble { padding: 10px 14px; border-radius: 12px; max-width: 85%; font-size: 0.95rem; line-height: 1.4; font-family: var(--font-body); }
-    .chat-user { background: var(--navy-dark); color: var(--white); align-self: flex-end; border-bottom-right-radius: 2px; }
-    .chat-bot { background: var(--cream); color: var(--navy-dark); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--navy-dark); }
-    
-    .help-modal { border: none; background: transparent; margin: auto; overflow: visible; outline: none; }
-    .help-modal::backdrop { background: rgba(42, 31, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-    .help-modal-inner { width: 90vw; max-width: 400px; padding: 40px 32px 32px; position: relative; }
-    #close-helpline, #close-chat {
-      position: absolute; top: 12px; right: 16px; background: none; border: none;
-      font-size: 1.8rem; color: var(--ink); cursor: pointer; z-index: 10;
-    }
-    .help-contact {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-bottom: 2px dashed rgba(107,139,174,0.3); font-family: var(--font-body);
-    }
-    .help-contact strong { color: var(--navy-dark); font-size: 0.95rem; }
-    .help-contact a { color: var(--red); font-weight: 700; text-decoration: none; font-size: 1.05rem; }
-
-    @keyframes fadeInBg { 0% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes dropIn { 0% { opacity: 0; transform: translateY(-80px) rotate(-10deg) scale(0.9); } 100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); } }
-    @keyframes dropInCard { 0% { opacity: 0; transform: translateY(-80px) rotate(-10deg) scale(0.9); } 100% { opacity: 1; transform: rotate(-1.5deg) scale(1); } }
-    
-    .hero { animation: fadeInBg 1s ease-out; }
-    .hero-corner-tl { animation: dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.2s; }
-    .hero-corner-br { animation: dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.4s; }
-    .hero-main-card { animation: dropInCard 1s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: 0.6s; }
-    .mega-deco { animation: floatDeco 4s ease-in-out infinite, dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
-    .star-deco { animation: twinkle 3s ease-in-out infinite, dropIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
-      .logo-bloom { animation: none; }
-      .mega-deco { animation: none; }
-      .star-deco { animation: none; }
-      .hero, .hero-corner-tl, .hero-corner-br, .hero-main-card { animation: none; }
-    }
-  </style>
   <!-- Vercel Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Vercel Speed Insights -->
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
-
-<!-- CURSOR -->
-<div id="cur-pin" aria-hidden="true">📌</div>
-<div id="cur-ring" aria-hidden="true"></div>
-
-<!-- ============================================================
-     NAVIGATION
-============================================================ -->
-<nav role="navigation" aria-label="Main navigation">
-  <div class="nav-bar">
-    <a href="#" class="nav-logo" aria-label="Project MindBloom">
-      <div class="logo-bloom" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-nav" id="site-nav">
+  <nav class="nav-bar" aria-label="Main navigation">
+    <a href="#about" class="nav-logo" aria-label="Project MindBloom — home">
+      <span class="logo-bloom" aria-hidden="true"></span>
       Project MindBloom
     </a>
-    <ul class="nav-links">
-      <li><a href="https://theweeklybloom.vercel.app" target="_blank" rel="noopener noreferrer">Blogs</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#what">What We Do</a></li>
-      <li><a href="#calendar">Calendar</a></li>
-      <li><a href="#stories">Stories</a></li>
-      <li><a href="#join" class="nav-join">Join Us</a></li>
-      <li><button id="calm-toggle" class="nav-join" style="background:var(--navy-dark); color:var(--white); cursor:pointer;">🌙 Calm Mode</button></li>
+    <ul class="nav-links" id="nav-links">
+      <li style="--i:0"><a href="about.html">About</a></li>
+      <li style="--i:1"><a href="programs.html">Programs</a></li>
+      <li style="--i:2"><a href="stories.html">Stories</a></li>
+      <li style="--i:3"><a href="blog.html">Blog</a></li>
+      <li style="--i:4"><a href="partners.html">Partners</a></li>
+      <li style="--i:5"><a href="get-involved.html" class="nav-cta">Get Involved</a></li>
+      <li style="--i:6"><button id="calm-toggle" class="calm-btn" type="button" aria-pressed="false" data-calm-toggle><span aria-hidden="true">🌙</span> Calm Mode</button></li>
     </ul>
-    <button class="nav-hbg" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <button class="nav-hbg" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
-  </div>
-</nav>
-
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </nav>
+  <div class="nav-trim" aria-hidden="true"></div>
+</header>
+<main id="main">
 <!-- ============================================================
      HERO
 ============================================================ -->
-<main>
 <section class="hero" id="about" aria-labelledby="hero-h1">
-  <div class="hero-corner-tl" aria-hidden="true"></div>
-  <div class="hero-corner-br" aria-hidden="true"></div>
-
-  <!-- decorative elements -->
-  <div class="mega-deco" style="bottom:140px;left:48px;" aria-hidden="true">📢</div>
-  <div class="star-deco" style="top:120px;right:80px;font-size:2rem;animation-delay:0.5s;" aria-hidden="true">⭐</div>
-  <div class="star-deco" style="bottom:200px;right:140px;font-size:1.2rem;animation-delay:1.2s;" aria-hidden="true">✦</div>
+  <div class="hero-corner tl" aria-hidden="true"></div>
 
   <div class="wrap">
     <div class="hero-inner">
-      <!-- LEFT -->
       <div class="hero-left">
-        <p class="hero-eyebrow fade-up">Pune, India — Youth-Led Initiative</p>
+        <p class="hero-eyebrow stitched reveal" style="--d:150ms"><span class="dot" aria-hidden="true"></span>Youth-led · Pune, India</p>
 
-        <h1 id="hero-h1">
-          <div class="hero-glass-headline fade-up" style="transition-delay:0.05s;">
-            <div class="hero-h1-red">YOUR BRAIN</div>
-            <div class="hero-h1-script">won't shut up?</div>
-          </div>
-          <div class="hero-h1-serif fade-up" style="transition-delay:0.15s;">YOU ARE NOT ALONE.</div>
+        <h1 id="hero-h1" class="hero-title">
+          <span class="line"><span style="--d:240ms">Your brain</span></span>
+          <span class="line hero-title-script"><span style="--d:400ms">won't shut up?</span></span>
         </h1>
+        <p class="hero-label"><span class="line"><span style="--d:640ms">You are not alone.</span></span></p>
 
-        <p class="hero-sub fade-up" style="transition-delay:0.2s;">
-          A grassroots youth-led mental health movement creating safe spaces, honest conversations, and community for teenagers — through creativity, sport, and each other.
+        <p class="hero-sub reveal" style="--d:800ms">
+          Project MindBloom is a student-run movement creating safe spaces, honest conversations and community for teenagers — through creativity, sport, and each other.
         </p>
 
-        <div class="hero-actions fade-up" style="transition-delay:0.25s;">
-          <a href="#what" class="btn-scrap btn-red" id="cta-pitch">
-            <span>⚽</span> Join MindBloom on the Pitch
-          </a>
-          <a href="#stories" class="btn-scrap btn-cream" id="cta-stories">
-            <span>📖</span> Read Teen Stories
-          </a>
-        </div>
-
-        <div class="collab-tag fade-up" style="transition-delay:0.3s;position:relative;margin-top:24px;">
-          <span>⚽ Pune Ballers × MindBloom — Football meets mental health</span>
-          <div class="pin pin-tr" style="right:-10px;top:-10px;transform:scale(0.8);" aria-hidden="true">📌</div>
+        <div class="hero-actions reveal" style="--d:920ms">
+          <a href="programs.html" class="btn btn-red" id="cta-pitch" data-magnetic>Join us on the pitch <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="stories.html" class="btn btn-cream" id="cta-stories" data-magnetic>Read teen stories</a>
         </div>
       </div>
 
-      <!-- RIGHT — main scrapbook card -->
       <div class="hero-right">
-        <div class="kraft-card lined hero-main-card fade-up" style="transition-delay:0.15s;">
-          <div class="pin pin-tl" aria-hidden="true">📌</div>
-          <div class="pin pin-tr" aria-hidden="true">📍</div>
-
-          <div style="padding-top:8px;">
-            <div class="hero-card-title-red" id="hero-month-title">MINORITY</div>
-            <div class="hero-card-script">Mental Health</div>
-            <div class="hero-card-serif">AWARENESS</div>
-            <div class="hero-card-script" style="font-size:1.6rem;color:var(--navy-dark);">month</div>
-
+        <div class="hero-card-wrap">
+          <div class="sticker" style="top:-44px;right:-38px;width:118px;--r:12deg;z-index:15" aria-hidden="true"><img src="images/stickers/sticker_1.png" alt="" /></div>
+          <article class="kraft-card lined hero-main-card" id="hero-card" data-tilt aria-label="This month's awareness theme">
+            <span class="pin pin-tc" aria-hidden="true"></span>
+            <p class="hero-card-kicker">This month · <span id="hero-month-name">May</span></p>
+            <h2 class="hero-card-title" id="hero-month-title">Minority Mental Health</h2>
+            <p class="hero-card-script">awareness month</p>
             <div class="stat-badge" id="hero-month-stat">
               <span class="num">1 in 7</span>
               <p>teens globally lives with a mental disorder. Most go unaddressed.</p>
             </div>
-
-            <div style="display:flex;align-items:center;gap:12px;margin-top:16px;">
-              <div class="scrabble-tiles" aria-label="May" id="hero-month-tiles">
-                <div class="tile">M</div>
-                <div class="tile">A</div>
-                <div class="tile">Y</div>
-              </div>
-              <span style="font-size:1.8rem;" aria-hidden="true">❗</span>
-              <span style="font-size:1.8rem;color:var(--red);" aria-hidden="true">⭐</span>
+            <div class="scrabble-tiles hero-tiles" aria-label="May" id="hero-month-tiles">
+              <span class="tile" style="--i:0">M</span><span class="tile" style="--i:1">A</span><span class="tile" style="--i:2">Y</span>
             </div>
-          </div>
+          </article>
         </div>
-
       </div>
     </div>
   </div>
+
+  <a href="programs.html#what" class="scroll-cue" aria-label="Scroll down"><span>scroll</span><i aria-hidden="true"></i></a>
 </section>
 
-
-
-<!-- MARQUEE STRIP -->
-<div class="marquee-section" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <div class="marquee-item"><span class="m-star">✦</span> Stress &amp; Anxiety Reduction</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Social Connection &amp; Belonging</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Resilience Building</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Emotional Outlet</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Football on the Pitch</div>
-    <div class="marquee-item"><span class="m-star">✦</span> By Youth, For Youth</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Safe Spaces</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Break The Stigma</div>
-    <!-- duplicate -->
-    <div class="marquee-item"><span class="m-star">✦</span> Stress &amp; Anxiety Reduction</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Social Connection &amp; Belonging</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Resilience Building</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Emotional Outlet</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Football on the Pitch</div>
-    <div class="marquee-item"><span class="m-star">✦</span> By Youth, For Youth</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Safe Spaces</div>
-    <div class="marquee-item"><span class="m-star">✦</span> Break The Stigma</div>
+<!-- MARQUEE — two crossing tapes -->
+<div class="marquee-zone" aria-hidden="true">
+  <div class="tape-strip one">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="m-star">✦</span> Stress &amp; Anxiety Reduction</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Social Connection &amp; Belonging</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Resilience Building</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Emotional Outlet</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Football on the Pitch</div>
+      <div class="marquee-item"><span class="m-star">✦</span> By Youth, For Youth</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Safe Spaces</div>
+      <div class="marquee-item"><span class="m-star">✦</span> Break The Stigma</div>
+    </div>
   </div>
 </div>
 
-
-
 <!-- ============================================================
-     WHAT WE DO
+     WHAT IS MINDBLOOM
 ============================================================ -->
-<section class="what-section" id="what" aria-labelledby="what-h2">
+<section class="whatis-section" id="what-is" aria-labelledby="whatis-h2">
   <div class="wrap">
-    <div class="fade-up">
-      <p class="section-subhead">The Practice Ground for Life</p>
-      <h2 id="what-h2">
-        <span class="section-heading-red">Sports + Creativity</span><br>
-        <span class="section-script">= Your Mental Toolkit</span>
-      </h2>
+    <div class="section-head reveal">
+      <p class="section-subhead">Start here</p>
+      <h2 id="whatis-h2"><span class="section-heading-red">What is MindBloom?</span><span class="section-script">the short version</span></h2>
     </div>
-
-    <div class="bento" style="position:relative;z-index:2;">
-
-      <!-- Card 1 — Stress & Anxiety -->
-      <div class="kraft-card bento-card lined fade-up" id="card-stress" style="transition-delay:0.06s;">
-        <span class="b-icon" aria-hidden="true">🧠</span>
-        <h3>Your Brain on Football</h3>
-        <p>Physical activity triggers endorphin &amp; dopamine release while regulating cortisol. Your body already knows how to heal.</p>
-        <div class="mbar-group" role="group" aria-label="Brain chemistry">
-          <div>
-            <p class="mbar-label" style="color:var(--navy);">↑ Dopamine &amp; Endorphins</p>
-            <div class="mbar"><div class="mfill mf-cream" data-target="82" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
-          </div>
-          <div>
-            <p class="mbar-label" style="color:var(--red);">↓ Cortisol (Stress Hormone)</p>
-            <div class="mbar"><div class="mfill mf-red" data-target="28" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
-          </div>
-        </div>
+    <div class="whatis-grid">
+      <article class="kraft-card lined dict-card reveal" data-reveal="left" aria-label="Definition of MindBloom">
+        <span class="pin pin-tl" aria-hidden="true"></span>
+        <div class="sticker hide-sm" style="bottom:-40px;right:-34px;width:96px;--r:10deg" aria-hidden="true"><img src="images/stickers/sticker_7.png" alt="" /></div>
+        <p class="dict-word">mind·bloom</p>
+        <p class="dict-meta"><span>/ˈmaɪnd · bluːm/</span><em>noun</em></p>
+        <ol class="dict-defs">
+          <li><span>A youth-led mental health initiative from Pune, India — founded in 2025 and run entirely by student volunteers.</span></li>
+          <li><span>Safe spaces, honest conversations and community for teenagers, through creativity, sport, and each other.</span></li>
+          <li><span><em>informal</em> — the moment you realise you're not the only one feeling this way.</span></li>
+        </ol>
+        <p class="dict-eg">“If you're part of the MindBloom family, you don't have to pretend you're okay.”</p>
+      </article>
+      <div class="whatis-points" data-stagger>
+        <div class="point reveal"><span class="point-ico" aria-hidden="true">🧑‍🤝‍🧑</span><div><h3>Who we are</h3><p>Students running every team — design, events, content, outreach, finance and media. By youth, for youth.</p></div></div>
+        <div class="point reveal"><span class="point-ico" aria-hidden="true">🌱</span><div><h3>What we do</h3><p>Football sessions with Pune Ballers, peer-led conversations, awareness campaigns, an anonymous story wall and The Weekly Bloom.</p></div></div>
+        <div class="point reveal"><span class="point-ico" aria-hidden="true">💡</span><div><h3>Why it matters</h3><p>1 in 7 teens worldwide lives with a mental disorder, and most go unaddressed. Talking to a peer costs nothing — so we make it easy to start.</p></div></div>
+        <p class="point-note reveal">🛟 We're peer support — not a clinic or a crisis line. <button type="button" data-open-help>Need help right now?</button></p>
+        <div class="whatis-cta reveal"><a href="about.html" class="btn btn-red" data-magnetic>More about us</a><a href="programs.html" class="btn btn-cream" data-magnetic>See our programs</a></div>
       </div>
-
-      <!-- Card 2 — Social Connection -->
-      <div class="bento-card bc-denim kraft-card fade-up" style="transition-delay:0.1s;border-color:var(--denim-dark);background:var(--denim);">
-        <div style="position:absolute;top:18px;right:18px;font-size:2rem;animation:floatDeco 5s ease-in-out infinite;" aria-hidden="true">⚽</div>
-        <span class="b-icon" aria-hidden="true">🤝</span>
-        <h3>You're Never Playing Alone</h3>
-        <p>Team sports instantly create a sense of belonging — directly combating loneliness and social exclusion teens face every day.</p>
-        <div style="display:flex;gap:10px;margin-top:10px;" aria-hidden="true">
-          <span style="font-size:1.5rem;">🏆</span>
-          <span style="font-size:1.5rem;">💬</span>
-          <span style="font-size:1.5rem;">🌱</span>
-        </div>
-      </div>
-
-      <!-- Card 3 — Numbers -->
-      <div class="bento-card bc-navy kraft-card fade-up" style="transition-delay:0.14s;border-color:var(--navy-dark);background:var(--navy);justify-content:space-between;min-height:300px;">
-        <div>
-          <span class="b-icon" aria-hidden="true">📊</span>
-          <h3>The Numbers That Matter</h3>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:16px;margin-top:auto;">
-          <div><div style="font-family:var(--font-serif);font-weight:900;font-size:2.2rem;color:var(--denim-light);letter-spacing:-0.04em;">1 in 7</div><div style="font-size:0.72rem;color:rgba(245,235,216,0.45);text-transform:uppercase;letter-spacing:0.08em;">Teens with a mental disorder</div></div>
-          <div><div style="font-family:var(--font-serif);font-weight:900;font-size:2.2rem;color:var(--red-light);letter-spacing:-0.04em;">90%</div><div style="font-size:0.72rem;color:rgba(245,235,216,0.45);text-transform:uppercase;letter-spacing:0.08em;">Cases begin before age 25</div></div>
-          <div><div style="font-family:var(--font-serif);font-weight:900;font-size:2.2rem;color:var(--cream-dark);letter-spacing:-0.04em;">₹0</div><div style="font-size:0.72rem;color:rgba(245,235,216,0.45);text-transform:uppercase;letter-spacing:0.08em;">Cost to seek help from a peer</div></div>
-        </div>
-      </div>
-
-      <!-- Card 4 — Resilience (wide) -->
-      <div class="kraft-card bento-card bento-wide fade-up" style="transition-delay:0.18s;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
-          <div>
-            <span class="b-icon" aria-hidden="true">🔥</span>
-            <h3>Failure is the First Step</h3>
-            <p>Navigating setbacks on the pitch builds the exact mental toolkit teens need to handle life's pressures calmly, every single day.</p>
-          </div>
-          <div class="formula-note" style="background:rgba(107,139,174,0.12);border:1.5px dashed var(--denim);border-radius:4px;padding:18px;">
-            <p style="font-family:var(--font-script);font-size:1.15rem;color:var(--navy-dark);line-height:1.55;">
-              "MindBloom helps teens deal with stress &amp; overthinking by giving them safe spaces and awareness, so they feel less alone."
-            </p>
-            <div style="display:flex;gap:6px;margin-top:10px;">
-              <div class="scrabble-tiles">
-                <div class="tile">X</div>
-              </div>
-              <span style="font-size:0.72rem;color:var(--denim-dark);opacity:0.6;align-self:center;">= Our formula for impact</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    </div>
+    <div class="ticket reveal" role="list" aria-label="MindBloom at a glance">
+      <span class="ticket-label">At a glance</span>
+      <div class="ticket-cell" role="listitem"><div class="ticket-num">2025</div><div class="ticket-cap">Founded in Pune</div></div>
+      <div class="ticket-cell" role="listitem"><div class="ticket-num"><span data-count="10">10</span></div><div class="ticket-cap">Student team leads</div></div>
+      <div class="ticket-cell" role="listitem"><div class="ticket-num"><span data-count="6">6</span></div><div class="ticket-cap">Volunteer teams</div></div>
+      <div class="ticket-cell" role="listitem"><div class="ticket-num"><span data-count="4">4</span></div><div class="ticket-cap">Partner organisations</div></div>
+      <div class="ticket-cell" role="listitem"><div class="ticket-num">₹0</div><div class="ticket-cap">To talk to a peer</div></div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     CALENDAR
+     PROGRAMS
 ============================================================ -->
-<section class="cal-section" id="calendar" aria-labelledby="cal-h2">
+<section class="programs-section" id="programs" aria-labelledby="programs-h2">
+  <div class="sticker hide-sm" data-speed="-0.1" style="top:8%;right:6%;width:110px;--r:10deg" aria-hidden="true"><img src="images/stickers/sticker_5.png" alt="" /></div>
   <div class="wrap">
-    <div class="cal-heading fade-up">
-      <p class="section-subhead" style="color:rgba(197,216,234,0.55);">What We're Working On</p>
-      <h2 id="cal-h2">
-        <span class="section-heading-red">Awareness</span><br>
-        <span class="section-script" style="color:var(--cream);">Calendar</span>
-      </h2>
+    <div class="section-head reveal">
+      <p class="section-subhead">What we run</p>
+      <h2 id="programs-h2"><span class="section-heading-red">Our Programs</span><span class="section-script">five ways we show up</span></h2>
+      <p class="programs-intro">Everything we do is designed and run by student volunteers — for the teenagers who need it most.</p>
     </div>
-
-    <div class="cal-grid fade-up" style="transition-delay:0.1s;">
-      <aside class="cal-sidebar" aria-label="Month selector">
-        <p class="cal-sidebar-label">2025–26 Schedule</p>
-        <ul class="month-list" role="tablist">
-          <li class="month-item active" role="tab" aria-selected="true"  data-month="april"     tabindex="0"><span class="month-dot"></span>April</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="may"       tabindex="0"><span class="month-dot"></span>May</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="june"      tabindex="0"><span class="month-dot"></span>June</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="september" tabindex="0"><span class="month-dot"></span>September</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="october"   tabindex="0"><span class="month-dot"></span>October</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="november"  tabindex="0"><span class="month-dot"></span>November</li>
-          <li class="month-item"        role="tab" aria-selected="false" data-month="december"  tabindex="0"><span class="month-dot"></span>December</li>
-        </ul>
-      </aside>
-
-      <div class="cal-detail" id="calendar-detail-container">
-        <!-- Dynamic calendar content will be injected here by JS -->
-      </div>
+    <div class="program-grid" data-stagger>
+      <a class="program reveal" data-n="01" href="partners.html">
+        <span class="program-ico" aria-hidden="true">⚽</span>
+        <h3>MindBloom on the Pitch</h3>
+        <p>Football sessions with Pune Ballers where teens play, talk and decompress — mental health without the clinical feel.</p>
+        <span class="program-link">Meet our football partner <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="program reveal" data-n="02" href="partners.html#collaborate">
+        <span class="program-ico" aria-hidden="true">🗣️</span>
+        <h3>Safe-space conversations</h3>
+        <p>Honest, peer-led conversations in schools and communities about stress, overthinking and asking for help.</p>
+        <span class="program-link">Bring it to your school <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="program reveal" data-n="03" href="programs.html#calendar">
+        <span class="program-ico" aria-hidden="true">📅</span>
+        <h3>Awareness campaigns</h3>
+        <p>Month-by-month campaigns built around global awareness days — see what we're marking next.</p>
+        <span class="program-link">See the calendar <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="program reveal" data-n="04" href="stories.html">
+        <span class="program-ico" aria-hidden="true">📌</span>
+        <h3>Anonymous Story Wall</h3>
+        <p>A place to say the thing you can't say out loud. No names, no judgement, filtered for safety.</p>
+        <span class="program-link">Read &amp; share <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="program reveal" data-n="05" href="blog.html">
+        <span class="program-ico" aria-hidden="true">📰</span>
+        <h3>The Weekly Bloom</h3>
+        <p>Our blog: reflections from founders, the team, and guides written for students.</p>
+        <span class="program-link">Visit the blog <i aria-hidden="true">→</i></span>
+      </a>
     </div>
+    <div class="section-cta reveal"><a href="programs.html" class="btn btn-cream" data-magnetic>Explore every program →</a></div>
   </div>
 </section>
 
 <!-- ============================================================
-     STORY WALL
-============================================================ -->
-<section class="story-section" id="stories" aria-labelledby="stories-h2">
-  <div class="wrap">
-    <div class="fade-up" style="margin-bottom:48px;">
-      <p class="section-subhead" style="color:var(--denim-dark);">The Trust Portal</p>
-      <h2 id="stories-h2">
-        <span class="section-heading-red">Your Voice.</span><br>
-        <span class="section-script">Anonymous. Safe. Heard.</span>
-      </h2>
-    </div>
-
-    <div class="story-grid">
-      <!-- Form -->
-      <div class="fade-up">
-        <div class="kraft-card lined form-card">
-          <div class="pin pin-tc" aria-hidden="true">📌</div>
-          <div style="padding-top:8px;">
-            <div class="form-title-red">Share Your Story</div>
-            <div class="form-title-script">no name. no judgment.</div>
-            <p class="form-sub">Your story becomes a sticker on our community wall, reminding others they're not alone.</p>
-
-            <!-- Status banner (hidden by default) -->
-            <div id="form-banner" role="alert" aria-live="assertive" style="
-              display:none;
-              padding:11px 16px;
-              border-radius:4px;
-              font-size:0.84rem;
-              font-weight:600;
-              line-height:1.45;
-              margin-bottom:14px;
-            "></div>
-
-            <form id="story-form" novalidate>
-              <label class="f-label" for="story-feeling">How are you feeling?</label>
-              <select class="f-select" id="story-feeling" name="feeling" required>
-                <option value="" disabled selected>Choose your vibe...</option>
-                <option value="anxious">😰 Anxious / Overthinking</option>
-                <option value="lonely">😔 Lonely / Disconnected</option>
-                <option value="burned-out">🥱 Burned Out / Exhausted</option>
-                <option value="angry">😤 Frustrated / Angry</option>
-                <option value="hopeful">🌱 Hopeful but Struggling</option>
-                <option value="okay">😊 Actually okay today</option>
-              </select>
-              <label class="f-label" for="story-text">Your anonymous thought</label>
-              <textarea class="f-textarea" id="story-text" rows="4" maxlength="280"
-                placeholder='"I wish someone told me feeling like this doesn&apos;t mean I&apos;m broken..."'
-                required></textarea>
-              <div class="f-char" id="char-count">0 / 280</div>
-              <button type="submit" class="btn-scrap btn-navy btn-submit" id="submit-story">
-                🌸 Add to the Community Wall
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticker wall -->
-      <div class="fade-up" style="transition-delay:0.12s;">
-        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:2px;">
-          <p class="wall-title-red">Community Wall</p>
-          <span id="story-count-badge" style="
-            font-family:var(--font-body);
-            font-size:0.72rem;
-            font-weight:700;
-            letter-spacing:0.06em;
-            background:var(--red);
-            color:var(--cream);
-            padding:2px 10px;
-            border-radius:100px;
-            display:none;
-          "></span>
-        </div>
-        <p class="wall-sub">Real thoughts · Real teens · Real connection</p>
-        <!-- Loading skeleton -->
-        <div id="wall-loading" style="
-          display:grid;
-          grid-template-columns:1fr 1fr;
-          gap:12px;
-          margin-top:4px;
-        ">
-          <div style="height:90px;background:rgba(200,169,122,0.18);border-radius:4px;animation:shimmer 1.4s ease-in-out infinite;"></div>
-          <div style="height:90px;background:rgba(200,169,122,0.18);border-radius:4px;animation:shimmer 1.4s ease-in-out infinite;animation-delay:0.2s;"></div>
-          <div style="height:90px;background:rgba(200,169,122,0.18);border-radius:4px;animation:shimmer 1.4s ease-in-out infinite;animation-delay:0.4s;"></div>
-          <div style="height:90px;background:rgba(200,169,122,0.18);border-radius:4px;animation:shimmer 1.4s ease-in-out infinite;animation-delay:0.6s;"></div>
-        </div>
-        <div class="wall-glass">
-          <div class="wall-scroll">
-            <div class="sticker-grid" id="sticker-wall" aria-live="polite" aria-label="Anonymous community stories" style="display:none;"></div>
-          </div>
-        </div>
-        <p id="wall-offline" style="
-          display:none;
-          font-size:0.82rem;
-          color:rgba(42,31,20,0.45);
-          margin-top:16px;
-          font-style:italic;
-        ">🔌 Server is offline — start it with <code style='background:rgba(0,0,0,0.07);padding:2px 6px;border-radius:3px;'>node server.js</code> to see live stories.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SEND A BLOOM SECTION (Maximalist)
-============================================================ -->
-<section id="bloom" style="padding: 60px 20px; background: repeating-linear-gradient(45deg, var(--red-pale), var(--red-pale) 20px, var(--cream) 20px, var(--cream) 40px); position: relative; border-top: 6px solid var(--navy-dark); border-bottom: 6px solid var(--red); overflow: hidden;">
-  
-  <!-- Decorative Background Stickers/Shapes -->
-  <div aria-hidden="true" style="position: absolute; top: 10%; left: 5%; font-size: 4rem; transform: rotate(-15deg); opacity: 0.8; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.1));">💌</div>
-  <div aria-hidden="true" style="position: absolute; bottom: 15%; right: 8%; font-size: 5rem; transform: rotate(25deg); opacity: 0.9; filter: drop-shadow(6px 6px 0px rgba(0,0,0,0.15));">🌸</div>
-  <div aria-hidden="true" style="position: absolute; top: 20%; right: 10%; background: var(--yellow); width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--navy-dark); box-shadow: 8px 8px 0 var(--red);"></div>
-  <div aria-hidden="true" style="position: absolute; bottom: 10%; left: 10%; font-family: var(--font-script); font-size: 3rem; color: var(--navy-dark); transform: rotate(-20deg);">spread the love!</div>
-
-  <div class="wrap" style="max-width: 800px; text-align: center; position: relative; z-index: 2;">
-    <div style="background: var(--cream); display: inline-block; padding: 10px 30px; border: 4px solid var(--navy-dark); box-shadow: 8px 8px 0 var(--navy); transform: rotate(-2deg); margin-bottom: 20px;">
-      <h2 class="section-title" style="margin: 0; color: var(--red);">Send a Bloom <span style="font-size: 1.2em;">✨</span></h2>
-    </div>
-    
-    <p style="font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; color: var(--navy-dark); max-width: 500px; margin: 0 auto 24px; line-height: 1.6; background: rgba(255,255,255,0.95); padding: 16px; border: 3px dashed var(--red); border-radius: 8px; transform: rotate(1deg); box-shadow: 4px 4px 0 rgba(0,0,0,0.05);">
-      Check in on a friend. Send them a digital postcard to let them know you're thinking about them. You're not alone, and neither are they. 🫶
-    </p>
-
-    <div class="kraft-card lined" style="text-align: left; position: relative; max-width: 650px; margin: 0 auto; border: 6px solid var(--navy-dark); box-shadow: 20px 20px 0 var(--red), 0 0 0 10px rgba(255,255,255,0.5); transform: rotate(-1deg); padding: 24px; border-radius: 12px; background-color: var(--kraft);">
-      
-      <!-- Chunky Tape instead of Pins -->
-      <div aria-hidden="true" style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 140px; height: 35px; background: rgba(255, 255, 255, 0.7); border: 2px solid rgba(0,0,0,0.1); box-shadow: 0 4px 8px rgba(0,0,0,0.1); backdrop-filter: blur(4px);"></div>
-      
-      <form id="bloom-form" style="display: flex; flex-direction: column; gap: 16px;">
-        <div style="position: relative;">
-          <label style="font-family: var(--font-script); font-size: 1.5rem; color: var(--navy-dark); display: block; margin-bottom: 8px; text-shadow: 1px 1px 0 rgba(255,255,255,0.8);">Friend's Email Address:</label>
-          <input type="email" id="bloom-email" required style="width: 100%; padding: 12px; border: 4px solid var(--navy-dark); border-radius: 8px; font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; box-shadow: 6px 6px 0 rgba(0,0,0,0.1);" placeholder="friend@example.com" />
-        </div>
-        
-        <div style="position: relative;">
-          <label style="font-family: var(--font-script); font-size: 1.5rem; color: var(--navy-dark); display: block; margin-bottom: 8px; text-shadow: 1px 1px 0 rgba(255,255,255,0.8);">Your Name:</label>
-          <input type="text" id="bloom-name" required style="width: 100%; padding: 12px; border: 4px solid var(--navy-dark); border-radius: 8px; font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; box-shadow: 6px 6px 0 rgba(0,0,0,0.1);" placeholder="Your Name" />
-        </div>
-
-        <div>
-          <label style="font-family: var(--font-script); font-size: 1.5rem; color: var(--navy-dark); display: block; margin-bottom: 12px; text-shadow: 1px 1px 0 rgba(255,255,255,0.8);">Pick a Postcard Design:</label>
-          <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
-            <label class="design-label" style="flex: 1; min-width: 120px; cursor: pointer; text-align: center;">
-              <input type="radio" name="bloom-design" value="kraft" checked style="display: none;" />
-              <div class="design-card" style="padding: 16px 8px; background: var(--kraft); border: 4px solid var(--navy-dark); border-radius: 8px; font-weight: 800; font-size: 1.1rem; transform: rotate(-4deg); transition: all 0.2s;">Kraft</div>
-            </label>
-            <label class="design-label" style="flex: 1; min-width: 120px; cursor: pointer; text-align: center;">
-              <input type="radio" name="bloom-design" value="floral" style="display: none;" />
-              <div class="design-card" style="padding: 16px 8px; background: var(--red-pale); border: 4px solid var(--navy-dark); border-radius: 8px; font-weight: 800; font-size: 1.1rem; transform: rotate(3deg); transition: all 0.2s;">Floral</div>
-            </label>
-            <label class="design-label" style="flex: 1; min-width: 120px; cursor: pointer; text-align: center;">
-              <input type="radio" name="bloom-design" value="polaroid" style="display: none;" />
-              <div class="design-card" style="padding: 16px 8px; background: #fff; border: 4px solid var(--navy-dark); border-radius: 8px; font-weight: 800; font-size: 1.1rem; transform: rotate(-2deg); transition: all 0.2s; box-shadow: 4px 4px 10px rgba(0,0,0,0.1);">Polaroid</div>
-            </label>
-          </div>
-        </div>
-        <style>
-          .design-label input:checked + .design-card { 
-            background-color: var(--yellow) !important;
-            border-color: var(--red) !important; 
-            box-shadow: 8px 8px 0 var(--red) !important; 
-            transform: scale(1.1) rotate(0deg) !important; 
-            z-index: 10;
-            position: relative;
-          }
-          .design-card:hover {
-            transform: scale(1.05);
-          }
-          #bloom-email:focus, #bloom-name:focus, #bloom-message:focus {
-            outline: none;
-            border-color: var(--red);
-            box-shadow: 8px 8px 0 var(--red);
-            transform: translateY(-2px);
-            transition: all 0.2s;
-          }
-        </style>
-
-        <div>
-          <label style="font-family: var(--font-script); font-size: 1.5rem; color: var(--navy-dark); display: block; margin-bottom: 8px; text-shadow: 1px 1px 0 rgba(255,255,255,0.8);">Your Message:</label>
-          <textarea id="bloom-message" required rows="2" style="width: 100%; padding: 12px; border: 4px solid var(--navy-dark); border-radius: 8px; font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; box-shadow: 6px 6px 0 rgba(0,0,0,0.1); resize: vertical;" placeholder="Just checking in on you!"></textarea>
-        </div>
-
-        <button type="submit" id="bloom-submit" style="width: 100%; justify-content: center; font-size: 1.4rem; font-weight: 900; padding: 14px; margin-top: 8px; border: 4px solid var(--navy-dark); box-shadow: 10px 10px 0 var(--navy); border-radius: 12px; background-color: var(--yellow); color: var(--navy-dark); text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.1s;">
-          💌 Send Bloom
-        </button>
-        <style>
-          #bloom-submit:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 14px 14px 0 var(--red);
-            background-color: var(--cream);
-          }
-          #bloom-submit:active {
-            transform: translate(6px, 6px);
-            box-shadow: 4px 4px 0 var(--navy);
-          }
-        </style>
-        <div id="bloom-banner" style="display: none; padding: 12px; border-radius: 8px; text-align: center; margin-top: 8px; font-weight: 800; font-size: 1.2rem; border: 4px solid; box-shadow: 6px 6px 0;"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     VISION SECTION
+     VISION
 ============================================================ -->
 <section class="vision-section" aria-labelledby="vision-h2">
-  <div class="vision-grid wrap" style="max-width:var(--max-w);padding:0 32px;">
-    <div class="vision-left fade-up">
-      <p style="font-size:0.75rem;font-weight:800;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Vision &amp; Impact</p>
+  <div class="vision-grid" style="max-width:var(--max-w);margin:0 auto;">
+    <div class="vision-left">
+      <p class="vision-kicker reveal">Vision &amp; Impact</p>
       <h2 id="vision-h2">
-        <span class="vision-quote-red">Build a generation</span><br>
-        <span class="vision-quote-script">that's emotionally aware,</span><br>
-        <span class="vision-quote-serif">MENTALLY RESILIENT,</span><br>
-        <span class="vision-quote-script">and unafraid to ask for help.</span>
+        <span class="vision-quote-red reveal" style="--d:80ms">Build a generation</span>
+        <span class="reveal" style="--d:160ms"><span class="vision-quote-script">that's emotionally aware,</span></span>
+        <span class="vision-quote-serif reveal" style="--d:240ms">MENTALLY RESILIENT,</span>
+        <span class="reveal" style="--d:320ms"><span class="vision-quote-script">and unafraid to ask for help.</span></span>
       </h2>
-      <p class="vision-mono">"One conversation. One workshop.<br>One campaign at a time."</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
-        <a href="#join" class="btn-scrap btn-red" style="padding:12px 28px; font-size:0.95rem;">Join the Movement</a>
-        <a href="#stories" class="btn-scrap btn-cream" style="padding:12px 28px; font-size:0.95rem;">Share Your Story</a>
+      <p class="vision-mono reveal" data-reveal="left" style="--d:400ms">"One conversation. One workshop.<br>One campaign at a time."</p>
+      <div class="vision-cta reveal" style="--d:480ms">
+        <a href="get-involved.html" class="btn btn-red" data-magnetic>Join the Movement</a>
+        <a href="stories.html" class="btn btn-cream" data-magnetic>Share Your Story</a>
       </div>
     </div>
-    <div class="vision-right fade-up" style="transition-delay:0.1s;">
+    <div class="vision-right reveal" data-reveal="pop" style="--d:150ms">
+      <span class="pin pin-tc" aria-hidden="true"></span>
       <p class="vision-right-label">What Makes Us Different</p>
-      <div class="pillar-wrapper">
-        <div class="pillar"><h4>By Youth, For Youth</h4><p>Student volunteers leading every team — design, events, content, outreach.</p></div>
-        <div class="pillar"><h4>Empathy First, Always</h4><p>Not clinical. Not intimidating. Warm, safe, and human above all else.</p></div>
-        <div class="pillar"><h4>Creativity as Healing</h4><p>Art, writing, music, football — every form of expression is welcome.</p></div>
-        <div class="pillar"><h4>Football × Mental Health</h4><p>Partnering with Pune Ballers for MindBloom on the Pitch campaigns.</p></div>
-        <div class="pillar"><h4>Growth, Not Perfection</h4><p>Healing looks different for everyone. We meet you where you are.</p></div>
+      <div class="pillar-wrapper" data-lenis-prevent data-stagger>
+        <div class="pillar reveal"><span class="pillar-n">01</span><h3>By Youth, For Youth</h3><p>Student volunteers leading every team — design, events, content, outreach.</p></div>
+        <div class="pillar reveal"><span class="pillar-n">02</span><h3>Empathy First, Always</h3><p>Not clinical. Not intimidating. Warm, safe, and human above all else.</p></div>
+        <div class="pillar reveal"><span class="pillar-n">03</span><h3>Creativity as Healing</h3><p>Art, writing, music, football — every form of expression is welcome.</p></div>
+        <div class="pillar reveal"><span class="pillar-n">04</span><h3>Football × Mental Health</h3><p>Partnering with Pune Ballers for MindBloom on the Pitch campaigns.</p></div>
+        <div class="pillar reveal"><span class="pillar-n">05</span><h3>Growth, Not Perfection</h3><p>Healing looks different for everyone. We meet you where you are.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     JOIN
-============================================================ -->
-<section class="join-section" id="join" aria-labelledby="join-h2">
+<section class="cta-band" aria-labelledby="cta-h2">
   <div class="wrap">
-    <div class="join-inner">
-      <div class="join-h-red fade-up">BLOOM</div>
-      <div class="join-h-script fade-up" style="transition-delay:0.06s;">with us</div>
-      <p class="join-sub fade-up" style="transition-delay:0.1s;">You don't have to be okay to join. You just have to care.</p>
-
-      <div class="roles-row fade-up" style="transition-delay:0.14s;" role="list">
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:var(--denim);"></span>Design</div>
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:var(--red);"></span>Marketing &amp; Outreach</div>
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:var(--kraft);"></span>Content &amp; Research</div>
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:var(--navy);"></span>Events &amp; Partnerships</div>
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:#29B6F6;"></span>Finance &amp; Fundraising</div>
-        <div class="role-chip" role="listitem"><span class="r-dot" style="background:var(--denim-dark);"></span>Photography &amp; Video</div>
+    <div class="cta-inner">
+      <div class="reveal">
+        <h2 id="cta-h2">You don't have to be okay to join.<span>you just have to care</span></h2>
+        <p>Volunteer with a student team, partner with us, or share your story on the community wall.</p>
       </div>
-
-      <div class="kraft-card lined join-card fade-up" style="transition-delay:0.18s;">
-        <div class="pin pin-tc" aria-hidden="true">📌</div>
-        <div style="padding-top:8px;">
-          <p class="join-card-quote">"If you're part of the MindBloom family, you don't have to pretend you're okay." 🌸</p>
-          <a href="https://l.instagram.com/?u=https%3A%2F%2Fforms.gle%2FvvX5LbsSVVb9FvxR7%3Futm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnXQj6iZfZdoemmG9svzwbsHaKUhtBzllUfmoNhCj4acLfAXKTp6lgOld-E4E_aem_gj2r2JwW9l70fY4p54YjuA&e=AUCQtX3HQHpijGUkrIFvJ_fJjY6AxJh4TjaYvPk1JXTLIbFew0gtue2DpYsdvaY-8vxn85MKJ1cb6PMBJfpIO-s4Tj-DaEzfN6M8Orr5z5eq5-CA7JgGQpKWkW0YY84OwntPrymK-It9" target="_blank" class="btn-scrap btn-red" style="display:inline-flex;width:100%;justify-content:center;text-align:center;" id="cta-join">
-            ✉️ Get in Touch — Join the Team
-          </a>
-        </div>
-      </div>
+      <div class="cta-actions reveal" style="--d:150ms"><a href="get-involved.html" class="btn btn-cream" data-magnetic>Get involved</a><a href="stories.html" class="btn btn-navy" data-magnetic>Visit the wall</a></div>
     </div>
   </div>
 </section>
-</main>
 
 <!-- ============================================================
-     COLLABORATIONS SECTION
+     PARTNERS
 ============================================================ -->
 <section class="collab-section" aria-labelledby="collab-h2">
-  <div class="wrap" style="max-width:var(--max-w);">
-    <div class="fade-up">
-      <h2 id="collab-h2" class="collab-title-red">Our Partners</h2>
-      <div class="collab-title-script">growing together</div>
-    </div>
-    
-    <div class="collab-grid" role="list">
-      <div class="collab-item fade-up" style="transition-delay:0.1s;" role="listitem">
-        <img src="images/collabs/collab1.jpg" alt="Maza Maharashtra Mission" class="collab-photo" loading="lazy" />
-        <div class="collab-name">
-          <div class="collab-pin" aria-hidden="true">📌</div>
-          Maza Maharashtra<br>Mission
-        </div>
-      </div>
-      <div class="collab-item fade-up" style="transition-delay:0.2s;" role="listitem">
-        <img src="images/collabs/collab2.jpg" alt="Afora Foundation" class="collab-photo" loading="lazy" />
-        <div class="collab-name">
-          <div class="collab-pin" aria-hidden="true">📌</div>
-          Afora Foundation
-        </div>
-      </div>
-      <div class="collab-item fade-up" style="transition-delay:0.3s;" role="listitem">
-        <img src="images/collabs/collab3.jpg" alt="Baller Pune Baller League" class="collab-photo" loading="lazy" />
-        <div class="collab-name">
-          <div class="collab-pin" aria-hidden="true">📌</div>
-          Baller Pune<br>Baller League
-        </div>
-      </div>
-      <div class="collab-item fade-up" style="transition-delay:0.4s;" role="listitem">
-        <img src="images/collabs/collab4.jpg" alt="Urban Poona Impact Club" class="collab-photo" loading="lazy" />
-        <div class="collab-name">
-          <div class="collab-pin" aria-hidden="true">📌</div>
-          Urban Poona<br>Impact Club
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     MEET TEAM
-============================================================= -->
-<section class="meet-team" id="meet">
   <div class="wrap">
-    <h2 class="meet-title fade-up">Meet the Team</h2>
-    <div class="meet-grid">
-      <div class="meet-card fade-up">
-        <img src="images/team/founder-mahvish.jpg" alt="Mahvish Daneen - Founder" class="meet-photo" loading="lazy" />
-        <div class="meet-name">Mahvish Daneen</div>
-        <div class="meet-role">Founder</div>
-      </div>
-      <div class="meet-card fade-up">
-        <img src="images/team/founder-anahita.jpg" alt="Anahita - Founder" class="meet-photo" loading="lazy" />
-        <div class="meet-name">Anahita</div>
-        <div class="meet-role">Founder</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/pvttt_arohi/" target="_blank"><img src="images/team/secretary-arohi.jpg" alt="Arohi - Chief Secretary" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Arohi</div>
-        <div class="meet-role">Chief Secretary</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/ojas_shalu/" target="_blank"><img src="images/team/media-head-ojas.png" alt="Ojas Shalu - Media Head" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Ojas Shalu</div>
-        <div class="meet-role">Head of Media</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/aaryalikestodraw/" target="_blank"><img src="images/team/design-head-aarya.png" alt="Aarya - Design Head" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Aarya</div>
-        <div class="meet-role">Head of Design</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/manishgrid/" target="_blank"><img src="images/team/design-tech-manish.jpg" alt="Manish - Co-Head of Design &amp; Tech Operations" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Manish</div>
-        <div class="meet-role">Co-Head of Design &amp; Tech Operations</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/saeewadodkar/" target="_blank"><img src="images/team/content-saee.jpg" alt="Saee Wadodkar - Content and Research" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Saee Wadodkar</div>
-        <div class="meet-role">Content and Research</div>
-      </div>
-      <div class="meet-card fade-up">
-        <img src="images/team/marketing-siddhesh.png" alt="Siddhesh - Marketing Head" class="meet-photo" loading="lazy" />
-        <div class="meet-name">Siddhesh</div>
-        <div class="meet-role">Head of Marketing</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/mihikalovesbikes/" target="_blank"><img src="images/team/finance-mihika.png" alt="Mihika - Finance Head" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Mihika</div>
-        <div class="meet-role">Head of Finance</div>
-      </div>
-      <div class="meet-card fade-up">
-        <a href="https://www.instagram.com/sannitipotnis/" target="_blank"><img src="images/team/events-sanniti.jpg" alt="Sanniti Potnis - Head of Event planning" class="meet-photo" loading="lazy" /></a>
-        <div class="meet-name">Sanniti Potnis</div>
-        <div class="meet-role">Head of Event planning</div>
-      </div>
+    <div class="collab-head reveal">
+      <h2 id="collab-h2" class="collab-title-red">Our Partners</h2>
+      <p class="collab-title-script">growing together</p>
     </div>
+    <ul class="collab-grid" data-stagger style="list-style:none">
+      <li class="collab-item reveal" data-reveal="pop">
+        <div class="collab-photo-wrap"><img src="images/collabs/collab1.jpg" alt="Maza Maharashtra Mission logo" class="collab-photo" loading="lazy" /></div>
+        <div class="collab-name" style="--r:1.5deg"><span class="pin" aria-hidden="true"></span>Maza Maharashtra<br>Mission</div>
+      </li>
+      <li class="collab-item reveal" data-reveal="pop">
+        <div class="collab-photo-wrap"><img src="images/collabs/collab2.jpg" alt="Afora Foundation logo" class="collab-photo" loading="lazy" /></div>
+        <div class="collab-name" style="--r:-2deg;background:var(--white)"><span class="pin navy" aria-hidden="true"></span>Afora Foundation</div>
+      </li>
+      <li class="collab-item reveal" data-reveal="pop">
+        <div class="collab-photo-wrap"><img src="images/collabs/collab3.jpg" alt="Baller Pune Baller League logo" class="collab-photo" loading="lazy" /></div>
+        <div class="collab-name" style="--r:2.5deg"><span class="pin sun" aria-hidden="true"></span>Baller Pune<br>Baller League</div>
+      </li>
+      <li class="collab-item reveal" data-reveal="pop">
+        <div class="collab-photo-wrap"><img src="images/collabs/collab4.jpg" alt="Urban Poona Impact Club logo" class="collab-photo" loading="lazy" /></div>
+        <div class="collab-name" style="--r:-1deg;background:var(--white)"><span class="pin" aria-hidden="true"></span>Urban Poona<br>Impact Club</div>
+      </li>
+    </ul>
+    <div class="section-cta reveal"><a href="partners.html" class="btn btn-cream" data-magnetic>Become a partner</a></div>
   </div>
 </section>
 
 <!-- ============================================================
      TEAM GALLERY
-============================================================= -->
-<section class="team-gallery" id="team">
-  <div class="wrap">
-    <h2 class="team-title fade-up">The <span>faces</span> behind MindBloom</h2>
-    <div class="team-grid">
-      <div class="team-photo-card fade-up" style="transform: rotate(-3deg); transition-delay: 0.1s;">
-        <div class="team-tape" style="transform: translateX(-50%) rotate(2deg);"></div>
-        <img src="images/team/team1.jpg" alt="MindBloom Team" loading="lazy" />
-      </div>
-      <div class="team-photo-card fade-up" style="transform: rotate(4deg); transition-delay: 0.2s; margin-top: 20px;">
-        <div class="team-tape" style="transform: translateX(-50%) rotate(-1deg);"></div>
-        <img src="images/team/team2.jpg" alt="MindBloom Team" loading="lazy" />
-      </div>
-      <div class="team-photo-card fade-up" style="transform: rotate(-2deg); transition-delay: 0.3s; margin-top: -10px;">
-        <div class="team-tape" style="transform: translateX(-50%) rotate(-3deg);"></div>
-        <img src="images/team/team3.jpg" alt="MindBloom Team" loading="lazy" />
-      </div>
-      <div class="team-photo-card fade-up" style="transform: rotate(5deg); transition-delay: 0.4s; margin-top: 30px;">
-        <div class="team-tape" style="transform: translateX(-50%) rotate(1deg);"></div>
-        <img src="images/team/team4.jpg" alt="MindBloom Team" loading="lazy" />
-      </div>
-      <div class="team-photo-card fade-up" style="transform: rotate(-4deg); transition-delay: 0.5s;">
-        <div class="team-tape" style="transform: translateX(-50%) rotate(-2deg);"></div>
-        <img src="images/team/team5.jpg" alt="MindBloom Team" loading="lazy" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     NEWSLETTER SECTION (BRAND MAXIMALISM)
-============================================================= -->
-<section class="newsletter-section" id="newsletter" style="position: relative; padding: 80px 20px; margin-bottom: 60px;">
-  <!-- Scrapbook decorative elements -->
-  <div class="wrap" style="max-width: 850px; text-align: center; position: relative;">
-    
-    <!-- Floating Emojis matching the vibe -->
-    <div style="position: absolute; top: -30px; left: -20px; font-size: 60px; transform: rotate(-15deg); z-index: 10;">🌸</div>
-    <div style="position: absolute; bottom: -20px; right: -20px; font-size: 50px; transform: rotate(20deg); z-index: 10;">✨</div>
-    
-    <!-- Main Scrapbook Block -->
-    <div style="background-color: #2C4875; padding: 70px 40px; border: 4px solid #B83232; box-shadow: 16px 16px 0px #F5B5C8, 16px 16px 0px 4px #B83232; position: relative; border-radius: 12px; transform: rotate(1deg);">
-      
-      <!-- Masking Tape Detail -->
-      <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 140px; height: 35px; background-color: rgba(255, 255, 255, 0.85); border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); z-index: 5;"></div>
-      <div style="position: absolute; bottom: 20px; left: -15px; transform: rotate(-45deg); width: 80px; height: 25px; background-color: rgba(255, 255, 255, 0.85); border: 1px solid #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); z-index: 5;"></div>
-      
-      <div style="position: relative; z-index: 2;">
-        <h2 style="font-family: 'Outfit', sans-serif; font-size: 46px; color: #FFF; margin-bottom: 24px; font-weight: 900; text-shadow: 3px 3px 0px #B83232; line-height: 1.2; letter-spacing: -1px;">
-          GET THE <span style="background-color: #F5B5C8; color: #B83232; padding: 2px 12px; border: 3px solid #B83232; border-radius: 8px; display: inline-block; transform: rotate(-3deg);">WEEKLY BLOOM</span>
-        </h2>
-        
-        <p style="font-size: 20px; color: #F9E4E8; margin-bottom: 40px; font-weight: 500; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; border-bottom: 2px dashed #F5B5C8; padding-bottom: 20px;">
-          Join our community and get mental health tips, positive affirmations, and our best stories delivered to your inbox every week.
-        </p>
-        
-        <form id="newsletter-form" style="display: flex; flex-wrap: wrap; gap: 15px; max-width: 600px; margin: 0 auto; justify-content: center; align-items: stretch;">
-          <input type="email" id="newsletter-email" placeholder="Your email address..." required style="flex: 1; min-width: 250px; padding: 18px 24px; border-radius: 8px; border: 4px solid #B83232; font-size: 18px; outline: none; font-family: 'Outfit', sans-serif; font-weight: 600; box-shadow: 6px 6px 0px #F5B5C8; color: #2C4875;">
-          <button type="submit" style="background-color: #B83232; color: #FFF; border: 4px solid #F5B5C8; border-radius: 8px; padding: 0 35px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; cursor: pointer; box-shadow: 6px 6px 0px #F9E4E8; text-transform: uppercase; letter-spacing: 1px; transition: all 0.1s ease-in-out; display: flex; align-items: center;" onmousedown="this.style.transform='translate(4px, 4px)'; this.style.boxShadow='2px 2px 0px #F9E4E8';" onmouseup="this.style.transform='translate(0, 0)'; this.style.boxShadow='6px 6px 0px #F9E4E8';">SUBSCRIBE</button>
-        </form>
-        
-        <div id="newsletter-status" style="margin-top: 25px; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px; min-height: 26px; display: inline-block; padding: 5px 15px; border-radius: 20px; background-color: #FFF; color: #B83232; box-shadow: 3px 3px 0px #F5B5C8; display: none;"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     FOOTER
 ============================================================ -->
-<footer role="contentinfo">
+<section class="team-gallery" id="team" aria-labelledby="team-h2">
+  <div class="wrap">
+    <h2 id="team-h2" class="team-title reveal">The <span>faces</span> behind MindBloom</h2>
+    <div class="team-grid" data-stagger>
+      <figure class="team-photo-card reveal" data-reveal="pop" style="--r:-3deg;--tr:2deg">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="images/team/team1.jpg" alt="MindBloom volunteers together" loading="lazy" />
+        <figcaption class="polaroid-cap">the crew ♡</figcaption>
+      </figure>
+      <figure class="team-photo-card reveal" data-reveal="pop" style="--r:4deg;--y:20px;--tr:-1deg">
+        <span class="tape red" aria-hidden="true"></span>
+        <img src="images/team/team2.jpg" alt="MindBloom team at an event" loading="lazy" />
+        <figcaption class="polaroid-cap">on the pitch</figcaption>
+      </figure>
+      <figure class="team-photo-card reveal" data-reveal="pop" style="--r:-2deg;--y:-10px;--tr:-3deg">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="images/team/team3.jpg" alt="MindBloom team members" loading="lazy" />
+        <figcaption class="polaroid-cap">safe spaces</figcaption>
+      </figure>
+      <figure class="team-photo-card reveal" data-reveal="pop" style="--r:5deg;--y:30px;--tr:1deg">
+        <span class="tape gingham" aria-hidden="true"></span>
+        <img src="images/team/team4.jpg" alt="MindBloom group photo" loading="lazy" />
+        <figcaption class="polaroid-cap">by youth, for youth</figcaption>
+      </figure>
+      <figure class="team-photo-card reveal" data-reveal="pop" style="--r:-4deg;--tr:-2deg">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="images/team/team5.jpg" alt="MindBloom volunteers smiling" loading="lazy" />
+        <figcaption class="polaroid-cap">bloom ✿</figcaption>
+      </figure>
+    </div>
+    <div class="section-cta reveal"><a href="about.html#team" class="btn btn-red" data-magnetic>Meet the whole team →</a></div>
+  </div>
+</section>
+</main>
+<footer>
   <div class="footer-gingham" aria-hidden="true"></div>
   <div class="wrap footer-inner">
-    <div class="footer-grid">
+    <div class="footer-grid ngo">
       <div>
-        <div class="f-brand-name">
-          <div class="logo-bloom" style="width:24px;height:24px;" aria-hidden="true"></div>
-          Project MindBloom
-        </div>
+        <p class="f-brand-name"><span class="logo-bloom" aria-hidden="true"></span>Project MindBloom</p>
         <p class="f-desc">A youth-led mental health &amp; well-being initiative dedicated to creating safe, supportive, and empowering spaces for young people in Pune and beyond.</p>
         <p class="f-tag">Pune, India · Est. 2025</p>
+        <div class="f-contact">
+          <a href="mailto:projectmindbloom@gmail.com">projectmindbloom@gmail.com</a>
+          <a href="https://www.instagram.com/projectmindbloom_/" target="_blank" rel="noopener noreferrer">@projectmindbloom_</a>
+        </div>
       </div>
-      <div class="f-col">
+      <nav class="f-col" aria-label="Explore">
         <p class="f-col-title">Explore</p>
         <ul>
-          <li><a href="#about">About MindBloom</a></li>
-          <li><a href="#what">What We Do</a></li>
-          <li><a href="#calendar">Awareness Calendar</a></li>
-          <li><a href="#stories">Community Wall</a></li>
-          <li><a href="#join">Join the Team</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="programs.html">Our programs</a></li>
+          <li><a href="programs.html#calendar">Awareness calendar</a></li>
+          <li><a href="stories.html">Community wall</a></li>
+          <li><a href="blog.html">The Weekly Bloom</a></li>
         </ul>
-      </div>
-      <div class="f-col">
+      </nav>
+      <nav class="f-col" aria-label="Get involved">
         <p class="f-col-title">Get Involved</p>
         <ul>
-          <li><a href="#join">Volunteer</a></li>
-          <li><a href="#join">Partner / Collaborate</a></li>
-          <li><a href="#join">Sponsor / Donate</a></li>
-          <li><a href="#join">Schools &amp; NGOs</a></li>
-          <li><a href="#stories">Share a Story</a></li>
+          <li><a href="get-involved.html">Ways to help</a></li>
+          <li><a href="https://forms.gle/vvX5LbsSVVb9FvxR7" target="_blank" rel="noopener noreferrer">Volunteer with us</a></li>
+          <li><a href="partners.html">Partner with us</a></li>
+          <li><a href="mailto:projectmindbloom@gmail.com?subject=Sponsoring%20Project%20MindBloom">Sponsor a program</a></li>
+          <li><a href="mailto:projectmindbloom@gmail.com?subject=Inviting%20MindBloom%20to%20our%20school%20or%20college">Invite us to your school</a></li>
         </ul>
-      </div>
+      </nav>
+      <nav class="f-col" aria-label="Support">
+        <p class="f-col-title">Support</p>
+        <ul>
+          <li><button type="button" class="f-linkbtn" data-open-help>Get help now</button></li>
+          <li><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find a helpline</a></li>
+          <li><a href="stories.html#stories">Share a story</a></li>
+          <li><button type="button" class="f-linkbtn" data-calm-toggle>Toggle Calm Mode</button></li>
+        </ul>
+      </nav>
     </div>
-    <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <span>&copy; 2025 Project MindBloom. All rights reserved.</span>
-      
-      <div style="display:flex; gap:20px; align-items:center;">
-        <a href="https://www.instagram.com/projectmindbloom_/" target="_blank" aria-label="Instagram" style="display:flex; align-items:center; justify-content:center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-          <svg fill="#000000" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.8;">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-          </svg>
+    <p class="f-disclaimer"><span aria-hidden="true">🛟</span><span>Project MindBloom is a youth-led peer-support and awareness initiative — <strong>not a crisis or medical service.</strong> If you or someone you know is in immediate danger in India, call <a href="tel:112">112</a>, or Tele-MANAS on <a href="tel:14416">14416</a> (free, 24×7).</span></p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2025</span> Project MindBloom. All rights reserved.</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/projectmindbloom_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ig-icon"/></svg>
         </a>
-        <a href="mailto:projectmindbloom@gmail.com" aria-label="Email" style="display:flex; align-items:center; justify-content:center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-          <img src="images/icon-email.png" alt="Email" style="width: 24px; height: 24px; object-fit: contain; opacity: 0.8;" />
+        <a href="mailto:projectmindbloom@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6-8-5.6zM5.6 7 12 11.5 18.4 7H5.6z"/></svg>
         </a>
       </div>
-
       <span class="footer-by">By youth, for youth 🌸</span>
     </div>
+    <p class="footer-word" aria-hidden="true">MindBloom</p>
   </div>
 </footer>
 
+<!-- shared Instagram glyph -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></symbol>
+</svg>
+
 <!-- CRISIS BANNER -->
-<div id="crisis-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; background:var(--navy-dark); color:var(--white); padding:16px 24px; text-align:center; z-index:99999; border-top:3px solid var(--red); box-shadow:0 -4px 12px rgba(0,0,0,0.15);">
-  <span style="font-family:var(--font-classic); font-weight:700; margin-right:12px;">Need Help Now?</span>
-  <span id="crisis-banner-content" style="font-size:0.95rem;">Reach out to global crisis hotlines. You are not alone. 
-    <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" style="color:var(--red-pale); font-weight:bold; text-decoration:underline; margin-left:8px;">Find A Helpline</a>
+<div id="crisis-banner" class="crisis-banner" role="region" aria-label="Crisis support" hidden>
+  <strong>Need Help Now?</strong>
+  <span id="crisis-banner-content">Reach out to global crisis hotlines. You are not alone.
+    <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline</a>
   </span>
-  <button id="close-crisis" aria-label="Close crisis banner" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer;">&times;</button>
+  <button id="close-crisis" class="close-x" type="button" aria-label="Close crisis banner">&times;</button>
 </div>
 
 <!-- HELPLINE / RESOURCES MODAL -->
-<button id="helpline-btn" class="sticky-helpline" aria-label="Get Help Now">🛟 Resources</button>
-<dialog id="helpline-modal" class="help-modal">
+<button id="helpline-btn" class="sticky-helpline" type="button" aria-haspopup="dialog">🛟 Resources</button>
+<dialog id="helpline-modal" class="help-modal" aria-labelledby="help-title">
   <div class="help-modal-inner kraft-card lined">
-    <button id="close-helpline" aria-label="Close modal">&times;</button>
-    <div class="pin pin-tc">📌</div>
-    <h2 class="hero-card-script" style="text-align:center; font-size: 2.2rem; margin-top: 10px;">Get Help Now</h2>
-    <p style="text-align:center; font-size: 0.9rem; color: #555; margin-bottom: 20px;">You are never alone. Reach out.</p>
-    
-    <div class="help-contact">
-      <strong>Vandrevala Foundation</strong>
-      <a href="tel:9999666555">9999 666 555</a>
-    </div>
-    <div class="help-contact">
-      <strong>Aasra</strong>
-      <a href="tel:9820466726">98204 66726</a>
-    </div>
-    <div class="help-contact">
-      <strong>Snehi</strong>
-      <a href="tel:01165978181">011-65978181</a>
-    </div>
-    
-    <div style="margin-top: 24px; text-align:center;">
-      <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn-scrap btn-red" style="font-size: 0.8rem; padding: 10px 20px;">🌍 Global Resources</a>
+    <button id="close-helpline" class="close-x" type="button" aria-label="Close">&times;</button>
+    <span class="pin pin-tc" aria-hidden="true"></span>
+    <h2 id="help-title" class="help-title">Get Help Now</h2>
+    <p class="help-sub">You are never alone. Reach out.</p>
+    <div class="help-contact"><strong>Tele-MANAS (Govt. of India, 24×7)</strong><a href="tel:14416">14416</a></div>
+    <div class="help-contact"><strong>Vandrevala Foundation</strong><a href="tel:9999666555">9999 666 555</a></div>
+    <div class="help-contact"><strong>Aasra</strong><a href="tel:9820466726">98204 66726</a></div>
+    <div class="help-contact"><strong>Snehi</strong><a href="tel:01165978181">011-65978181</a></div>
+    <div class="help-contact"><strong>Emergency (India)</strong><a href="tel:112">112</a></div>
+    <div class="help-foot">
+      <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Global Resources</a>
     </div>
   </div>
 </dialog>
 
-
-
-<!-- ============================================================
-     JAVASCRIPT
-============================================================ -->
-<script>
-/* Custom Cursor */
-(function () {
-  const pin  = document.getElementById('cur-pin');
-  const ring = document.getElementById('cur-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    pin.style.left = mx + 'px'; pin.style.top = my + 'px';
-  });
-
-  (function tick() {
-    rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(tick);
-  })();
-
-  document.querySelectorAll('a, button, .sticker-note, .bento-card, .cal-event, .pillar, .role-chip, .month-item').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('hover-pin'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('hover-pin'));
-  });
-})();
-
-/* Parallax hero headline */
-(function () {
-  const el = document.querySelector('.hero-h1-red');
-  if (!el) return;
-  window.addEventListener('scroll', () => {
-    el.style.transform = `translateY(${window.scrollY * 0.08}px)`;
-  }, { passive: true });
-})();
-
-/* Fade-up */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-})();
-
-/* Meter bars */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.mfill').forEach(f => {
-          f.style.width = f.dataset.target + '%';
-          f.setAttribute('aria-valuenow', f.dataset.target);
-        });
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  const c = document.getElementById('card-stress');
-  if (c) obs.observe(c);
-})();
-
-/* Calendar tabs & Dynamic Awareness Calendar */
-(function () {
-  const M_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  
-  // Minimal UN Awareness Days relevant to Health/Social/Youth context
-  const UN_DAYS = {
-    1: [{d: 4, t: "World Braille Day"}, {d: 24, t: "International Day of Education"}, {d: 26, t: "International Day of Clean Energy"}, {d: 27, t: "International Day of Commemoration in Memory of the Victims of the Holocaust"}, {d: 28, t: "International Day of Peaceful Coexistence"}],
-    2: [{d: 1, t: "World Interfaith Harmony Week, 1-7 February"}, {d: 2, t: "World Wetlands Day"}, {d: 4, t: "International Day of Human Fraternity"}, {d: 6, t: "International Day of Zero Tolerance to Female Genital Mutilation"}, {d: 10, t: "World Pulses Day"}, {d: 10, t: "International Day of the Arabian Leopard"}, {d: 11, t: "International Day of Women and Girls in Science"}, {d: 12, t: "International Day for the Prevention of Violent Extremism as and when Conducive to Terrorism"}, {d: 13, t: "World Radio Day"}, {d: 17, t: "Global Tourism Resilience Day"}, {d: 20, t: "World Day of Social Justice"}, {d: 21, t: "International Mother Language Day"}],
-    3: [{d: 1, t: "Zero Discrimination Day"}, {d: 1, t: "World Seagrass Day"}, {d: 3, t: "World Wildlife Day"}, {d: 5, t: "International Day for Disarmament and Non-Proliferation Awareness"}, {d: 8, t: "International Women's Day"}, {d: 10, t: "International Day of Women Judges"}, {d: 15, t: "International Day to Combat Islamophobia"}, {d: 20, t: "International Day of Happiness"}, {d: 20, t: "French Language Day"}, {d: 21, t: "World Day for Glaciers"}, {d: 21, t: "International Day of Forests"}, {d: 21, t: "Week of Solidarity with the Peoples Struggling against Racism and Racial Discrimination, 21-27 March"}, {d: 21, t: "International Day for the Elimination of Racial Discrimination"}, {d: 21, t: "World Poetry Day"}, {d: 21, t: "International Day of Nowruz"}, {d: 21, t: "World Down Syndrome Day"}, {d: 22, t: "World Water Day"}, {d: 23, t: "World Meteorological Day"}, {d: 24, t: "World Tuberculosis Day"}, {d: 24, t: "International Day for the Right to the Truth concerning Gross Human Rights Violations and for the Dignity of Victims"}, {d: 25, t: "International Day of Remembrance of the Victims of Slavery and the Transatlantic Slave Trade"}, {d: 25, t: "International Day of Solidarity with Detained and Missing Staff Members"}, {d: 30, t: "International Day of Zero Waste"}],
-    4: [{d: 2, t: "World Autism Awareness Day"}, {d: 4, t: "International Day for Mine Awareness and Assistance in Mine Action"}, {d: 5, t: "International Day of Conscience"}, {d: 6, t: "International Day of Sport for Development and Peace"}, {d: 7, t: "International Day of Reflection on the 1994 Genocide against the Tutsi in Rwanda"}, {d: 7, t: "World Health Day"}, {d: 12, t: "International Day of Human Space Flight"}, {d: 14, t: "World Chagas Disease Day"}, {d: 15, t: "International Wellness Day"}, {d: 20, t: "Chinese Language Day"}, {d: 21, t: "World Creativity and Innovation Day"}, {d: 22, t: "International Mother Earth Day"}, {d: 23, t: "International Girls in ICT Day"}, {d: 23, t: "World Book and Copyright Day"}, {d: 23, t: "English Language Day"}, {d: 23, t: "Spanish Language Day"}, {d: 24, t: "World Immunization Week, 24-30 April"}, {d: 24, t: "International Day of Multilateralism and Diplomacy for Peace"}, {d: 25, t: "World Malaria Day"}, {d: 25, t: "International Delegate’s Day"}, {d: 26, t: "International Chernobyl Disaster Remembrance Day"}, {d: 26, t: "World Intellectual Property Day"}, {d: 28, t: "World Day for Safety and Health at Work"}, {d: 29, t: "International Day in Memory of the Victims of Earthquakes"}, {d: 30, t: "International Jazz Day"}],
-    5: [{d: 1, t: "Vesak, the Day of the Full Moon"}, {d: 2, t: "World Tuna Day"}, {d: 3, t: "World Press Freedom Day"}, {d: 5, t: "World Portuguese Language Day"}, {d: 8, t: "Time of Remembrance and Reconciliation for Those Who Lost Their Lives During the Second World War"}, {d: 9, t: "World Migratory Bird Day"}, {d: 10, t: "International Day of Argania"}, {d: 12, t: "International Day of Plant Health"}, {d: 15, t: "International Day of Families"}, {d: 16, t: "International Day of Living Together in Peace"}, {d: 16, t: "International Day of Light"}, {d: 17, t: "World Telecommunication and Information Society Day"}, {d: 19, t: "World Fair Play Day"}, {d: 20, t: "World Bee Day"}, {d: 21, t: "International Tea Day"}, {d: 21, t: "World Day for Cultural Diversity for Dialogue and Development"}, {d: 22, t: "International Day for Biological Diversity"}, {d: 23, t: "International Day to End Obstetric Fistula"}, {d: 24, t: "International Day of the Markhor"}, {d: 25, t: "World Football Day"}, {d: 25, t: "Week of Solidarity with the Peoples of Non-Self-Governing Territories, 25-31 May"}, {d: 29, t: "International Day of UN Peacekeepers"}, {d: 30, t: "International Day of Potato"}, {d: 31, t: "World No-Tobacco Day"}],
-    6: [{d: 1, t: "Global Day of Parents"}, {d: 3, t: "World Bicycle Day"}, {d: 4, t: "International Day of Innocent Children Victims of Aggression"}, {d: 5, t: "World Environment Day"}, {d: 5, t: "International Day for the Fight against Illegal, Unreported and Unregulated Fishing"}, {d: 6, t: "Russian Language Day"}, {d: 7, t: "World Food Safety Day"}, {d: 8, t: "World Oceans Day"}, {d: 10, t: "International Day for Dialogue among Civilizations"}, {d: 11, t: "International Day of Play"}, {d: 12, t: "World Day Against Child Labour"}, {d: 13, t: "International Albinism Awareness Day"}, {d: 14, t: "World Blood Donor Day"}, {d: 15, t: "World Elder Abuse Awareness Day"}, {d: 16, t: "International Day of Family Remittances"}, {d: 17, t: "World Day to Combat Desertification and Drought"}, {d: 18, t: "Sustainable Gastronomy Day"}, {d: 18, t: "International Day for Countering Hate Speech"}, {d: 19, t: "International Day for the Elimination of Sexual Violence in Conflict"}, {d: 20, t: "World Refugee Day"}, {d: 21, t: "International Day of Yoga"}, {d: 21, t: "International Day of the Celebration of the Solstice"}, {d: 23, t: "United Nations Public Service Day"}, {d: 23, t: "International Widows' Day"}, {d: 24, t: "International Day of Women in Diplomacy"}, {d: 25, t: "Day of the Seafarer"}, {d: 26, t: "International Day against Drug Abuse and Illicit Trafficking"}, {d: 26, t: "United Nations International Day in Support of Victims of Torture"}, {d: 27, t: "International Day of Deafblindness"}, {d: 27, t: "Micro-, Small and Medium-sized Enterprises Day"}, {d: 29, t: "International Day of the Tropics"}, {d: 30, t: "International Asteroid Day"}, {d: 30, t: "International Day of Parliamentarism"}],
-    7: [{d: 5, t: "International Day of Cooperatives"}, {d: 6, t: "World Rural Development Day"}, {d: 7, t: "World Kiswahili Language Day"}, {d: 11, t: "International Day of Reflection and Commemoration of the 1995 Genocide in Srebrenica"}, {d: 11, t: "World Population Day"}, {d: 11, t: "World Horse Day"}, {d: 12, t: "International Day of Combating Sand and Dust Storms"}, {d: 12, t: "International Day of Hope"}, {d: 15, t: "World Youth Skills Day"}, {d: 18, t: "Nelson Mandela International Day"}, {d: 20, t: "World Chess Day"}, {d: 20, t: "International Moon Day"}, {d: 25, t: "International Day of Women and Girls of African Descent"}, {d: 25, t: "World Drowning Prevention Day"}, {d: 25, t: "International Day for Judicial Well-being"}, {d: 28, t: "World Hepatitis Day"}, {d: 30, t: "International Day of Friendship"}, {d: 30, t: "World Day against Trafficking in Persons"}],
-    8: [{d: 1, t: "World Breastfeeding Week, 1-7 August"}, {d: 6, t: "International Day of Awareness of the Special Development Needs and Challenges of Landlocked Developing Countries"}, {d: 9, t: "International Day of the World's Indigenous Peoples"}, {d: 11, t: "World Steelpan Day"}, {d: 12, t: "International Youth Day"}, {d: 19, t: "World Humanitarian Day"}, {d: 21, t: "International Day of Remembrance and Tribute to the Victims of Terrorism"}, {d: 22, t: "International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief"}, {d: 23, t: "International Day for the Remembrance of the Slave Trade and Its Abolition"}, {d: 27, t: "World Lake Day"}, {d: 29, t: "International Day against Nuclear Tests"}, {d: 30, t: "International Day of the Victims of Enforced Disappearances"}, {d: 31, t: "International Day for People of African Descent"}],
-    9: [{d: 5, t: "International Day of Charity"}, {d: 5, t: "International Day of the World’s Indigenous Women and Girls"}, {d: 7, t: "International Day of Clean Air for Blue Skies"}, {d: 7, t: "International Day of Police Cooperation"}, {d: 7, t: "World Duchenne Awareness Day"}, {d: 8, t: "International Literacy Day"}, {d: 9, t: "International Day to Protect Education from Attack"}, {d: 12, t: "United Nations Day for South-South Cooperation"}, {d: 15, t: "International Day of Democracy"}, {d: 16, t: "International Day of Science, Technology and Innovation for the South"}, {d: 16, t: "International Day for Interventional Cardiology"}, {d: 16, t: "International Day for the Preservation of the Ozone Layer"}, {d: 17, t: "World Patient Safety Day"}, {d: 18, t: "International Equal Pay Day"}, {d: 20, t: "World Cleanup Day"}, {d: 21, t: "International Day of Peace"}, {d: 23, t: "International Day of Sign Languages"}, {d: 24, t: "World Maritime Day"}, {d: 26, t: "International Day for the Total Elimination of Nuclear Weapons"}, {d: 27, t: "World Tourism Day"}, {d: 28, t: "International Day for Universal Access to Information"}, {d: 29, t: "International Day of Awareness of Food Loss and Waste"}, {d: 30, t: "International Translation Day"}],
-    10: [{d: 1, t: "International Coffee Day"}, {d: 1, t: "International Day of Older Persons"}, {d: 2, t: "International Day of Non-Violence"}, {d: 4, t: "World Space Week, 4-10 October"}, {d: 6, t: "World Habitat Day"}, {d: 5, t: "World Teachers’ Day"}, {d: 7, t: "World Cotton Day"}, {d: 9, t: "World Post Day"}, {d: 9, t: "World Migratory Bird Day"}, {d: 9, t: "World Migratory Bird Day"}, {d: 10, t: "World Mental Health Day"}, {d: 11, t: "International Day of the Girl Child"}, {d: 13, t: "International Day for Disaster Risk Reduction"}, {d: 15, t: "International Day of Rural Women"}, {d: 16, t: "World Food Day"}, {d: 17, t: "International Day for the Eradication of Poverty"}, {d: 23, t: "International Day of the Snow Leopard"}, {d: 24, t: "Disarmament Week, 24-30 October"}, {d: 24, t: "United Nations Day"}, {d: 24, t: "World Development Information Day"}, {d: 24, t: "Global Media and Information Literacy Week, 24-31 October"}, {d: 27, t: "World Day for Audiovisual Heritage"}, {d: 29, t: "International Day of Care and Support"}, {d: 31, t: "World Cities Day"}],
-    11: [{d: 2, t: "International Day to End Impunity for Crimes against Journalists"}, {d: 5, t: "World Tsunami Awareness Day"}, {d: 6, t: "International Day for Preventing the Exploitation of the Environment in War and Armed Conflict"}, {d: 9, t: "International Week of Science and Peace, 9-15 November"}, {d: 10, t: "World Science Day for Peace and Development"}, {d: 14, t: "World Diabetes Day"}, {d: 15, t: "International Day for the Prevention of and Fight against All Forms of Transnational Organized Crime"}, {d: 17, t: "World Day of Remembrance for Road Traffic Victims"}, {d: 16, t: "International Day of the Mediterranean Diet"}, {d: 16, t: "International Day for Tolerance"}, {d: 18, t: "World Antimicrobial Resistance Awareness Week, 18-24 November"}, {d: 18, t: "World Day for the Prevention of and Healing from Child Sexual Exploitation, Abuse and Violence"}, {d: 21, t: "World Philosophy Day"}, {d: 19, t: "World Toilet Day"}, {d: 20, t: "Africa Industrialization Day"}, {d: 20, t: "World Children's Day"}, {d: 21, t: "World Television Day"}, {d: 24, t: "World Conjoined Twins Day"}, {d: 25, t: "International Day for the Elimination of Violence against Women"}, {d: 26, t: "World Sustainable Transport Day"}, {d: 29, t: "International Day of Solidarity with the Palestinian People"}, {d: 30, t: "Day of Remembrance for all Victims of Chemical Warfare"}],
-    12: [{d: 1, t: "World AIDS Day"}, {d: 2, t: "International Day for the Abolition of Slavery"}, {d: 3, t: "International Day of Persons with Disabilities"}, {d: 4, t: "International Day of Banks"}, {d: 4, t: "International Day Against Unilateral Coercive Measures"}, {d: 5, t: "International Volunteer Day for Economic and Social Development"}, {d: 5, t: "World Soil Day"}, {d: 7, t: "International Civil Aviation Day"}, {d: 9, t: "International Day of Commemoration and Dignity of the Victims of the Crime of Genocide and of the Prevention of this Crime"}, {d: 9, t: "International Anti-Corruption Day"}, {d: 10, t: "Human Rights Day"}, {d: 11, t: "International Mountain Day"}, {d: 12, t: "International Day of Neutrality"}, {d: 12, t: "International Universal Health Coverage Day"}, {d: 14, t: "International Day against Colonialism in All its Forms and Manifestations"}, {d: 15, t: "World Turkic Language Family Day"}, {d: 18, t: "International Migrants Day"}, {d: 18, t: "Arabic Language Day"}, {d: 20, t: "International Human Solidarity Day"}, {d: 21, t: "World Meditation Day"}, {d: 21, t: "World Basketball Day"}, {d: 24, t: "International Anti-Cybercrime Day"}, {d: 27, t: "International Day of Epidemic Preparedness"}],
-  };
-
-  const container = document.getElementById('calendar-detail-container');
-  if (!container) return;
-
-  // Build current month + next 4 months
-  const now = new Date();
-  let cm = now.getMonth();
-  
-  let tabsHtml = '';
-  let panelsHtml = '';
-
-  for (let i = 0; i < 5; i++) {
-    const targetMonth = (cm + i) % 12;
-    const targetMonthStr = M_NAMES[targetMonth].toLowerCase();
-    
-    // Update sidebar tabs (assuming they already exist or we replace them)
-    tabsHtml += `<li class="month-item ${i===0?'active':''}" role="tab" aria-selected="${i===0?'true':'false'}" data-month="${targetMonthStr}" tabindex="0"><span class="month-dot"></span>${M_NAMES[targetMonth]}</li>`;
-
-    // Build panel HTML
-    const evs = UN_DAYS[targetMonth + 1] || [];
-    let evHtml = '';
-    
-    if (evs.length === 0) {
-      evHtml = `<p style="font-size:0.85rem; color:var(--denim-dark); opacity:0.7;">No major UN awareness days this month.</p>`;
-    } else {
-      let totalPages = Math.ceil(evs.length / 5);
-      for(let p=0; p<totalPages; p++) {
-        let pageEvs = evs.slice(p*5, (p+1)*5);
-        evHtml += `<div class="cal-page" data-page="${p}" style="display: ${p === 0 ? 'block' : 'none'};">`;
-        pageEvs.forEach(ev => {
-          // Highlight if it's "this week" or "today" for the current month
-          let isToday = (i === 0 && ev.d === now.getDate());
-          let color = isToday ? 'var(--red)' : 'var(--denim)';
-          let displayDate = isToday ? `Today` : `${M_NAMES[targetMonth].substring(0,3)} ${ev.d}`;
-          
-          evHtml += `
-            <div class="cal-event">
-              <span class="ev-dot" style="background:${color};"></span>
-              <div>
-                <p class="ev-date" style="${isToday?'color:var(--red);font-weight:bold;':''}">${displayDate}</p>
-                <p class="ev-name">${ev.t}</p>
-              </div>
-            </div>
-          `;
-        });
-        evHtml += `</div>`;
-      }
-      
-      if (totalPages > 1) {
-        evHtml += `
-          <div class="cal-pagination" style="display:flex; justify-content:center; gap:16px; margin-top:24px; border-top:2px dashed var(--denim-pale); padding-top:16px;">
-            <button class="cal-prev" data-total="${totalPages}" style="background:var(--kraft-dark); border:none; color:var(--cream); font-weight:bold; padding:8px 16px; border-radius:6px; cursor:pointer; font-family:var(--font-classic);" disabled>← Prev</button>
-            <span class="cal-page-ind" style="font-family:var(--font-classic); font-weight:bold; color:var(--navy); align-self:center;">1 / ${totalPages}</span>
-            <button class="cal-next" data-total="${totalPages}" style="background:var(--red); border:none; color:var(--cream); font-weight:bold; padding:8px 16px; border-radius:6px; cursor:pointer; font-family:var(--font-classic);">Next →</button>
-          </div>
-        `;
-      }
-    }
-
-    panelsHtml += `
-      <div id="detail-${targetMonthStr}" role="tabpanel" class="${i===0?'':'detail-hidden'}">
-        <div class="cal-month-name">${M_NAMES[targetMonth]}</div>
-        <div class="cal-events">
-          ${evHtml}
-        </div>
-      </div>
-    `;
-  }
-
-  // Update DOM
-  const sidebarList = document.querySelector('.month-list');
-  if (sidebarList) sidebarList.innerHTML = tabsHtml;
-  container.innerHTML = panelsHtml;
-
-  // Rebind tab listeners
-  const items  = document.querySelectorAll('.month-item');
-  const panels = document.querySelectorAll('[role="tabpanel"]');
-  
-  function show(m) {
-    panels.forEach(p => p.classList.add('detail-hidden'));
-    items.forEach(i => { i.classList.remove('active'); i.setAttribute('aria-selected','false'); });
-    const p = document.getElementById('detail-' + m);
-    const i = document.querySelector(`[data-month="${m}"]`);
-    if (p) p.classList.remove('detail-hidden');
-    if (i) { i.classList.add('active'); i.setAttribute('aria-selected','true'); }
-  }
-  
-  items.forEach(item => {
-    item.addEventListener('click', () => show(item.dataset.month));
-    item.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); show(item.dataset.month); } });
-  });
-
-  // Pagination Logic
-  document.querySelectorAll('.cal-pagination').forEach(pag => {
-    let current = 0;
-    const prev = pag.querySelector('.cal-prev');
-    const next = pag.querySelector('.cal-next');
-    const ind = pag.querySelector('.cal-page-ind');
-    const total = parseInt(next.dataset.total);
-    const pages = pag.parentElement.querySelectorAll('.cal-page');
-    
-    function updatePages() {
-      pages.forEach((p, idx) => { p.style.display = (idx === current) ? 'block' : 'none'; });
-      ind.textContent = (current + 1) + " / " + total;
-      prev.disabled = (current === 0);
-      next.disabled = (current === total - 1);
-      
-      prev.style.opacity = (current === 0) ? '0.5' : '1';
-      prev.style.cursor = (current === 0) ? 'not-allowed' : 'pointer';
-      next.style.opacity = (current === total - 1) ? '0.5' : '1';
-      next.style.cursor = (current === total - 1) ? 'not-allowed' : 'pointer';
-    }
-    
-    prev.addEventListener('click', () => { if (current > 0) { current--; updatePages(); } });
-    next.addEventListener('click', () => { if (current < total - 1) { current++; updatePages(); } });
-    updatePages();
-  });
-})();
-
-/* Story Wall — API-connected ────────────────────────────── */
-(function () {
-  const API      = '/api';
-  const form     = document.getElementById('story-form');
-  const ta       = document.getElementById('story-text');
-  const cc       = document.getElementById('char-count');
-  const wall     = document.getElementById('sticker-wall');
-  const loading  = document.getElementById('wall-loading');
-  const offline  = document.getElementById('wall-offline');
-  const banner   = document.getElementById('form-banner');
-  const submitBtn= document.getElementById('submit-story');
-  const countBadge = document.getElementById('story-count-badge');
-  if (!form || !wall) return;
-
-  const ROTS   = ['-2.5deg','1.5deg','-1deg','2.2deg','-1.8deg','1deg','0.6deg','-0.5deg'];
-
-  /* ── Show banner ─────────────────────────────────────────── */
-  function showBanner(msg, type) {
-    banner.textContent = msg;
-    Object.assign(banner.style, {
-      display: 'block',
-      background: type === 'error'
-        ? 'rgba(184,50,50,0.12)'
-        : 'rgba(107,139,174,0.12)',
-      border: type === 'error'
-        ? '2px solid rgba(184,50,50,0.4)'
-        : '2px solid rgba(107,139,174,0.35)',
-      color: type === 'error' ? '#8B1A1A' : '#2C4875',
-    });
-    clearTimeout(banner._t);
-    if (type !== 'error') {
-      banner._t = setTimeout(() => { banner.style.display = 'none'; }, 5000);
-    }
-  }
-
-  /* ── Build sticker DOM node ──────────────────────────────── */
-  function buildSticker(story) {
-    const COLORS = ['sn-y','sn-m','sn-l','sn-p','sn-b','sn-k'];
-    const rot    = ROTS[Math.floor(Math.random() * ROTS.length)];
-    const cls    = story.sticker_color || COLORS[Math.floor(Math.random() * COLORS.length)];
-    const note   = document.createElement('div');
-    note.className = `sticker-note ${cls}`;
-    note.style.setProperty('--r', rot);
-    note.dataset.id = story.id;
-    const time = story.created_at
-      ? new Date(story.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short' })
-      : '';
-      
-    let r = { heart: 0, hug: 0, bloom: 0 };
-    try { if (story.reactions) r = typeof story.reactions === 'string' ? JSON.parse(story.reactions) : story.reactions; } catch(e){}
-
-    note.innerHTML =
-      `<div class="pin" aria-hidden="true" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:1.4rem;">📌</div>` +
-      `<span class="s-emoji">${story.emoji || '🌸'}</span>` +
-      `"${story.text}"` +
-      (time ? `<span style="display:block;font-size:0.6rem;opacity:0.4;margin-top:6px;">${time}</span>` : '') +
-      `<div class="reactions-bar">
-         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_heart') ? 'reacted' : ''}" data-type="heart">❤️ <span>${r.heart||0}</span></button>
-         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_hug') ? 'reacted' : ''}" data-type="hug">🫂 <span>${r.hug||0}</span></button>
-         <button class="react-btn ${localStorage.getItem('mindbloom_reacted_' + story.id + '_bloom') ? 'reacted' : ''}" data-type="bloom">🌸 <span>${r.bloom||0}</span></button>
-       </div>`;
-
-    note.querySelectorAll('.react-btn').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        e.preventDefault();
-        const type = btn.dataset.type;
-        const reactedKey = 'mindbloom_reacted_' + story.id + '_' + type;
-        if (localStorage.getItem(reactedKey)) return; 
-        
-        const span = btn.querySelector('span');
-        span.textContent = parseInt(span.textContent) + 1;
-        btn.classList.add('reacted');
-        localStorage.setItem(reactedKey, '1');
-
-        try {
-          await fetch('/api/stories/' + story.id + '/react', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type })
-          });
-        } catch(err) { console.error('React failed', err); }
-      });
-    });
-
-    return note;
-  }
-
-  /* ── Animate-in a single sticker ─────────────────────────── */
-  function animateIn(el, prepend) {
-    const rot = el.style.getPropertyValue('--r') || '0deg';
-    el.style.opacity = '0';
-    el.style.transform = `rotate(${rot}) scale(0.72)`;
-    el.style.transition = 'opacity 0.4s cubic-bezier(0.34,1.56,0.64,1), transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
-    if (prepend) wall.prepend(el); else wall.appendChild(el);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      el.style.opacity = '1';
-      el.style.transform = `rotate(${rot}) scale(1)`;
-    }));
-  }
-
-  /* ── Load stories from backend ───────────────────────────── */
-  async function loadStories() {
-    try {
-      const res = await fetch(`${API}/stories`);
-      if (!res.ok) throw new Error('bad response');
-      const stories = await res.json();
-
-      loading.style.display  = 'none';
-      wall.style.display     = 'grid';
-      wall.innerHTML         = '';
-
-      if (stories.length === 0) {
-        wall.innerHTML = '<p style="grid-column:span 2;font-size:0.84rem;color:rgba(42,31,20,0.45);font-style:italic;">No stories yet — be the first to share yours 🌸</p>';
-      } else {
-        stories.forEach(s => wall.appendChild(buildSticker(s)));
-        countBadge.textContent = `${stories.length} voice${stories.length !== 1 ? 's' : ''}`;
-        countBadge.style.display = 'inline-block';
-      }
-    } catch (_) {
-      loading.style.display = 'none';
-      offline.style.display = 'block';
-      /* Fallback — show sample stickers so the wall isn't empty */
-      const samples = [
-        { emoji:'😰', text:'I cried in the school bathroom and went back to class like nothing happened.', sticker_color:'sn-y', created_at:null },
-        { emoji:'🏃', text:'Football practice is literally the only 2 hours I stop thinking about exams.', sticker_color:'sn-m', created_at:null },
-        { emoji:'😔', text:'I have 400 followers and still feel completely alone at lunch.', sticker_color:'sn-l', created_at:null },
-        { emoji:'🌱', text:"My coach said 'I believe in you' and that was the first time I believed in myself.", sticker_color:'sn-p', created_at:null },
-        { emoji:'🥱', text:"I'm not lazy. I'm exhausted from pretending everything is fine.", sticker_color:'sn-b', created_at:null },
-        { emoji:'💬', text:"Finally somewhere I don't have to explain why I'm sad.", sticker_color:'sn-k', created_at:null },
-      ];
-      wall.style.display = 'grid';
-      samples.forEach(s => wall.appendChild(buildSticker(s)));
-    }
-  }
-
-  loadStories();
-
-  /* ── Real-time Polling (Vercel Serverless Friendly) ──────── */
-  setInterval(async () => {
-    try {
-      const res = await fetch(`${API}/stories`);
-      if (!res.ok) return;
-      const stories = await res.json();
-      
-      let newAdded = false;
-      // Reverse so oldest of the new ones are added first
-      for (const story of stories.reverse()) {
-        if (!document.querySelector(`.sticker-note[data-id="${story.id}"]`)) {
-          const note = buildSticker(story);
-          animateIn(note, true);
-          newAdded = true;
-        }
-      }
-      
-      if (newAdded) {
-        countBadge.textContent = `${stories.length} voice${stories.length !== 1 ? 's' : ''}`;
-        countBadge.style.display = 'inline-block';
-      }
-    } catch (err) {
-      // silent fail for polling
-    }
-  }, 5000);
-
-  /* ── Character counter ───────────────────────────────────── */
-  ta.addEventListener('input', () => { cc.textContent = ta.value.length + ' / 280'; });
-
-  /* ── Form submit → POST to API ───────────────────────────── */
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    banner.style.display = 'none';
-
-    const feeling = document.getElementById('story-feeling').value;
-    const text    = ta.value.trim();
-
-    /* Client-side pre-check */
-    if (!feeling) { showBanner('Please select how you are feeling 🌸', 'error'); return; }
-    if (!text || text.length < 8) { showBanner('Write a little more — at least 8 characters 🌱', 'error'); return; }
-
-    /* Loading state */
-    submitBtn.disabled    = true;
-    submitBtn.textContent = '⏳ Posting...';
-
-    try {
-      const res  = await fetch(`${API}/stories`, {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ feeling, text }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        /* Server rejected — show its message */
-        showBanner(data.error || 'Something went wrong. Please try again.', 'error');
-        return;
-      }
-
-      /* ✅ Success — animate new sticker to the top */
-      const note = buildSticker(data.story);
-      animateIn(note, true);
-
-      /* Update count badge */
-      const cur = parseInt(countBadge.textContent) || 0;
-      const newCount = cur + 1;
-      countBadge.textContent = `${newCount} voice${newCount !== 1 ? 's' : ''}`;
-      countBadge.style.display = 'inline-block';
-
-      showBanner('🌸 Your story has been added to the wall. You are not alone.', 'success');
-      form.reset();
-      cc.textContent = '0 / 280';
-
-    } catch (_) {
-      showBanner('🔌 Cannot reach the server. Make sure it is running with: node server.js', 'error');
-    } finally {
-      submitBtn.disabled    = false;
-      submitBtn.textContent = '🌸 Add to the Community Wall';
-    }
-  });
-})();
-
-/* Mobile hamburger */
-(function () {
-  const btn   = document.getElementById('hamburger');
-  const links = document.querySelector('.nav-links');
-  if (!btn||!links) return;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded')==='true';
-    btn.setAttribute('aria-expanded', String(!open));
-    btn.classList.toggle('open', !open);
-    links.classList.toggle('open', !open);
-  });
-  links.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => {
-    btn.classList.remove('open');
-    links.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }));
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
-      links.removeAttribute('style');
-      btn.setAttribute('aria-expanded','false');
-    }
-  });
-})();
-
-/* Dynamic Hero Card */
-(function() {
-  const themes = [
-    { title: "MENTAL WELLNESS", statNum: "1 in 5", statDesc: "adults experience mental illness each year. Let's start the year with a focus on wellness." },
-    { title: "EATING DISORDER", statNum: "9%", statDesc: "of the global population suffers from an eating disorder. Early intervention is key." },
-    { title: "SELF-HARM", statNum: "17%", statDesc: "of adolescents will self-harm at some point. Reach out and check on loved ones." },
-    { title: "STRESS", statNum: "33%", statDesc: "of people report feeling extreme stress. Let's manage it together." },
-    { title: "MENTAL HEALTH", statNum: "1 in 5", statDesc: "adults in America experience a mental illness." },
-    { title: "PTSD", statNum: "70%", statDesc: "of adults in the U.S. have experienced some type of traumatic event." },
-    { title: "MINORITY", statNum: "1 in 7", statDesc: "teens globally lives with a mental disorder. Most go unaddressed." },
-    { title: "GRIEF RECOVERY", statNum: "2.5M", statDesc: "people die annually in the US, leaving millions grieving. Support is vital." },
-    { title: "SUICIDE PREVENTION", statNum: "700k", statDesc: "people die by suicide each year. Every life is precious." },
-    { title: "DEPRESSION", statNum: "280M", statDesc: "people globally have depression. It's okay to not be okay." },
-    { title: "MEN'S HEALTH", statNum: "1 in 8", statDesc: "men will experience depression. Break the stigma." },
-    { title: "SEASONAL AFFECTIVE", statNum: "5%", statDesc: "of adults in the US experience Seasonal Affective Disorder." }
-  ];
-  
-  const mNames = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
-  const now = new Date();
-  const mIndex = now.getMonth();
-  const currentTheme = themes[mIndex];
-  const currentMonthName = mNames[mIndex];
-
-  const titleEl = document.getElementById('hero-month-title');
-  const statEl = document.getElementById('hero-month-stat');
-  const tilesEl = document.getElementById('hero-month-tiles');
-
-  if (titleEl) titleEl.textContent = currentTheme.title;
-  
-  if (statEl) {
-    statEl.innerHTML = `<span class="num">${currentTheme.statNum}</span>\n              <p>${currentTheme.statDesc}</p>`;
-  }
-
-  if (tilesEl) {
-    tilesEl.setAttribute('aria-label', currentMonthName);
-    let tilesHtml = '';
-    for (let char of currentMonthName) {
-      tilesHtml += `<div class="tile">${char}</div>`;
-    }
-    tilesEl.innerHTML = tilesHtml;
-  }
-})();
-
-/* Crisis Banner Logic with Geo-Targeting */
-(async function() {
-  const banner = document.getElementById('crisis-banner');
-  const closeBtn = document.getElementById('close-crisis');
-  const contentSpan = document.getElementById('crisis-banner-content');
-  
-  if (banner && closeBtn && contentSpan) {
-    if (!localStorage.getItem('mindbloom_crisis_closed')) {
-      banner.style.display = 'block';
-      
-      // Geo-Targeting Logic
-      const crisisHotlines = {
-        "IN": { name: "AASRA", phone: "+919820466726", label: "98204 66726" },
-        "US": { name: "Suicide & Crisis Lifeline", phone: "988", label: "988" },
-        "GB": { name: "Samaritans", phone: "116123", label: "116 123" },
-        "AU": { name: "Lifeline", phone: "131114", label: "13 11 14" },
-        "CA": { name: "Talk Suicide Canada", phone: "18334564566", label: "1-833-456-4566" },
-        "NZ": { name: "Lifeline Aotearoa", phone: "0800543354", label: "0800 543 354" }
-      };
-
-      try {
-        const response = await fetch('https://get.geojs.io/v1/ip/country.json');
-        const data = await response.json();
-        const countryCode = data.country;
-        
-        if (crisisHotlines[countryCode]) {
-          const hotline = crisisHotlines[countryCode];
-          contentSpan.innerHTML = `You are not alone. Call ${hotline.name} in your country at: <a href="tel:${hotline.phone}" style="color:var(--red-pale); font-weight:bold; text-decoration:underline; margin-left:8px;">${hotline.label}</a>`;
-        }
-      } catch (err) {
-        console.error('Failed to load geo crisis data, falling back to default.');
-      }
-    }
-    
-    closeBtn.addEventListener('click', () => {
-      banner.style.display = 'none';
-      localStorage.setItem('mindbloom_crisis_closed', '1');
-    });
-  }
-})();
-
-
-
-/* Calm Mode Logic */
-(function() {
-  const btn = document.getElementById('calm-toggle');
-  if (!btn) return;
-  const isCalm = localStorage.getItem('mindbloom_calm_mode') === 'true';
-  if (isCalm) document.body.classList.add('calm-mode');
-
-  btn.addEventListener('click', () => {
-    const isCurrentlyCalm = document.body.classList.contains('calm-mode');
-    if (isCurrentlyCalm) {
-      document.body.classList.remove('calm-mode');
-      localStorage.setItem('mindbloom_calm_mode', 'false');
-    } else {
-      document.body.classList.add('calm-mode');
-      localStorage.setItem('mindbloom_calm_mode', 'true');
-    }
-  });
-})();
-
-/* Send a Bloom Logic */
-(function() {
-  const form = document.getElementById('bloom-form');
-  const btn = document.getElementById('bloom-submit');
-  const banner = document.getElementById('bloom-banner');
-  if (!form) return;
-
-  function showBloomBanner(msg, type) {
-    banner.textContent = msg;
-    banner.style.display = 'block';
-    banner.style.backgroundColor = type === 'error' ? 'rgba(184,50,50,0.12)' : 'rgba(107,139,174,0.12)';
-    banner.style.border = type === 'error' ? '2px solid rgba(184,50,50,0.4)' : '2px solid rgba(107,139,174,0.35)';
-    banner.style.color = type === 'error' ? '#8B1A1A' : '#2C4875';
-    setTimeout(() => { banner.style.display = 'none'; }, 5000);
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('bloom-email').value;
-    const name = document.getElementById('bloom-name').value;
-    const message = document.getElementById('bloom-message').value;
-    const design = document.querySelector('input[name="bloom-design"]:checked').value;
-
-    btn.disabled = true;
-    btn.textContent = 'Sending... ⏳';
-    
-    try {
-      const res = await fetch('/api/bloom', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ friendEmail: email, senderName: name, message, design })
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || 'Failed to send');
-
-      showBloomBanner('🌸 Bloom sent successfully! You just made their day.', 'success');
-      form.reset();
-    } catch(err) {
-      showBloomBanner('🔌 Error: ' + err.message, 'error');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '💌 Send Bloom';
-    }
-  });
-})();
-
-
-
-/* Helpline Modal Logic */
-(function() {
-  const btn = document.getElementById('helpline-btn');
-  const modal = document.getElementById('helpline-modal');
-  const closeBtn = document.getElementById('close-helpline');
-
-  if (btn && modal && closeBtn) {
-    btn.addEventListener('click', () => {
-      modal.showModal();
-    });
-    closeBtn.addEventListener('click', () => {
-      modal.close();
-    });
-    modal.addEventListener('click', (e) => {
-      const rect = modal.getBoundingClientRect();
-      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
-        modal.close();
-      }
-    });
-  }
-})();
-
-/* Flower Burst & Maximalism Animation */
-(function() {
-  function flowerBurst() {
-    const emojis = ['🌸', '✨', '🌻', '💖', '🌱', '⭐', '🦋', '🧸', '💌', '🎨'];
-    const burstCount = 150;
-    const maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.8;
-    for (let i = 0; i < burstCount; i++) {
-      const el = document.createElement('div');
-      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-      el.style.position = 'fixed';
-      el.style.left = '50vw';
-      el.style.top = '50vh';
-      el.style.fontSize = (Math.random() * 40 + 20) + 'px';
-      el.style.pointerEvents = 'none';
-      el.style.zIndex = '10000';
-      el.style.transition = 'transform 3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 2.8s ease-out';
-      el.style.transform = 'translate(-50%, -50%) scale(0.1)';
-      el.style.opacity = '1';
-      document.body.appendChild(el);
-      
-      // Force reflow
-      el.getBoundingClientRect();
-      
-      requestAnimationFrame(() => {
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * maxDist + 50;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        el.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${Math.random() * 0.8 + 0.5}) rotate(${Math.random() * 720 - 360}deg)`;
-        el.style.opacity = '0';
-      });
-      
-      setTimeout(() => {
-        el.remove();
-      }, 3000);
-    }
-  }
-
-  function aestheticMaximalism() {
-    // Organized Maximalism: attach decorations deliberately to the edges of content cards
-    const customStickers = [
-      'images/stickers/sticker_1.png',
-      'images/stickers/sticker_2.png',
-      'images/stickers/sticker_3.png',
-      'images/stickers/sticker_4.png',
-      'images/stickers/sticker_5.png',
-      'images/stickers/sticker_6.png',
-      'images/stickers/sticker_7.png'
-    ];
-    const cards = document.querySelectorAll('.kraft-card, .bento-card, .story-card, .hero-main-card');
-    
-    cards.forEach(card => {
-      // Ensure cards can contain absolute elements
-      if (window.getComputedStyle(card).position === 'static') {
-        card.style.position = 'relative';
-      }
-
-      // Add 1 or 2 small stickers to the edges
-      const numStickers = Math.random() > 0.3 ? 2 : 1;
-      for (let i = 0; i < numStickers; i++) {
-        const el = document.createElement('img');
-        el.className = 'organized-deco';
-        el.src = customStickers[Math.floor(Math.random() * customStickers.length)];
-        el.style.position = 'absolute';
-        
-        // Place on edges (top/bottom and left/right corners)
-        const isTop = Math.random() > 0.5;
-        const isLeft = Math.random() > 0.5;
-        el.style[isTop ? 'top' : 'bottom'] = (Math.random() * -30 - 15) + 'px';
-        el.style[isLeft ? 'left' : 'right'] = (Math.random() * 40 - 20) + 'px';
-        
-        el.style.width = (Math.random() * 45 + 50) + 'px'; // Custom sticker sizes
-        el.style.pointerEvents = 'none';
-        el.style.zIndex = '10';
-        el.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
-        el.style.filter = 'drop-shadow(3px 4px 5px rgba(0,0,0,0.25))';
-        card.appendChild(el);
-      }
-
-      // Add 1 piece of Washi tape to most cards
-      if (Math.random() > 0.2) {
-        const tape = document.createElement('div');
-        tape.className = 'organized-deco';
-        tape.style.position = 'absolute';
-        const isTop = Math.random() > 0.5;
-        tape.style[isTop ? 'top' : 'bottom'] = (Math.random() * -8 - 6) + 'px';
-        tape.style.left = (Math.random() * 50 + 10) + '%';
-        tape.style.width = (Math.random() * 60 + 60) + 'px';
-        tape.style.height = (Math.random() * 10 + 18) + 'px';
-        // Mix between translucent cream and translucent red
-        tape.style.background = Math.random() > 0.5 ? 'rgba(245,235,216,0.85)' : 'rgba(184,50,50,0.6)';
-        tape.style.backdropFilter = 'blur(3px)';
-        tape.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
-        tape.style.zIndex = '15';
-        tape.style.pointerEvents = 'none';
-        tape.style.border = '1px dashed rgba(0,0,0,0.2)';
-        tape.style.boxShadow = '2px 2px 5px rgba(0,0,0,0.1)';
-        card.appendChild(tape);
-      }
-    });
-  }
-
-  // Trigger on load
-  window.addEventListener('load', () => {
-    setTimeout(flowerBurst, 200); 
-    aestheticMaximalism();
-  });
-
-  // Newsletter Form Handler
-  const newsletterForm = document.getElementById('newsletter-form');
-  const newsletterStatus = document.getElementById('newsletter-status');
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('newsletter-email').value;
-      const btn = newsletterForm.querySelector('button');
-      
-      btn.textContent = 'Subscribing...';
-      btn.disabled = true;
-      newsletterStatus.textContent = '';
-      newsletterStatus.style.display = 'inline-block';
-      
-      try {
-        const res = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email })
-        });
-        const data = await res.json();
-        
-        if (res.ok) {
-          newsletterStatus.style.color = '#B83232'; // brand color
-          newsletterStatus.textContent = data.message || 'Subscribed!';
-          newsletterForm.reset();
-        } else {
-          newsletterStatus.style.color = 'red';
-          newsletterStatus.textContent = data.error || 'Error subscribing.';
-        }
-      } catch (err) {
-        newsletterStatus.style.color = 'red';
-        newsletterStatus.textContent = 'Network error. Please try again.';
-      } finally {
-        btn.textContent = 'Subscribe';
-        btn.disabled = false;
-      }
-    });
-  }
-
-})();
-</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
